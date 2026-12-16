@@ -1,0 +1,25 @@
+{
+  "name": "cdpc-puchong-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build && pagefind --site dist --base-url /cdpcexample4/",
+    "preview": "astro preview",
+    "search-index": "pagefind --site dist --base-url /cdpcexample4/",
+    "audit:links": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}

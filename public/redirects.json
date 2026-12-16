@@ -1,0 +1,17 @@
+{
+  "site": "https://a212437.github.io/cdpcexample4",
+  "note": "Old CDPC Puchong paths. Root-relative to the source site. GitHub Pages does not apply this file automatically; Astro also generates meta-refresh pages for these routes.",
+  "redirects": [
+    { "from": "/index.php", "to": "/", "status": 301 },
+    { "from": "/who-we-are", "to": "/about/", "status": 301 },
+    { "from": "/who/leadership", "to": "/about/leadership/", "status": 301 },
+    { "from": "/what-we-believe", "to": "/beliefs/", "status": 301 },
+    { "from": "/worship", "to": "/worship/", "status": 301 },
+    { "from": "/when-we-gather", "to": "/worship/", "status": 301 },
+    { "from": "/where-we-gather", "to": "/visit/", "status": 301 },
+    { "from": "/when/calendar", "to": "/events/", "status": 301 },
+    { "from": "/sermon", "to": "/sermons/", "status": 301 },
+    { "from": "/childrens-library", "to": "/childrens-library/", "status": 301 },
+    { "from": "/news", "to": "/news/", "status": 301 }
+  ]
+}

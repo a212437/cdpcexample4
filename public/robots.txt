@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a212437.github.io/cdpcexample4/sitemap-index.xml
