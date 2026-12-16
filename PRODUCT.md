@@ -56,7 +56,7 @@ The site replaces `https://puchong.cdpc.my/`, a Drupal site whose navigation use
 - 462 unique sermons in `src/data/sermons.json` (deduped), with date, title, scripture, preacher, series where derivable, Spotify link where published, and original URL.
 - 13 leadership biographies in `src/data/leadership.json`; no portraits on the source.
 - Church photographs: `gathering-alt.jpg` (congregation), `gathering-wide.jpg` (wide congregation), `library-shelves.jpg` (books-only crop).
-- Supplied logo PNG, official favicons, self-hosted Instrument Sans and Newsreader WOFF2 files with OFL licences.
+- Supplied logo PNG, official favicons, self-hosted Hanken Grotesk and Literata WOFF2 files with OFL licences.
 - Doctrine in `src/data/beliefs.ts`; church facts in `src/data/church.ts`.
 - Google Calendar ID and map coordinates from the church’s own embeds; no upcoming one-off events in the exported calendar (last entry 2019).
 

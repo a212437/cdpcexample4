@@ -56,8 +56,8 @@ The following downloaded source images were not used: `cong3.jpg`, `20180929_115
 
 ## Typography
 
-- **Instrument Sans** variable, latin subset, weights 400–700. Self-hosted. SIL Open Font License 1.1; licence in `src/assets/fonts/OFL-Instrument-Sans.txt`.
-- **Newsreader** variable, latin subset, weights 300–600. Self-hosted and used only for Scripture references and the Creed. SIL Open Font License 1.1; licence in `src/assets/fonts/OFL-Newsreader.txt`.
+- **Hanken Grotesk** variable, latin subset, weights 300-800. Self-hosted. SIL Open Font License 1.1; licence in `src/assets/fonts/OFL-Hanken-Grotesk.txt`.
+- **Literata** variable, latin subset, weights 300-600. Self-hosted and used only for Scripture references and the Creed. SIL Open Font License 1.1; licence in `src/assets/fonts/OFL-Literata.txt`.
 
 Font files were downloaded from Google Fonts’ CDN on 16 December 2026 and are served from this site.
 
