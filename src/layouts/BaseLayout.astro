@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SEO from '../components/SEO.astro';
+import hankenFont from '../assets/fonts/hanken-latin-var.woff2?url';
+import literataFont from '../assets/fonts/literata-latin-var.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  print?: boolean;
+  preloadSerif?: boolean;
+  indexable?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  type,
+  noindex,
+  jsonLd,
+  print = false,
+  preloadSerif = false,
+  indexable = true,
+  bodyClass,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+      type={type}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <link
+      rel="preload"
+      href={hankenFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    {preloadSerif && (
+      <link
+        rel="preload"
+        href={literataFont}
+        as="font"
+        type="font/woff2"
+        crossorigin="anonymous"
+      />
+    )}
+  </head>
+  <body class:list={[bodyClass, { 'print-view': print }]}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main
+      id="main"
+      tabindex="-1"
+      data-pagefind-body={indexable ? true : undefined}
+      data-pagefind-ignore={indexable ? undefined : true}
+    >
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,854 @@
+---
+import { Image, Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { church, dna, library } from '../data/church';
+import sermons from '../data/sermons.json';
+import gatheringWide from '../assets/images/gathering-wide.jpg';
+import libraryShelves from '../assets/images/library-shelves.jpg';
+import { formatDate } from '../lib/format';
+import { absoluteUrl, href } from '../lib/site';
+import Icon from '../components/Icon.astro';
+
+const latest = sermons[0];
+const latestDate = formatDate(latest.date, 'long');
+const listenHref = latest.spotify || latest.source;
+const listenLabel = latest.spotify ? 'Listen on Spotify' : 'Listen at CDPC';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Church',
+    '@id': absoluteUrl('/#church'),
+    name: church.name,
+    alternateName: church.legalName,
+    url: absoluteUrl('/'),
+    logo: absoluteUrl('/images/logo.png'),
+    image: absoluteUrl('/og/cdpc-puchong.jpg'),
+    description: church.who,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: church.address.schema.streetAddress,
+      addressLocality: church.address.schema.addressLocality,
+      addressRegion: church.address.schema.addressRegion,
+      postalCode: church.address.schema.postalCode,
+      addressCountry: church.address.schema.addressCountry,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: church.coordinates.latitude,
+      longitude: church.coordinates.longitude,
+    },
+    hasMap: church.links.maps,
+    sameAs: [church.links.facebook],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': absoluteUrl('/#website'),
+    url: absoluteUrl('/'),
+    name: church.name,
+    description: church.tagline,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${absoluteUrl('/search/')}?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="A church in Puchong, Selangor"
+  description="A Presbyterian church in Puchong Jaya, Selangor. Sunday worship at 9:00 AM, with sermons, events and a children’s library."
+  jsonLd={jsonLd}
+>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="container">
+      <div class="home-hero__intro">
+        <h1 id="home-title" class="display">
+          <span class="hero-line">A church in Puchong,</span>{' '}
+          <span class="hero-line">gathered around Christ.</span>
+        </h1>
+        <div class="home-hero__side">
+          <p class="lede">{church.who}</p>
+          <div class="home-hero__actions">
+            <a class="button button--primary button--pill" href={href('/visit/')}>
+              Plan your visit
+            </a>
+            <a class="text-link" href={href('/visit/#what-to-expect')}>
+              What to expect
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="pillars" aria-label="Three centres">
+        {dna.map((pillar) => (
+          <li class="pillar">
+            <h2 class="pillar__title">{pillar.title}</h2>
+            <p>{pillar.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sunday-strip" aria-labelledby="sunday-heading">
+    <div class="container">
+      <h2 id="sunday-heading" class="sr-only">Sunday gathering</h2>
+      <div class="sunday-strip__grid">
+        <div class="sunday-strip__time">
+          <p class="sunday-strip__day">Sunday</p>
+          <p class="sunday-strip__clock">9:00 AM</p>
+        </div>
+        <address class="sunday-strip__address">
+          <span>Unit B-01, 7th Floor, IOI Boulevard</span>
+          <span>Jalan Kenari 5, Bandar Puchong Jaya</span>
+          <span>47170 Puchong, Selangor</span>
+          <a
+            class="external-link"
+            href={church.links.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Directions
+            <span class="sr-only"> (opens in Google Maps)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </address>
+        <div class="sunday-strip__action">
+          <a class="button button--secondary button--pill" href={href('/visit/')}>
+            Plan your visit
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="room-photo">
+    <Picture
+      src={gatheringWide}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      widths={[640, 960, 1280, 1600, 2048]}
+      sizes="100vw"
+      alt="The congregation of CDPC Puchong gathered in rows of chairs as a preacher speaks at the front."
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="container">
+      <span>A Sunday gathering at CDPC Puchong.</span>
+      <span class="meta">Photograph from the church</span>
+    </figcaption>
+  </figure>
+
+  <section class="section five-w" aria-labelledby="five-w-heading">
+    <div class="container five-w__grid">
+      <div class="five-w__heading">
+        <h2 id="five-w-heading">Who, what, when, where, Word.</h2>
+      </div>
+      <dl class="definition-list">
+        <div>
+          <dt>Who</dt>
+          <dd>
+            <p>{church.who}</p>
+            <a class="text-link" href={href('/about/')}>About the church</a>
+          </dd>
+        </div>
+        <div>
+          <dt>What</dt>
+          <dd>
+            <p>{church.what}</p>
+            <a class="text-link" href={href('/beliefs/')}>What we believe</a>
+          </dd>
+        </div>
+        <div>
+          <dt>When</dt>
+          <dd>
+            <p>Our worship service is held on Sundays at 9:00 AM.</p>
+            <a class="text-link" href={href('/worship/')}>How we worship</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Where</dt>
+          <dd>
+            <p>
+              Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5,
+              Bandar Puchong Jaya, 47170 Puchong, Selangor.
+            </p>
+            <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Word</dt>
+          <dd>
+            <p>{church.word}</p>
+            <a class="text-link" href={href('/sermons/')}>The sermon archive</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--band latest" aria-label="Latest sermon">
+    <div class="container latest__grid">
+      <div class="latest__meta">
+        <time datetime={latest.date}>{latestDate}</time>
+        <p>{latest.preacher}</p>
+        <p class="scripture">{latest.scripture}</p>
+        <p class="latest__label">Latest sermon</p>
+      </div>
+      <div class="latest__body">
+        <h2>{latest.title}</h2>
+        <div class="latest__actions">
+          <a class="button button--primary" href={listenHref} target="_blank" rel="noopener noreferrer">
+            {listenLabel}
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a class="text-link" href={href('/sermons/')}>All sermons</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section library-home" aria-labelledby="library-heading">
+    <div class="container library-home__grid">
+      <div class="library-home__media">
+        <Image
+          src={libraryShelves}
+          widths={[320, 580]}
+          sizes="(max-width: 900px) 100vw, 42vw"
+          alt="Children’s books on shelves in the church library."
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="library-home__copy">
+        <h2 id="library-heading">The Children’s Library</h2>
+        <p class="lede">{library.intro}</p>
+        <dl class="library-facts">
+          <div>
+            <dt>Every Saturday</dt>
+            <dd>10:00 AM – 2:00 PM</dd>
+          </div>
+          <div>
+            <dt>Story time</dt>
+            <dd>10:30 AM</dd>
+          </div>
+          <div>
+            <dt>Collection</dt>
+            <dd>4000+ English books for toddlers to adults</dd>
+          </div>
+        </dl>
+        <p>{library.collection}</p>
+        <div class="library-home__actions">
+          <a class="button button--secondary" href={href('/childrens-library/')}>
+            Visit the library page
+          </a>
+          <a
+            class="external-link"
+            href={church.links.childrensLibraryFacebook}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Library Facebook
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight church-life" aria-labelledby="life-heading">
+    <div class="container">
+      <div class="church-life__grid">
+        <div>
+          <h2 id="life-heading">This week</h2>
+          <dl class="week-list">
+            <div>
+              <dt>Sunday</dt>
+              <dd>Worship at 9:00 AM</dd>
+            </div>
+            <div>
+              <dt>Saturday</dt>
+              <dd>Children’s Library, 10:00 AM – 2:00 PM</dd>
+            </div>
+          </dl>
+          <a class="text-link" href={href('/events/')}>See the calendar</a>
+        </div>
+        <div>
+          <h2>News</h2>
+          <p class="church-life__copy">The church shares news and photos on Facebook.</p>
+          <a
+            class="text-link"
+            href={church.links.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit the Facebook page
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a class="text-link church-life__second" href={href('/news/')}>News at CDPC</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section close-cta" aria-labelledby="close-heading">
+    <div class="container close-cta__inner">
+      <h2 id="close-heading">Join us this Sunday at 9:00 AM.</h2>
+      <p>
+        7th Floor, IOI Boulevard, Bandar Puchong Jaya.
+        The Children’s Library meets on Saturdays.
+      </p>
+      <div class="close-cta__actions">
+        <a class="button button--primary button--pill" href={href('/visit/')}>
+          Plan your visit
+        </a>
+        <a
+          class="button button--secondary button--pill"
+          href={church.links.whatsappVisit}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Message us on WhatsApp
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-hero {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem) 0;
+  }
+
+  .home-hero__intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: end;
+    animation: hero-in 520ms var(--ease) both;
+  }
+
+  .home-hero h1 {
+    grid-column: 1 / span 8;
+    font-size: clamp(2.8rem, 5.6vw, 5rem);
+    line-height: 0.96;
+  }
+
+  @media (min-width: 681px) {
+    .hero-line {
+      display: block;
+    }
+  }
+
+  .home-hero__side {
+    grid-column: 9 / span 4;
+    padding-bottom: 0.35rem;
+  }
+
+  .home-hero__side .lede {
+    font-size: clamp(1rem, 1.15vw, 1.15rem);
+    line-height: 1.6;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .home-hero__actions .text-link {
+    font-size: 0.9375rem;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    animation: hero-in 520ms 100ms var(--ease) both;
+  }
+
+  .pillar {
+    padding: 1.5rem clamp(1rem, 2.25vw, 2.25rem) 0 0;
+  }
+
+  .pillar + .pillar {
+    padding-left: clamp(1rem, 2.25vw, 2.25rem);
+    border-left: 1px solid var(--line);
+  }
+
+  .pillar__title {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .pillar p {
+    margin-top: 0.65rem;
+    max-width: 33ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .sunday-strip {
+    background: var(--mint);
+    border-block: 1px solid var(--line);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .sunday-strip__grid {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.9fr) minmax(15rem, 1.3fr) auto;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .sunday-strip__day {
+    color: var(--teal);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .sunday-strip__clock {
+    margin-top: 0.1rem;
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sunday-strip__address {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-style: normal;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sunday-strip__address .external-link {
+    margin-top: 0.45rem;
+    font-weight: 600;
+  }
+
+  .sunday-strip__action {
+    justify-self: end;
+  }
+
+  .room-photo {
+    margin-top: 0;
+  }
+
+  .room-photo picture,
+  .room-photo img {
+    width: 100%;
+  }
+
+  .room-photo img {
+    aspect-ratio: 2048 / 800;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .room-photo figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 2rem;
+    padding-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .five-w {
+    padding-top: clamp(4rem, 8vw, 7rem);
+  }
+
+  .five-w__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .five-w__heading {
+    grid-column: 1 / span 4;
+  }
+
+  .five-w__heading h2 {
+    max-width: 9ch;
+  }
+
+  .five-w__grid .definition-list {
+    grid-column: 5 / span 8;
+  }
+
+  .five-w .definition-list dd p {
+    max-width: 58ch;
+  }
+
+  .five-w .definition-list .text-link {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .latest__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+
+  .latest__meta {
+    grid-column: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .latest__meta > time {
+    font-weight: 600;
+  }
+
+  .latest__meta > p {
+    color: var(--ink-soft);
+  }
+
+  .latest__meta .scripture {
+    margin-top: 0.35rem;
+  }
+
+  .latest__label {
+    margin-top: 1.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .latest__body {
+    grid-column: 5 / span 8;
+  }
+
+  .latest__body h2 {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+    line-height: 1.02;
+  }
+
+  .latest__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .library-home__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .library-home__media img {
+    width: 100%;
+    aspect-ratio: 580 / 255;
+    object-fit: cover;
+  }
+
+  .library-home__copy h2 {
+    max-width: 12ch;
+  }
+
+  .library-home__copy .lede {
+    margin-top: 1.25rem;
+  }
+
+  .library-facts {
+    margin: clamp(1.5rem, 3vw, 2rem) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .library-facts > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 1.3fr);
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+
+  .library-facts dt {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .library-facts dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .library-home__copy > p {
+    max-width: 58ch;
+  }
+
+  .library-home__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .library-home__actions .external-link {
+    min-height: 44px;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .church-life {
+    border-top: 1px solid var(--line);
+  }
+
+  .church-life__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .church-life h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  }
+
+  .week-list {
+    margin: 1.5rem 0 0.75rem;
+    max-width: 32rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .week-list > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .week-list dt {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .week-list dd {
+    margin: 0;
+  }
+
+  .church-life__copy {
+    margin: 1.5rem 0 0.75rem;
+    max-width: 38ch;
+    color: var(--ink-soft);
+  }
+
+  .church-life .text-link {
+    margin-right: 1.25rem;
+  }
+
+  .close-cta {
+    background: var(--mint);
+    border-top: 1px solid var(--line);
+  }
+
+  .close-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .close-cta h2 {
+    max-width: 12ch;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 0.98;
+  }
+
+  .close-cta p {
+    margin-top: 1.5rem;
+    max-width: 38ch;
+    color: var(--ink-soft);
+  }
+
+  .close-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 900px) {
+    .home-hero__intro {
+      grid-template-columns: 1fr;
+    }
+
+    .home-hero h1,
+    .home-hero__side {
+      grid-column: 1 / -1;
+    }
+
+    .home-hero h1 {
+      max-width: 14ch;
+    }
+
+    .home-hero__side {
+      max-width: 52ch;
+    }
+
+    .five-w__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .five-w__heading,
+    .five-w__grid .definition-list {
+      grid-column: 1 / -1;
+    }
+
+    .five-w__heading h2 {
+      max-width: 16ch;
+    }
+
+    .latest__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .latest__meta,
+    .latest__body {
+      grid-column: 1 / -1;
+    }
+
+    .latest__meta {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: 0.25rem 1.5rem;
+      align-items: baseline;
+    }
+
+    .latest__meta .scripture {
+      margin-top: 0;
+    }
+
+    .latest__label {
+      display: none;
+    }
+
+    .library-home__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .library-home__media {
+      max-width: 34rem;
+    }
+
+    .church-life__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sunday-strip__grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-block: 1.5rem;
+    }
+
+    .sunday-strip__action {
+      justify-self: start;
+    }
+
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .pillar,
+    .pillar + .pillar {
+      padding: 1.25rem 0;
+      border-left: 0;
+    }
+
+    .pillar + .pillar {
+      border-top: 1px solid var(--line);
+    }
+
+    .pillar p {
+      max-width: 46ch;
+    }
+
+    .room-photo img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .room-photo figcaption {
+      display: block;
+    }
+
+    .room-photo figcaption .meta {
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    .library-facts > div,
+    .week-list > div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .latest__meta {
+      display: flex;
+    }
+
+    .latest__meta .latest__label {
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .close-cta__actions {
+      width: 100%;
+    }
+
+    .close-cta__actions .button {
+      width: 100%;
+    }
+  }
+</style>

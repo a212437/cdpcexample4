@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { href } from '../lib/site';
+
+const description =
+  'Search the CDPC Puchong website: sermons, leadership, beliefs, worship, events, the Children’s Library and visiting information.';
+---
+
+<BaseLayout
+  title="Search"
+  description={description}
+  noindex
+  indexable={false}
+  bodyClass="search-page"
+>
+  <PageHeader
+    title="Search"
+    lead="Search the whole site: sermons, beliefs, leadership, events, the library and visiting information."
+  />
+
+  <section class="section section--tight search" aria-labelledby="search-heading">
+    <div class="container search__inner">
+      <h2 id="search-heading" class="sr-only">Search this site</h2>
+
+      <form class="search-form" role="search" action={href('/search/')} method="get" data-search-form>
+        <label class="search-form__label" for="search-input">What are you looking for?</label>
+        <div class="search-form__field">
+          <input
+            class="search-form__input"
+            id="search-input"
+            name="q"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Sermon, Bible book, visit…"
+            data-search-input
+          />
+          <button class="button button--primary" type="submit">Search</button>
+        </div>
+      </form>
+
+      <noscript>
+        <p class="search__notice">
+          Search needs JavaScript. You can still browse
+          <a href={href('/sermons/')}>the sermon archive</a>,
+          <a href={href('/beliefs/')}>what we believe</a>, or
+          <a href={href('/visit/')}>visiting information</a>.
+        </p>
+      </noscript>
+
+      <p class="search__status" data-search-status aria-live="polite">
+        Results appear here once you search.
+      </p>
+
+      <p class="search__empty" data-search-empty hidden>
+        No matching pages. You can browse the <a href={href('/sermons/')}>sermon archive</a>,
+        <a href={href('/beliefs/')}>beliefs</a>, or <a href={href('/visit/')}>visit page</a>.
+      </p>
+
+      <ol class="search-results" data-search-results></ol>
+
+      <div class="search-links no-print">
+        <p>Browse instead</p>
+        <ul>
+          <li><a href={href('/sermons/')}>Sermons</a></li>
+          <li><a href={href('/beliefs/')}>Beliefs</a></li>
+          <li><a href={href('/worship/')}>Worship</a></li>
+          <li><a href={href('/about/leadership/')}>Leadership</a></li>
+          <li><a href={href('/childrens-library/')}>Children’s Library</a></li>
+          <li><a href={href('/visit/')}>Visit</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/search';
+</script>
+
+<style>
+  .search-form__label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .search-form__field {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 44rem;
+  }
+
+  .search-form__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 1rem;
+  }
+
+  .search-form__input::placeholder {
+    color: #5d706e;
+  }
+
+  .search-form__input:hover {
+    border-color: var(--ink-soft);
+  }
+
+  .search-form__input:focus-visible {
+    border-color: var(--ink);
+  }
+
+  .search__status {
+    margin-top: 1.5rem;
+    min-height: 1.5em;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .search__empty {
+    margin-top: 0.5rem;
+    max-width: 62ch;
+    font-size: 0.9375rem;
+  }
+
+  .search__empty a {
+    font-weight: 600;
+  }
+
+  .search__notice {
+    margin-top: 1.25rem;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .search-results {
+    margin-top: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .search-result {
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .search-result:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .search-result__title {
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .search-result__title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .search-result__title a:hover {
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .search-result__excerpt {
+    margin-top: 0.5rem;
+    max-width: 68ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .search-result__excerpt :global(mark) {
+    background: var(--mint-deep);
+    color: var(--ink);
+    padding: 0 0.08em;
+  }
+
+  .search-links {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .search-links p {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .search-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.35rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .search-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 560px) {
+    .search-form__field {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .search-form__field .button {
+      width: 100%;
+    }
+  }
+</style>

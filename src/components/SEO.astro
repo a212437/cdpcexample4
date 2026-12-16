@@ -1,0 +1,62 @@
+---
+import { SITE_ORIGIN } from '../data/church';
+import { absoluteUrl, href } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  image = '/og/cdpc-puchong.jpg',
+  imageAlt = 'A Sunday gathering at CDPC Puchong',
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title === 'CDPC Puchong' ? title : `${title} | CDPC Puchong`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE_ORIGIN).href;
+const imageUrl = absoluteUrl(image);
+const json = jsonLd
+  ? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+  : null;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta name="theme-color" content="#ffffff" />
+<meta name="color-scheme" content="light" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="CDPC Puchong" />
+<meta property="og:locale" content="en_MY" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<link rel="icon" href={href('/favicon.ico')} sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href={href('/favicon-32x32.png')} />
+<link rel="icon" type="image/png" sizes="16x16" href={href('/favicon-16x16.png')} />
+<link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+<link rel="manifest" href={href('/site.webmanifest')} />
+<meta name="msapplication-config" content="none" />
+
+{json && <script type="application/ld+json" set:html={json} />}

@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { church } from '../data/church';
+import { footerGroups, href } from '../lib/site';
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-wordmark">CDPC Puchong</p>
+        <p class="footer-church">City Discipleship Presbyterian Church</p>
+        <p class="footer-intro">
+          A church in Puchong Jaya, gathered for Christ-centred worship,
+          Scripture-based expository preaching and grace-enabled spirituality.
+        </p>
+        <div class="footer-practical">
+          <p><strong>Sunday</strong> 9:00 AM</p>
+          <p>
+            <strong>Address</strong>
+            Unit B-01, 7th Floor, IOI Boulevard,<br />
+            Jalan Kenari 5, Bandar Puchong Jaya,<br />
+            47170 Puchong, Selangor
+          </p>
+        </div>
+        <ul class="footer-contact">
+          <li>
+            <a href={church.links.whatsappVisit} target="_blank" rel="noopener noreferrer">
+              WhatsApp the church
+              <span class="sr-only"> (opens in a new tab)</span>
+              <Icon name="external" size={15} />
+            </a>
+          </li>
+          <li>
+            <a href={church.links.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+              <span class="sr-only"> (opens in a new tab)</span>
+              <Icon name="external" size={15} />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {footerGroups.map((group) => (
+        <nav class="footer-group" aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((item) => (
+              <li><a href={href(item.href)}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} City Discipleship Presbyterian Church</p>
+      <p>Built for CDPC Puchong.</p>
+    </div>
+  </div>
+</footer>

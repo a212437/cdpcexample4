@@ -1,0 +1,48 @@
+---
+import NavLinks from './NavLinks.astro';
+import Icon from './Icon.astro';
+import { href } from '../lib/site';
+
+const logo = href('/images/logo.png');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={href('/')} aria-label="CDPC Puchong home">
+      <img
+        src={logo}
+        width="400"
+        height="279"
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+      />
+    </a>
+
+    <div class="desktop-nav">
+      <NavLinks variant="desktop" />
+    </div>
+
+    <div class="header-actions">
+      <a class="search-link" href={href('/search/')} aria-label="Search this site">
+        <Icon name="search" size={21} />
+      </a>
+      <a class="button button--primary button--pill header-cta" href={href('/visit/')}>
+        Plan your visit
+      </a>
+
+      <details class="mobile-menu" data-nav-menu>
+        <summary class="mobile-menu__toggle">
+          <span>Menu</span>
+          <Icon name="chevron-down" size={17} class="chevron" />
+        </summary>
+        <div class="mobile-menu__panel">
+          <NavLinks variant="mobile" />
+          <div class="mobile-menu__footer">
+            <p>Sunday, 9:00 AM<br />7th Floor, IOI Boulevard, Puchong Jaya</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

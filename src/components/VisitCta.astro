@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+import { church } from '../data/church';
+import { href } from '../lib/site';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const {
+  heading = 'Join us this Sunday.',
+  text = 'Worship begins at 9:00 AM on the 7th floor of IOI Boulevard, Bandar Puchong Jaya.',
+} = Astro.props;
+---
+
+<aside class="visit-cta" aria-label="Visit CDPC Puchong">
+  <div class="container visit-cta__inner">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="visit-cta__actions">
+      <a class="button button--primary" href={href('/visit/')}>Plan your visit</a>
+      <a
+        class="button button--secondary"
+        href={church.links.whatsappVisit}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp
+        <span class="sr-only"> (opens in a new tab)</span>
+        <Icon name="external" size={15} />
+      </a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .visit-cta {
+    background: var(--mint);
+    border-top: 1px solid var(--line);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .visit-cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+
+  .visit-cta h2 {
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    max-width: 12ch;
+  }
+
+  .visit-cta p {
+    margin-top: 0.75rem;
+    max-width: 44ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .visit-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 560px) {
+    .visit-cta__actions {
+      width: 100%;
+    }
+
+    .visit-cta__actions .button {
+      width: 100%;
+    }
+  }
+</style>

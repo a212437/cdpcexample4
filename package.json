@@ -7,9 +7,9 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "build": "astro check && astro build && pagefind --site dist --base-url /cdpcexample4/",
+    "build": "astro check && astro build && pagefind --site dist",
     "preview": "astro preview",
-    "search-index": "pagefind --site dist --base-url /cdpcexample4/",
+    "search-index": "pagefind --site dist",
     "audit:links": "node scripts/check-links.mjs"
   },
   "dependencies": {

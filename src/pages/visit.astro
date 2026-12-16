@@ -1,0 +1,640 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Embed from '../components/Embed.astro';
+import Icon from '../components/Icon.astro';
+import { church } from '../data/church';
+import { href, absoluteUrl } from '../lib/site';
+import { pageSchema } from '../lib/schema';
+
+const description =
+  'Plan your visit to CDPC Puchong: Sunday worship at 9:00 AM on the 7th floor of IOI Boulevard, Bandar Puchong Jaya. Directions, what to expect and how to ask a question.';
+
+const faqs = [
+  {
+    question: 'What time is worship?',
+    answer: 'Worship is held on Sundays at 9:00 AM.',
+  },
+  {
+    question: 'Where does the church meet?',
+    answer:
+      'The church meets on the 7th floor of IOI Boulevard: Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor.',
+  },
+  {
+    question: 'What happens during the service?',
+    answer: church.worshipDescription,
+  },
+  {
+    question: 'Is there a children’s programme on Sunday?',
+    answer:
+      'The church’s website does not publish details of a Sunday children’s programme. The Children’s Library meets on Saturdays from 10:00 AM to 2:00 PM, with story time at 10:30 AM. For Sunday provision, please message the church.',
+  },
+  {
+    question: 'What should I wear?',
+    answer:
+      'The church’s website does not publish a dress code. If you would like to ask, message the church on WhatsApp before you come.',
+  },
+  {
+    question: 'How do I get there?',
+    answer:
+      'The church publishes Google Maps and Waze links for IOI Boulevard, Bandar Puchong Jaya. The website does not publish parking or public-transport details.',
+  },
+  {
+    question: 'Can I ask a question before I come?',
+    answer:
+      'Yes. The church publishes WhatsApp links for questions and for planning a visit. There is no contact form on this site.',
+  },
+];
+
+const jsonLd = [
+  ...pageSchema({
+    name: 'Plan your visit to CDPC Puchong',
+    description,
+    path: '/visit/',
+    type: 'WebPage',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Visit', path: '/visit/' },
+    ],
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${absoluteUrl('/visit/')}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title="Plan your visit" description={description} jsonLd={jsonLd} print>
+  <PageHeader
+    title="Plan your visit"
+    lead="A simple answer to the practical questions: when, where, and what happens on a Sunday."
+  >
+    <div class="visit-aside" slot="aside">
+      <p class="visit-aside__day">Sunday</p>
+      <p class="visit-aside__time">9:00 AM</p>
+      <p class="visit-aside__place">7th Floor, IOI Boulevard<br />Bandar Puchong Jaya</p>
+      <button class="print-button" type="button" data-print hidden>
+        <Icon name="print" size={18} />
+        Print these details
+      </button>
+    </div>
+  </PageHeader>
+
+  <section class="section section--tight visit-actions" aria-labelledby="visit-actions-heading">
+    <div class="container">
+      <h2 id="visit-actions-heading" class="sr-only">Visit actions</h2>
+      <div class="visit-actions__grid">
+        <a
+          class="button button--primary button--pill"
+          href={church.links.whatsappVisit}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp: I’m planning to visit
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+        <a
+          class="button button--secondary"
+          href={church.links.maps}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Maps
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+        <a
+          class="button button--secondary"
+          href={church.links.waze}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Waze
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </div>
+      <p class="visit-actions__note">
+        The WhatsApp message is prefilled with “Hi, I’m planning to visit this Sunday”.
+        You can change it before sending.
+      </p>
+    </div>
+  </section>
+
+  <section class="section visit-when" id="when-and-where" aria-labelledby="when-heading">
+    <div class="container visit-when__grid">
+      <div>
+        <h2 id="when-heading">When and where</h2>
+        <p class="visit-when__day">Sunday</p>
+        <p class="visit-when__clock">9:00 AM</p>
+      </div>
+      <div class="visit-when__details">
+        <h3>Address</h3>
+        <address>
+          {church.address.lines.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="visit-when__links">
+          <a
+            class="text-link"
+            href={church.links.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Directions in Google Maps
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a
+            class="text-link"
+            href={church.links.waze}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Directions in Waze
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="map-heading">
+    <div class="container visit-map">
+      <div class="visit-map__head">
+        <h2 id="map-heading">The map</h2>
+        <p>
+          The map is provided by Google. It loads only when you ask it to; until then,
+          no request is made to Google.
+        </p>
+      </div>
+      <Embed
+        src={church.embeds.map}
+        title="Map showing CDPC Puchong at IOI Boulevard, Bandar Puchong Jaya"
+        label="CDPC Puchong on Google Maps"
+        description="Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya."
+        fallbackHref={church.links.maps}
+        fallbackLabel="Open the location in Google Maps"
+      />
+    </div>
+  </section>
+
+  <section class="section section--band" id="what-to-expect" aria-labelledby="expect-heading">
+    <div class="container expect">
+      <div class="expect__heading">
+        <h2 id="expect-heading">What to expect</h2>
+        <p class="meta">From the church’s published description</p>
+      </div>
+      <div class="expect__body">
+        <p class="lede">
+          “We gather for fellowship on Sundays at 9:00 AM. We spend time worshiping God
+          through songs and prayer, and we listen to our pastors and teachers speak words
+          of hope from God’s Word.”
+        </p>
+        <p>
+          The church describes itself as an international mix of cultures, generations and
+          mother tongues, seeking common ground in Christ. Its teaching is intergenerational:
+          formal teaching, small-group discussion, informal fellowship, and food together.
+        </p>
+        <p>
+          The website does not publish a service length, a dress code, parking details or a
+          separate Sunday programme for children. If any of those matter for your visit,
+          message the church before you come.
+        </p>
+        <div class="expect__actions">
+          <a
+            class="button button--primary"
+            href={church.links.whatsappVisit}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ask the church
+            <span class="sr-only"> (opens WhatsApp in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a class="text-link" href={href('/worship/')}>How we worship</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="children" aria-labelledby="children-heading">
+    <div class="container visit-children">
+      <div>
+        <h2 id="children-heading">Children and the library</h2>
+      </div>
+      <div>
+        <p>
+          The Children’s Library is the church’s published provision for families. It meets
+          every Saturday from 10:00 AM to 2:00 PM, with story time at 10:30 AM. The collection
+          is 4000+ English books for toddlers to adults.
+        </p>
+        <p>
+          The website does not publish details of a crèche or Sunday school. Please ask the
+          church if you need to know about Sunday provision.
+        </p>
+        <a class="text-link" href={href('/childrens-library/')}>About the Children’s Library</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight faq" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="faq__head">
+        <h2 id="faq-heading">Questions before you come</h2>
+        <p class="meta">Answers use only what the church publishes.</p>
+      </div>
+      <div class="faq__list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.question}</summary>
+            <div class="faq-item__answer">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight visit-source" aria-labelledby="visit-source-heading">
+    <div class="container">
+      <h2 id="visit-source-heading">A note on this page</h2>
+      <p>
+        Everything here comes from the church’s own website: its worship page, its location
+        page, the Children’s Library page and its published WhatsApp links. Where the source
+        is silent, this page says so rather than guessing.
+      </p>
+      <p>
+        <a
+          class="external-link"
+          href={church.source.where}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Where we gather on the church’s original site
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .visit-aside {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visit-aside__day {
+    color: var(--teal);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .visit-aside__time {
+    margin-top: 0.15rem;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+
+  .visit-aside__place {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .visit-aside .print-button {
+    margin-top: 1rem;
+  }
+
+  .visit-actions {
+    padding-top: 0;
+  }
+
+  .visit-actions__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .visit-actions__note {
+    margin-top: 1rem;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .visit-when__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+
+  .visit-when h2 {
+    max-width: 10ch;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .visit-when__day {
+    color: var(--teal);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .visit-when__clock {
+    margin-top: 0.4rem;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 600;
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visit-when__details h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .visit-when__details address {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.75rem;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .visit-when__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .visit-when__links .text-link {
+    font-size: 0.9375rem;
+  }
+
+  .visit-map {
+    max-width: 66rem;
+  }
+
+  .visit-map__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .visit-map__head h2 {
+    max-width: 10ch;
+  }
+
+  .visit-map__head p {
+    max-width: 42ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .expect {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .expect__heading h2 {
+    max-width: 10ch;
+  }
+
+  .expect__heading .meta {
+    margin-top: 1rem;
+    max-width: 24ch;
+  }
+
+  .expect__body p + p {
+    margin-top: 1.25rem;
+  }
+
+  .expect__body > p:not(.lede) {
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 0.96875rem;
+  }
+
+  .expect__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .visit-children {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .visit-children h2 {
+    max-width: 10ch;
+  }
+
+  .visit-children p {
+    max-width: 62ch;
+  }
+
+  .visit-children p + p {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.96875rem;
+  }
+
+  .visit-children .text-link {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .faq__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .faq__head h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  }
+
+  .faq__list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line-strong);
+    break-inside: avoid;
+  }
+
+  .faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 60px;
+    padding-block: 1.15rem;
+    list-style: none;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    flex: 0 0 auto;
+    color: var(--teal);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item__answer {
+    padding-bottom: 1.35rem;
+    max-width: 68ch;
+  }
+
+  .faq-item__answer p {
+    color: var(--ink-soft);
+  }
+
+  .visit-source {
+    max-width: 62ch;
+    padding-top: 0;
+  }
+
+  .visit-source h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .visit-source p {
+    margin-top: 0.65rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .visit-source .external-link {
+    min-height: 44px;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .visit-when__grid,
+    .expect,
+    .visit-children {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .visit-when h2,
+    .expect__heading h2,
+    .visit-children h2 {
+      max-width: 14ch;
+    }
+
+    .expect__heading .meta {
+      margin-top: 0.35rem;
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .visit-when__clock {
+      font-size: clamp(4.5rem, 20vw, 7rem);
+    }
+
+    .visit-actions__grid .button {
+      width: 100%;
+    }
+  }
+
+  @media print {
+    .visit-actions,
+    .visit-map,
+    .visit-source,
+    .faq-item summary::after {
+      display: none !important;
+    }
+
+    .visit-aside {
+      text-align: left;
+    }
+
+    .visit-aside__time {
+      font-size: 22pt;
+    }
+
+    .visit-when,
+    .expect,
+    .visit-children,
+    .faq {
+      padding-block: 0.8rem;
+    }
+
+    .visit-when__clock {
+      font-size: 28pt;
+      line-height: 1;
+    }
+
+    .expect,
+    .visit-children {
+      display: block;
+    }
+
+    .expect__body p,
+    .visit-children p {
+      font-size: 10.5pt;
+    }
+
+    .faq-item summary {
+      padding-block: 0.5rem;
+      font-size: 11pt;
+    }
+
+    .faq-item__answer {
+      padding-bottom: 0.5rem;
+    }
+
+    .faq-item[open] .faq-item__answer,
+    .faq-item__answer {
+      display: block;
+    }
+  }
+</style>

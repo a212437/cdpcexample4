@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { church } from '../data/church';
+import { href } from '../lib/site';
+import { pageSchema } from '../lib/schema';
+
+const description =
+  'Contact CDPC Puchong on WhatsApp, find the church on Facebook, or visit on Sunday at 9:00 AM on the 7th floor of IOI Boulevard, Bandar Puchong Jaya.';
+
+const jsonLd = pageSchema({
+  name: 'Contact CDPC Puchong',
+  description,
+  path: '/contact/',
+  type: 'ContactPage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ],
+});
+---
+
+<BaseLayout title="Contact" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    title="Contact"
+    lead="The church publishes WhatsApp and Facebook. There is no contact form on this site."
+  />
+
+  <section class="section section--tight contact" aria-labelledby="contact-heading">
+    <div class="container contact__grid">
+      <div class="contact__primary">
+        <h2 id="contact-heading">WhatsApp</h2>
+        <p>
+          WhatsApp is the contact route the church publishes. Use the visit link if you are
+          planning to come on Sunday; the message is already written for you.
+        </p>
+        <div class="contact__actions">
+          <a
+            class="button button--primary button--pill"
+            href={church.links.whatsappVisit}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            I’m planning to visit
+            <span class="sr-only"> (opens WhatsApp in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a
+            class="button button--secondary"
+            href={church.links.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Message the church
+            <span class="sr-only"> (opens WhatsApp in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </div>
+        <p class="contact__fineprint">
+          WhatsApp opens in a new tab or in the WhatsApp app, depending on your device.
+          Messages are handled by WhatsApp, not by this website.
+        </p>
+      </div>
+
+      <div class="contact__details">
+        <h2>Find us</h2>
+        <address>
+          {church.address.lines.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="contact__links">
+          <a
+            class="text-link"
+            href={church.links.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Maps
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a
+            class="text-link"
+            href={church.links.waze}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Waze
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </p>
+        <p class="contact__sunday">Sunday worship at 9:00 AM</p>
+        <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band contact-more" aria-labelledby="more-heading">
+    <div class="container contact-more__grid">
+      <div>
+        <h2 id="more-heading">Elsewhere</h2>
+        <p>
+          The church posts news and photographs on Facebook, and publishes sermons on its
+          website and Spotify.
+        </p>
+      </div>
+      <ul class="contact-more__list">
+        <li>
+          <a
+            class="external-link"
+            href={church.links.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </li>
+        <li>
+          <a class="external-link" href={church.links.childrensLibraryFacebook} target="_blank" rel="noopener noreferrer">
+            Children’s Library on Facebook
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </li>
+        <li><a href={href('/sermons/')}>Sermon archive</a></li>
+        <li><a href={href('/events/')}>Calendar</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight contact-note" aria-labelledby="contact-note-heading">
+    <div class="container">
+      <h2 id="contact-note-heading">What the church does not publish</h2>
+      <p>
+        The church’s website does not list an email address, a phone number for display, or
+        office hours. This page does not invent them. WhatsApp is the published route.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .contact__primary h2,
+  .contact__details h2 {
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  }
+
+  .contact__primary > p {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .contact__fineprint {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .contact__details {
+    padding-top: 0.25rem;
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+    border-left: 1px solid var(--line);
+  }
+
+  .contact__details address {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.85rem;
+    font-style: normal;
+    line-height: 1.65;
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .contact__links .text-link,
+  .contact__details > .text-link {
+    font-size: 0.9375rem;
+  }
+
+  .contact__sunday {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--teal);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .contact-more__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .contact-more h2 {
+    max-width: 10ch;
+  }
+
+  .contact-more p {
+    margin-top: 1rem;
+    max-width: 48ch;
+  }
+
+  .contact-more__list {
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .contact-more__list li {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .contact-more__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 52px;
+    font-weight: 600;
+  }
+
+  .contact-note {
+    max-width: 62ch;
+  }
+
+  .contact-note h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .contact-note p {
+    margin-top: 0.65rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 800px) {
+    .contact__grid,
+    .contact-more__grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .contact__details {
+      padding-left: 0;
+      padding-top: 1.5rem;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-more h2 {
+      max-width: 14ch;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .contact__actions .button {
+      width: 100%;
+    }
+  }
+</style>

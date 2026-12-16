@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+  wide?: boolean;
+}
+
+const { title, lead, wide = false } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<header class:list={['page-hero', { 'page-hero--wide': wide }]}>
+  <div class="container page-hero__grid">
+    <div class="page-hero__main">
+      <h1>{title}</h1>
+      {lead && <p class="lede">{lead}</p>}
+    </div>
+    {hasAside && (
+      <div class="page-hero__aside">
+        <slot name="aside" />
+      </div>
+    )}
+  </div>
+</header>

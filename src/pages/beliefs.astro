@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import VisitCta from '../components/VisitCta.astro';
+import Icon from '../components/Icon.astro';
+import { apostlesCreed, bibleStatement, fivePoints } from '../data/beliefs';
+import { pageSchema } from '../lib/schema';
+
+const description =
+  'What CDPC Puchong believes: the story of the world in five points, a statement about the Bible, and the Apostles’ Creed, reproduced word for word.';
+
+const jsonLd = pageSchema({
+  name: 'What we believe',
+  description,
+  path: '/beliefs/',
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Beliefs', path: '/beliefs/' },
+  ],
+});
+
+const slug = (name: string) => name.toLowerCase();
+---
+
+<BaseLayout title="What we believe" description={description} jsonLd={jsonLd} print preloadSerif>
+  <PageHeader
+    title="What we believe"
+    lead="We believe that the story of the world can be summarised in five points."
+  >
+    <button class="print-button" type="button" data-print hidden slot="aside">
+      <Icon name="print" size={18} />
+      Print this page
+    </button>
+  </PageHeader>
+
+  <section class="section section--tight beliefs" aria-labelledby="beliefs-heading">
+    <div class="container">
+      <h2 id="beliefs-heading" class="sr-only">The five points</h2>
+      <ol class="belief-points">
+        {fivePoints.map((point, index) => (
+          <li class="belief-point" id={slug(point.name)}>
+            <span class="belief-point__number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div class="belief-point__body">
+              <h3>{point.name}</h3>
+              <p>{point.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="bible-heading">
+    <div class="container">
+      <div class="panel bible-statement">
+        <h2 id="bible-heading">The Bible</h2>
+        <p>
+          {bibleStatement.before}
+          <a
+            class="external-link"
+            href={bibleStatement.nicene.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {bibleStatement.nicene.label}
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={14} />
+          </a>
+          {bibleStatement.middle}
+          <a
+            class="external-link"
+            href={bibleStatement.westminster.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {bibleStatement.westminster.label}
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={14} />
+          </a>
+          {bibleStatement.after}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band creed" aria-labelledby="creed-heading">
+    <div class="container creed__inner">
+      <h2 id="creed-heading">The Apostles’ Creed</h2>
+      <div class="creed__body">
+        {apostlesCreed.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="source-heading">
+    <div class="container">
+      <div class="belief-source">
+        <h2 id="source-heading">A word-for-word source</h2>
+        <p>
+          The five points, the statement about the Bible and the Apostles’ Creed are
+          reproduced from the church’s published statement of faith without paraphrasing.
+        </p>
+        <a
+          class="external-link"
+          href="https://puchong.cdpc.my/what-we-believe"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          What we believe on the church’s original site
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  .belief-points {
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .belief-point {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .belief-point__number {
+    color: var(--teal);
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .belief-point__body {
+    max-width: 68ch;
+  }
+
+  .belief-point h3 {
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    line-height: 1.05;
+  }
+
+  .belief-point p {
+    margin-top: 0.9rem;
+  }
+
+  .bible-statement {
+    max-width: 62rem;
+  }
+
+  .bible-statement h2 {
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  }
+
+  .bible-statement p {
+    margin-top: 1rem;
+    max-width: 66ch;
+  }
+
+  .bible-statement .external-link .icon {
+    display: inline-block;
+  }
+
+  .creed__inner {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .creed h2 {
+    max-width: 8ch;
+  }
+
+  .creed__body {
+    max-width: 62ch;
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    line-height: 1.75;
+    font-optical-sizing: auto;
+  }
+
+  .creed__body p + p {
+    margin-top: 1.5em;
+  }
+
+  .belief-source {
+    max-width: 58ch;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .belief-source h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .belief-source p {
+    margin-top: 0.6rem;
+    color: var(--ink-soft);
+    font-size: 0.96875rem;
+  }
+
+  .belief-source .external-link {
+    margin-top: 0.5rem;
+    min-height: 44px;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 800px) {
+    .creed__inner {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .creed h2 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .belief-point {
+      grid-template-columns: 2.8rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .belief-point__number {
+      font-size: 1.7rem;
+    }
+  }
+
+  @media print {
+    .belief-points {
+      border-top: 0;
+    }
+
+    .belief-point {
+      display: block;
+      padding-block: 0.8rem;
+    }
+
+    .belief-point__number {
+      display: none;
+    }
+
+    .belief-point h3 {
+      font-size: 13pt;
+    }
+
+    .creed {
+      padding-block: 1rem;
+      border-top: 1px solid #bbb;
+    }
+
+    .creed__inner {
+      display: block;
+    }
+
+    .creed__body {
+      max-width: none;
+      font-size: 11pt;
+      line-height: 1.55;
+    }
+  }
+</style>

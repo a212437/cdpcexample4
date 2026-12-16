@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import VisitCta from '../components/VisitCta.astro';
+import Icon from '../components/Icon.astro';
+import { church } from '../data/church';
+import { href } from '../lib/site';
+import { pageSchema } from '../lib/schema';
+
+const description =
+  'News from CDPC Puchong. The church shares its latest news, photographs and changes on Facebook.';
+
+const jsonLd = pageSchema({
+  name: 'News at CDPC Puchong',
+  description,
+  path: '/news/',
+  type: 'CollectionPage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'News', path: '/news/' },
+  ],
+});
+---
+
+<BaseLayout title="News" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    title="News"
+    lead="The church shares its news and photographs on Facebook. This page points there rather than copying the feed."
+  />
+
+  <section class="section section--tight news" aria-labelledby="news-heading">
+    <div class="container news__grid">
+      <div>
+        <h2 id="news-heading">From our Facebook</h2>
+        <p class="news__copy">
+          CDPC Puchong posts updates, photographs and changes on its Facebook page. That page
+          is the church’s own channel, so it is the right place to see what is current.
+        </p>
+        <p>
+          This site does not embed or reproduce the Facebook feed. Nothing from Facebook loads
+          unless you choose to follow the link.
+        </p>
+        <a
+          class="button button--primary"
+          href={church.links.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit the Facebook page
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </div>
+      <div class="news__note">
+        <h2>For practical updates</h2>
+        <p>
+          Service time, address and the weekly rhythm are kept on this site. For one-off
+          changes, the church’s Facebook page and calendar are the published sources.
+        </p>
+        <a class="text-link" href={href('/events/')}>See the calendar</a>
+        <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band news-note" aria-labelledby="news-note-heading">
+    <div class="container">
+      <h2 id="news-note-heading">A note about this page</h2>
+      <p>
+        The church’s website has a News page that says “From our Facebook” and links to
+        Facebook; it does not publish its own news posts. This page reflects that, without
+        inventing announcements or reproducing other people’s posts.
+      </p>
+      <a
+        class="external-link"
+        href={church.source.news}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        News on the church’s original site
+        <span class="sr-only"> (opens in a new tab)</span>
+        <Icon name="external" size={15} />
+      </a>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  .news__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .news h2 {
+    max-width: 12ch;
+  }
+
+  .news__copy {
+    margin-top: 1.5rem;
+  }
+
+  .news p {
+    max-width: 58ch;
+  }
+
+  .news__grid > div > p + p {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.96875rem;
+  }
+
+  .news__grid .button {
+    margin-top: 1.75rem;
+  }
+
+  .news__note {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .news__note h2 {
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+  }
+
+  .news__note p {
+    margin-top: 0.85rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .news__note .text-link {
+    margin-right: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .news-note h2 {
+    max-width: 26ch;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  }
+
+  .news-note p {
+    margin-top: 1rem;
+    max-width: 62ch;
+  }
+
+  .news-note .external-link {
+    margin-top: 0.75rem;
+    min-height: 44px;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .news__grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

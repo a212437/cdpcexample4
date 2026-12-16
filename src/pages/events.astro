@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import VisitCta from '../components/VisitCta.astro';
+import Embed from '../components/Embed.astro';
+import Icon from '../components/Icon.astro';
+import { church } from '../data/church';
+import { href } from '../lib/site';
+import { pageSchema } from '../lib/schema';
+
+const description =
+  'The weekly rhythm and church calendar at CDPC Puchong: Sunday worship at 9:00 AM, the Children’s Library on Saturdays, and the church’s Google Calendar.';
+
+const jsonLd = pageSchema({
+  name: 'Events at CDPC Puchong',
+  description,
+  path: '/events/',
+  type: 'CollectionPage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Events', path: '/events/' },
+  ],
+});
+---
+
+<BaseLayout title="Events" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    title="Events"
+    lead="The weekly rhythm of the church, and the calendar the church keeps."
+  />
+
+  <section class="section section--tight" aria-labelledby="weekly-heading">
+    <div class="container weekly">
+      <div>
+        <h2 id="weekly-heading">Every week</h2>
+      </div>
+      <div>
+        <dl class="weekly-list">
+          <div>
+            <dt>Sunday</dt>
+            <dd>
+              <strong>Worship</strong>
+              <span>9:00 AM</span>
+              <span>7th Floor, IOI Boulevard, Puchong Jaya</span>
+              <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Saturday</dt>
+            <dd>
+              <strong>Children’s Library</strong>
+              <span>10:00 AM – 2:00 PM</span>
+              <span>Story time at 10:30 AM</span>
+              <a class="text-link" href={href('/childrens-library/')}>About the library</a>
+            </dd>
+          </div>
+        </dl>
+        <p class="weekly__note">
+          The church shares other events and changes through its calendar and Facebook page.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band" aria-labelledby="calendar-heading">
+    <div class="container calendar">
+      <div class="calendar__head">
+        <h2 id="calendar-heading">The church calendar</h2>
+        <p>
+          The calendar is published by the church through Google Calendar. Load it here,
+          or open it directly.
+        </p>
+      </div>
+      <Embed
+        src={church.embeds.calendar}
+        title="CDPC Puchong Google Calendar"
+        label="Church calendar"
+        description="The live calendar from CDPC Puchong. Nothing is loaded from Google until you choose."
+        fallbackHref={church.embeds.calendar}
+        fallbackLabel="Open the calendar in Google Calendar"
+        ratio="calendar"
+      />
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="updates-heading">
+    <div class="container updates">
+      <div>
+        <h2 id="updates-heading">For the latest updates</h2>
+        <p>
+          The church posts news, photographs and changes on Facebook. This site does not
+          copy the feed.
+        </p>
+      </div>
+      <div class="updates__links">
+        <a
+          class="button button--secondary"
+          href={church.links.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit Facebook
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+        <a class="text-link" href={href('/news/')}>News at CDPC</a>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  .weekly {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .weekly h2 {
+    max-width: 9ch;
+  }
+
+  .weekly-list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .weekly-list > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .weekly-list dt {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .weekly-list dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .weekly-list dd strong {
+    font-weight: 600;
+  }
+
+  .weekly-list dd > span {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .weekly-list .text-link {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .weekly__note {
+    margin-top: 1.25rem;
+    max-width: 48ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .calendar {
+    max-width: 66rem;
+  }
+
+  .calendar__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .calendar__head h2 {
+    max-width: 12ch;
+  }
+
+  .calendar__head p {
+    max-width: 40ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .updates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 4rem;
+  }
+
+  .updates h2 {
+    font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  }
+
+  .updates p {
+    margin-top: 0.75rem;
+    max-width: 44ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .updates__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  @media (max-width: 800px) {
+    .weekly {
+      grid-template-columns: 1fr;
+    }
+
+    .weekly h2 {
+      max-width: 12ch;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .weekly-list > div {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+</style>

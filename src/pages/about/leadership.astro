@@ -1,0 +1,227 @@
+﻿---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import Icon from '../../components/Icon.astro';
+import people from '../../data/leadership.json';
+import { pageSchema } from '../../lib/schema';
+
+const description =
+  'Meet the pastor, elders and deacons who serve CDPC Puchong. Their published biographies, reproduced from the church.';
+
+const groups = [
+  { role: 'Pastor', title: 'Pastor', people: people.filter((person) => person.role === 'Pastor') },
+  { role: 'Elder', title: 'Elders', people: people.filter((person) => person.role === 'Elder') },
+  { role: 'Deacon', title: 'Deacons', people: people.filter((person) => person.role === 'Deacon') },
+].filter((group) => group.people.length > 0);
+
+const jsonLd = pageSchema({
+  name: 'Leadership at CDPC Puchong',
+  description,
+  path: '/about/leadership/',
+  type: 'CollectionPage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+    { name: 'Leadership', path: '/about/leadership/' },
+  ],
+});
+---
+
+<BaseLayout title="Leadership" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    title="Leadership"
+    lead="The pastor, elders and deacons who serve CDPC Puchong."
+  />
+
+  <section class="section section--tight leadership-intro" aria-labelledby="directory-heading">
+    <div class="container">
+      <h2 id="directory-heading" class="sr-only">Leadership directory</h2>
+      <nav class="leader-directory" aria-label="Leadership directory">
+        {groups.map((group) => (
+          <div>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.people.map((person) => (
+                <li><a href={`#${person.slug}`}>{person.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {groups.map((group) => (
+    <section class="section leadership-group" aria-labelledby={`group-${group.role.toLowerCase()}`}>
+      <div class="container">
+        <div class="leadership-group__head">
+          <h2 id={`group-${group.role.toLowerCase()}`}>{group.title}</h2>
+          <p class="meta">{group.people.length} {group.people.length === 1 ? 'person' : 'people'}</p>
+        </div>
+        <div class="bio-list">
+          {group.people.map((person) => (
+            <article class="bio" id={person.slug}>
+              <div class="bio__meta">
+                <p class="bio__role">{person.role}</p>
+                <h3>{person.name}</h3>
+              </div>
+              <div class="bio__body">
+                {person.bio.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--tight" aria-labelledby="source-heading">
+    <div class="container">
+      <div class="panel leadership-source">
+        <h2 id="source-heading">About these biographies</h2>
+        <p>
+          These biographies are reproduced from the churchâ€™s published leadership pages.
+          Roles are shown as published. No portraits are used because the source does not
+          publish them.
+        </p>
+        <a
+          class="external-link"
+          href="https://puchong.cdpc.my/who/leadership"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Leadership on the churchâ€™s original site
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  .leader-directory {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .leader-directory h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--teal);
+  }
+
+  .leader-directory ul {
+    margin-top: 0.6rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .leader-directory a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .leader-directory a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .leadership-group {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .leadership-group + .leadership-group {
+    border-top: 1px solid var(--line);
+  }
+
+  .leadership-group__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .leadership-group__head h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+  }
+
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 2.1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 110px;
+  }
+
+  .bio__role {
+    color: var(--teal);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .bio__meta h3 {
+    margin-top: 0.25rem;
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.1;
+  }
+
+  .bio__body {
+    max-width: 66ch;
+  }
+
+  .bio__body p + p {
+    margin-top: 1em;
+  }
+
+  .leadership-source {
+    max-width: 58rem;
+  }
+
+  .leadership-source h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  }
+
+  .leadership-source p {
+    margin-top: 1rem;
+    max-width: 62ch;
+  }
+
+  .leadership-source .external-link {
+    margin-top: 1rem;
+    min-height: 44px;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .leader-directory {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .leader-directory {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

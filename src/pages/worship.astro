@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import VisitCta from '../components/VisitCta.astro';
+import Icon from '../components/Icon.astro';
+import { church, community } from '../data/church';
+import { href } from '../lib/site';
+import { pageSchema } from '../lib/schema';
+
+const description =
+  'Worship at CDPC Puchong: Sundays at 9:00 AM on the 7th floor of IOI Boulevard, Puchong Jaya. Songs, prayer and preaching from God’s Word.';
+
+const jsonLd = pageSchema({
+  name: 'Worship at CDPC Puchong',
+  description,
+  path: '/worship/',
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Worship', path: '/worship/' },
+  ],
+});
+---
+
+<BaseLayout title="Worship" description={description} jsonLd={jsonLd}>
+  <PageHeader
+    title="Worship"
+    lead="Christ-centred worship, Scripture-based expository preaching and grace-enabled spirituality."
+  />
+
+  <section class="section section--tight worship-time" id="sunday" aria-labelledby="time-heading">
+    <div class="container worship-time__grid">
+      <div>
+        <h2 id="time-heading" class="sr-only">When we gather</h2>
+        <p class="worship-time__day">Sunday</p>
+        <p class="worship-time__clock">9:00 AM</p>
+      </div>
+      <div class="worship-time__where">
+        <h3>Where we gather</h3>
+        <address>
+          {church.address.lines.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="worship-time__links">
+          <a
+            class="text-link"
+            href={church.links.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Maps
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a
+            class="text-link"
+            href={church.links.waze}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Waze
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sunday-heading">
+    <div class="container worship-what">
+      <div>
+        <h2 id="sunday-heading">What happens on Sunday</h2>
+      </div>
+      <div>
+        <p class="lede">{church.worshipDescription}</p>
+        <p class="worship-what__note">
+          The church’s published description is short. If you have a question before you
+          come, you can message the church on WhatsApp.
+        </p>
+        <a
+          class="button button--secondary"
+          href={church.links.whatsappVisit}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ask a question
+          <span class="sr-only"> (opens WhatsApp in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band" aria-labelledby="community-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="community-heading">As a community…</h2>
+      </div>
+      <div class="community-list">
+        {community.map((item) => (
+          <article>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  .worship-time {
+    padding-top: 0;
+  }
+
+  .worship-time__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .worship-time__day {
+    color: var(--teal);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .worship-time__clock {
+    margin-top: 0.4rem;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 600;
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .worship-time__where h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .worship-time__where address {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.75rem;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .worship-time__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .worship-time__links .text-link {
+    font-size: 0.9375rem;
+  }
+
+  .worship-what {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .worship-what h2 {
+    max-width: 10ch;
+  }
+
+  .worship-what__note {
+    margin-top: 1.25rem;
+    max-width: 48ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .worship-what .button {
+    margin-top: 1.5rem;
+  }
+
+  .community-list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .community-list article {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.8fr) minmax(0, 1.7fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .community-list h3 {
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+  }
+
+  .community-list p {
+    max-width: 66ch;
+  }
+
+  @media (max-width: 900px) {
+    .worship-time__grid,
+    .worship-what {
+      grid-template-columns: 1fr;
+    }
+
+    .worship-time__grid {
+      gap: 2.5rem;
+    }
+
+    .community-list article {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .worship-time__clock {
+      font-size: clamp(4.5rem, 20vw, 7rem);
+    }
+  }
+</style>
