@@ -110,6 +110,11 @@ for (const file of htmlFiles) {
     const [pathPart, hash] = url.split('#');
     let targetFile = file;
 
+    if (pathPart.startsWith('/') && !pathPart.startsWith('//') && pathPart !== `${BASE}/` && !pathPart.startsWith(`${BASE}/`) && pathPart !== BASE) {
+      missing.push(`${page} → ${url} (root-relative path is missing the ${BASE} base)`);
+      continue;
+    }
+
     if (pathPart && pathPart !== '?') {
       targetFile = resolveDiskPath(pathPart) ?? '';
     }

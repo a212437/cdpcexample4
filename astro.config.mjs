@@ -17,14 +17,16 @@ export default defineConfig({
       },
     }),
   ],
+  // Astro does not add `base` to redirect destinations, so include it here to keep
+  // GitHub Pages redirects inside /cdpcexample4/.
   redirects: {
-    '/index.php': '/',
-    '/who-we-are': '/about/',
-    '/who/leadership': '/about/leadership/',
-    '/what-we-believe': '/beliefs/',
-    '/when-we-gather': '/worship/',
-    '/where-we-gather': '/visit/',
-    '/when/calendar': '/events/',
-    '/sermon': '/sermons/',
+    '/index.php': `${base}/`,
+    '/who-we-are': `${base}/about/`,
+    '/who/leadership': `${base}/about/leadership/`,
+    '/what-we-believe': `${base}/beliefs/`,
+    '/when-we-gather': `${base}/worship/`,
+    '/where-we-gather': `${base}/visit/`,
+    '/when/calendar': `${base}/events/`,
+    '/sermon': `${base}/sermons/`,
   },
 });

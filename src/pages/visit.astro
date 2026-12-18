@@ -589,6 +589,9 @@ const jsonLd = [
     .visit-actions,
     .visit-map,
     .visit-source,
+    .visit-when__links,
+    .expect__actions,
+    .visit-children .text-link,
     .faq-item summary::after {
       display: none !important;
     }
@@ -605,7 +608,7 @@ const jsonLd = [
     .expect,
     .visit-children,
     .faq {
-      padding-block: 0.8rem;
+      padding-block: 0.6rem;
     }
 
     .visit-when__clock {
@@ -613,9 +616,24 @@ const jsonLd = [
       line-height: 1;
     }
 
+    .visit-when h2,
+    .expect__heading h2,
+    .visit-children h2 {
+      max-width: none;
+    }
+
+    .visit-children {
+      break-inside: avoid;
+    }
+
     .expect,
     .visit-children {
       display: block;
+    }
+
+    .expect__body,
+    .visit-children > div + div {
+      margin-top: 0.65rem;
     }
 
     .expect__body p,
@@ -624,17 +642,33 @@ const jsonLd = [
     }
 
     .faq-item summary {
-      padding-block: 0.5rem;
-      font-size: 11pt;
+      min-height: 0;
+      padding-block: 0.4rem;
+      font-size: 10.75pt;
     }
 
     .faq-item__answer {
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.35rem;
+    }
+
+    .faq-item__answer p {
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    .faq__head {
+      margin-bottom: 0.75rem;
     }
 
     .faq-item[open] .faq-item__answer,
     .faq-item__answer {
       display: block;
+    }
+
+    /* Show answers for closed disclosures in print, even without the JS beforeprint helper. */
+    .faq-item::details-content {
+      content-visibility: visible !important;
+      display: block !important;
     }
   }
 </style>

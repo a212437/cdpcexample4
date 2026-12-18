@@ -12,6 +12,7 @@ Harvest date: **16 December 2026**.
 - [ ] **Confirmed address format.** The source has two forms: “7th Floor, IOI Boulevard, Unit B, 01…” and “B-7-1, IOI Boulevard…”. This build displays **Unit B-01, 7th Floor, IOI Boulevard** and the postal address below. Please confirm the unit, floor and postcode.
 - [ ] **Review the new Privacy notice.** It describes this static build (no analytics, no cookies, click-to-load embeds). It is not church-authored text and needs approval.
 - [ ] **Confirm the contact route.** The site publishes WhatsApp links but no email address. This build uses WhatsApp only. Please confirm which link should be primary and whether a phone number may be displayed.
+- [ ] **Confirm the legal footer name.** The footer copyright line currently reads “City Discipleship Presbyterian Church”. Please confirm the registered legal name and whether a registration number should appear.
 
 ## Source discrepancies and decisions
 
@@ -84,6 +85,7 @@ Harvest date: **16 December 2026**.
 ## Editorial notes
 
 - Doctrine (five points, Bible statement, Apostles’ Creed) is reproduced word for word from the source. The Creed keeps the source’s “holy universal church”, not the more common “holy catholic church”.
+- The source’s link for the Nicene Creed (`rts.edu/historical-creeds-of-faith/the-nicene-creed/`) returned 404 on 17 December 2026. This build links to the Christian Reformed Church’s Nicene Creed page instead so the link works. Confirm the preferred destination.
 - Obvious typographic issues were normalised: “9.00AM” becomes “9:00 AM”; “Newberry” becomes “Newbery”; punctuation was added at the ends of some list items. No factual words were changed.
 - The source site’s `/robots.txt` returned 403 and `/sitemap.xml` returned a 404 page. The harvest followed internal links at one request per second with an identifying user agent.
 - The site is built for GitHub Pages at `https://a212437.github.io/cdpcexample4/`. Confirm the final domain before launch. Search, canonical URLs and the base path depend on it.

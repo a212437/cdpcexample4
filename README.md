@@ -99,7 +99,7 @@ The search UI is custom and lives in `src/pages/search.astro` and `src/scripts/s
 
 ## Redirects
 
-`public/redirects.json` documents old CDPC paths. Astro also generates meta-refresh pages for the main moved routes (for example `/who-we-are` → `/about/`). GitHub Pages does not apply `redirects.json` automatically; if the site moves to a host with server redirects, use that file as the source of truth.
+`public/redirects.json` documents old CDPC paths. Astro also generates meta-refresh pages for the main moved routes (for example `/cdpcexample4/who-we-are/` → `/cdpcexample4/about/`). Astro does not add `base` to redirect destinations, so `astro.config.mjs` includes `/cdpcexample4` in each destination; keep that in sync if the base changes. GitHub Pages does not apply `redirects.json` automatically; if the site moves to a host with server redirects, use that file as the source of truth. `npm run audit:links` also fails if any root-relative link omits the base path.
 
 ## Accessibility and performance
 

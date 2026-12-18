@@ -1,6 +1,6 @@
 {
   "site": "https://a212437.github.io/cdpcexample4",
-  "note": "Old CDPC Puchong paths. Root-relative to the source site. GitHub Pages does not apply this file automatically; Astro also generates meta-refresh pages for these routes.",
+  "note": "Old CDPC Puchong paths. 'from' is relative to the new site root and 'to' is relative to that root; prefix both with /cdpcexample4 when hosted under the GitHub Pages base path. GitHub Pages does not apply this file automatically; Astro also generates meta-refresh pages for these routes.",
   "redirects": [
     { "from": "/index.php", "to": "/", "status": 301 },
     { "from": "/who-we-are", "to": "/about/", "status": 301 },

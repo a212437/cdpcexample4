@@ -27,7 +27,7 @@ The design brief’s fixed constraints win over any generic pattern: light theme
 | `--logo-teal` | `#14A694` | Official logo only | 3.04:1 | Never used for normal text. |
 | `--focus` | `#B45309` | Focus rings | 5.02:1 against white; 4.56:1 on mint | A functional signal, not a brand accent. |
 
-Large text (24 px regular / 18.66 px bold) may use `--teal` at 6.36:1. `--logo-teal` is not used for interface text. The footer uses `#F2F8F6` for body and `#B7CEC9` for secondary copy; both are checked against `#0A3B39`.
+Large text (24 px regular / 18.66 px bold) may use `--teal` at 6.36:1. `--logo-teal` is not used for interface text. The footer uses `#F2F8F6` for body and `#A8CEC7` for secondary copy; both are checked against `#0A3B39` (12.37:1 and 7.26:1). The muted value is deliberately tinted from the teal ground (`oklch(0.773 0.041 180.6)`), never a desaturated gray, because the runtime detector flags low-chroma text on the deep teal footer as `gray-on-color`.
 
 ## 3. Typography
 
@@ -47,7 +47,7 @@ Large text (24 px regular / 18.66 px bold) may use `--teal` at 6.36:1. `--logo-t
 | Small / metadata | `0.875rem` | `1.5` | `0.005em` |
 | Scripture / Creed | `1.15rem–1.35rem` Literata | `1.7` | `0` |
 
-Body measure stays at or below 68 characters. Display measure is capped by column, not by a fixed character count. Dates and times use tabular numerals. Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`. No all-caps labels, no letterspaced eyebrows, no italics for emphasis, no gradient type.
+Body measure stays at or below 68 characters; because Hanken Grotesk’s digit is wider than its average lowercase glyph, the Beliefs point bodies and Bible statement cap at `54ch` (≈ 68 characters) rather than a literal 68ch. Display measure is capped by column, not by a fixed character count. Dates and times use tabular numerals. Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`. No all-caps labels, no letterspaced eyebrows, no italics for emphasis, no gradient type.
 
 ## 4. Layout
 
@@ -67,7 +67,7 @@ close         Join us this Sunday | actions
 footer        deep teal full sitemap
 ```
 
-**First viewport.** No image above the fold. The hero is type-led: a two-line statement, a short source sentence, then three pillars set as columns separated by a thin rule. The only movement is a 450 ms hero entrance. Below the fold, the wide photograph is a single, confident window into the room.
+**First viewport.** No image above the fold. The hero is type-led: a two-line statement, a short source sentence, then three pillars set as columns separated by a thin rule. The only movement is a 520 ms hero entrance. At 760 px and below, where the pillars stack, one practical line sits under the hero actions — “Sundays at 9:00 AM · 7th Floor, IOI Boulevard, Bandar Puchong Jaya” — so time and place stay on the first phone screen; the full Sunday strip follows below. Below the fold, the wide photograph is a single, confident window into the room.
 
 **Asymmetry.** The H1 spans eight columns, the source sentence four. Page titles do not sit above a centred description; they hang left and let the right column hold a single sentence, a print action or a practical note. The five-W section is a definition list, not a five-card grid.
 
@@ -113,13 +113,13 @@ The terms are real navigation aids, not decorative labels: Who and What link to 
 - **Links:** teal, 1 px underline with offset; hover deepens. External links are marked with an authored SVG arrow and, where useful, a visually hidden “opens in a new tab”.
 - **Disclosures:** native `<details>` for the About menu, mobile menu, sermon years and the library/visit FAQ. Summary text is the control. No custom ARIA menu roles.
 - **Embeds:** Google Maps and Google Calendar render a reserved-ratio placeholder with a labelled button. The iframe is created only after the visitor clicks, with title, `loading="lazy"` and `referrerpolicy="no-referrer-when-downgrade"`. A normal link to the service is always present.
-- **Search:** Pagefind, locally indexed, loaded only on `/search/`. Accessible label, status region, result list, no-results message, query parameter support.
+- **Search:** Pagefind, locally indexed, loaded only on `/search/`. Accessible label, status region, result list, no-results message, query parameter support. The result rows are created by JavaScript, so their selectors are wrapped in `:global()` to keep the row rules, ink titles, hover state and `<mark>` tint; screen-reader-only “opens in a new tab” annotations carry `data-pagefind-ignore` so excerpts read as church copy.
 - **Focus:** 2 px `#B45309` ring with 3 px offset on light surfaces; white ring on the deep teal footer. Never removed.
 - **Selection / caret / scrollbar:** selection is deep teal with white text; caret is teal; scrollbar is teal on mint where supported. All are real palette values, not opacity hacks.
 
 ## 9. Motion
 
-One authored moment: the hero headline and three pillars enter with a short opacity/translate sequence, cancelled entirely by `prefers-reduced-motion: reduce`. No section-by-section scroll reveals, no parallax, no hover lifts, no auto-rotating content. Hover and disclosure transitions run at 120–160 ms. The mobile menu and embeds answer the visitor’s action rather than performing on their own.
+One authored moment: the hero headline, intro and three pillars enter with a short translate sequence (no opacity fade, so the largest text paints immediately and contrast reads true from the first frame), cancelled entirely by `prefers-reduced-motion: reduce`. No section-by-section scroll reveals, no parallax, no hover lifts, no auto-rotating content. Hover and disclosure transitions run at 120–160 ms. The mobile menu and embeds answer the visitor’s action rather than performing on their own.
 
 ## 10. Accessibility decisions
 
@@ -136,7 +136,7 @@ One authored moment: the hero headline and three pillars enter with a short opac
 
 ## 11. Responsive behaviour
 
-Breakpoints are content-led: `1080px` for the header, `900px` for two-column editorial blocks, `680px` for typography and single-column detail. The 12-column grid collapses to one column; the three pillars stack with rules between; the Sunday strip stacks time over place; sermon rows become compact stacked entries; the leadership bios become one column; the footer sitemap becomes two columns, then one at 420px. No horizontal scrolling at 320 px.
+Breakpoints are content-led: `1080px` for the header, `900px` for two-column editorial blocks, `760px` for the stacked homepage pillars and the compact hero practical line, `680px` for typography and single-column detail. The 12-column grid collapses to one column; the three pillars stack with rules between; the Sunday strip stacks time over place; sermon rows become compact stacked entries; the leadership bios become one column; the footer sitemap becomes two columns, then one at 420px. No horizontal scrolling at 320 px.
 
 ## 12. Print
 

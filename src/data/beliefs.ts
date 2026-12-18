@@ -32,7 +32,7 @@ export const bibleStatement = {
     'Our beliefs are determined by the Bible, a collection of 66 books which we recognize as the true and inerrant words of God. We also believe that the Apostles’ Creed (see below), the ',
   nicene: {
     label: 'Nicene Creed',
-    href: 'https://rts.edu/historical-creeds-of-faith/the-nicene-creed/',
+    href: 'https://www.crcna.org/welcome/beliefs/creeds/nicene-creed',
   },
   middle: ', and the ',
   westminster: {

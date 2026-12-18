@@ -31,7 +31,7 @@
   --line: #d8e2df;
   --line-strong: #8fa8a3;
   --footer-text: #f2f8f6;
-  --footer-muted: #b7cec9;
+  --footer-muted: #a8cec7;
   --footer-line: #2c5753;
   --focus: #b45309;
   --logo-teal: #14a694;
@@ -641,7 +641,7 @@ summary {
 .submenu-link {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.55rem 0.75rem;
   color: var(--ink);
   font-size: 0.9375rem;
@@ -1043,7 +1043,7 @@ summary {
 .footer-group a {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
+  min-height: 44px;
   font-size: 0.9375rem;
   text-decoration: none;
 }
@@ -1269,6 +1269,10 @@ summary {
     padding: 1rem;
   }
 
+  .icon {
+    display: none !important;
+  }
+
   a {
     color: #000;
     text-decoration: underline;
@@ -1276,9 +1280,10 @@ summary {
 
   a[href^="http"]::after {
     content: " (" attr(href) ")";
-    font-size: 0.82em;
+    color: #444;
+    font-size: 0.78em;
     font-weight: 400;
-    word-break: break-all;
+    overflow-wrap: anywhere;
   }
 
   .belief-point,

@@ -58,29 +58,17 @@ const slug = (name: string) => name.toLowerCase();
       <div class="panel bible-statement">
         <h2 id="bible-heading">The Bible</h2>
         <p>
-          {bibleStatement.before}
-          <a
+          {bibleStatement.before}<a
             class="external-link"
             href={bibleStatement.nicene.href}
             target="_blank"
             rel="noopener noreferrer"
-          >
-            {bibleStatement.nicene.label}
-            <span class="sr-only"> (opens in a new tab)</span>
-            <Icon name="external" size={14} />
-          </a>
-          {bibleStatement.middle}
-          <a
+          >{bibleStatement.nicene.label}<span class="sr-only"> (opens in a new tab)</span><Icon name="external" size={14} /></a>{bibleStatement.middle}<a
             class="external-link"
             href={bibleStatement.westminster.href}
             target="_blank"
             rel="noopener noreferrer"
-          >
-            {bibleStatement.westminster.label}
-            <span class="sr-only"> (opens in a new tab)</span>
-            <Icon name="external" size={14} />
-          </a>
-          {bibleStatement.after}
+          >{bibleStatement.westminster.label}<span class="sr-only"> (opens in a new tab)</span><Icon name="external" size={14} /></a>{bibleStatement.after}
         </p>
       </div>
     </div>
@@ -145,7 +133,7 @@ const slug = (name: string) => name.toLowerCase();
   }
 
   .belief-point__body {
-    max-width: 68ch;
+    max-width: 54ch;
   }
 
   .belief-point h3 {
@@ -167,7 +155,7 @@ const slug = (name: string) => name.toLowerCase();
 
   .bible-statement p {
     margin-top: 1rem;
-    max-width: 66ch;
+    max-width: 54ch;
   }
 
   .bible-statement .external-link .icon {
@@ -251,7 +239,7 @@ const slug = (name: string) => name.toLowerCase();
 
     .belief-point {
       display: block;
-      padding-block: 0.8rem;
+      padding-block: 0.55rem;
     }
 
     .belief-point__number {
@@ -259,11 +247,18 @@ const slug = (name: string) => name.toLowerCase();
     }
 
     .belief-point h3 {
-      font-size: 13pt;
+      font-size: 12.5pt;
+      line-height: 1.15;
+    }
+
+    .belief-point p {
+      margin-top: 0.35rem;
+      font-size: 10.5pt;
+      line-height: 1.42;
     }
 
     .creed {
-      padding-block: 1rem;
+      padding-block: 1.25rem 1rem;
       border-top: 1px solid #bbb;
     }
 
@@ -271,10 +266,18 @@ const slug = (name: string) => name.toLowerCase();
       display: block;
     }
 
+    .creed h2 {
+      margin-bottom: 0.85rem;
+    }
+
     .creed__body {
       max-width: none;
       font-size: 11pt;
       line-height: 1.55;
+    }
+
+    .creed__body p + p {
+      margin-top: 0.8em;
     }
   }
 </style>

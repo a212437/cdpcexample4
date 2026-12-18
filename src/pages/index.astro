@@ -82,6 +82,9 @@ const jsonLd = [
               What to expect
             </a>
           </div>
+          <p class="home-hero__practical">
+            <strong>Sundays at 9:00 AM</strong> · 7th Floor, IOI Boulevard, Bandar Puchong Jaya
+          </p>
         </div>
       </div>
 
@@ -373,6 +376,21 @@ const jsonLd = [
     font-size: 0.9375rem;
   }
 
+  .home-hero__practical {
+    display: none;
+    margin-top: 1.25rem;
+    max-width: 34ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .home-hero__practical strong {
+    color: var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
   .pillars {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -403,17 +421,15 @@ const jsonLd = [
     margin-top: 0.65rem;
     max-width: 33ch;
     color: var(--ink-soft);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.6;
   }
 
   @keyframes hero-in {
     from {
-      opacity: 0;
       transform: translateY(14px);
     }
     to {
-      opacity: 1;
       transform: translateY(0);
     }
   }
@@ -458,7 +474,9 @@ const jsonLd = [
   }
 
   .sunday-strip__address .external-link {
-    margin-top: 0.45rem;
+    margin-top: 0.15rem;
+    min-height: 44px;
+    align-items: center;
     font-weight: 600;
   }
 
@@ -785,6 +803,10 @@ const jsonLd = [
   }
 
   @media (max-width: 760px) {
+    .home-hero__practical {
+      display: block;
+    }
+
     .sunday-strip__grid {
       grid-template-columns: 1fr;
       gap: 1.25rem;

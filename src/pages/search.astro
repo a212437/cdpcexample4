@@ -147,40 +147,40 @@ const description =
     list-style: none;
   }
 
-  .search-result {
+  .search-results :global(.search-result) {
     padding-block: clamp(1.25rem, 2.5vw, 2rem);
     border-bottom: 1px solid var(--line);
   }
 
-  .search-result:first-child {
+  .search-results :global(.search-result:first-child) {
     border-top: 1px solid var(--line);
   }
 
-  .search-result__title {
+  .search-results :global(.search-result__title) {
     font-size: clamp(1.2rem, 2vw, 1.55rem);
     line-height: 1.25;
     letter-spacing: -0.02em;
   }
 
-  .search-result__title a {
+  .search-results :global(.search-result__title a) {
     color: var(--ink);
     text-decoration: none;
   }
 
-  .search-result__title a:hover {
+  .search-results :global(.search-result__title a:hover) {
     color: var(--teal);
     text-decoration: underline;
     text-underline-offset: 0.16em;
   }
 
-  .search-result__excerpt {
-    margin-top: 0.5rem;
+  .search-results :global(.search-result__excerpt) {
+    margin: 0.5rem 0 0;
     max-width: 68ch;
     color: var(--ink-soft);
     font-size: 0.9375rem;
   }
 
-  .search-result__excerpt :global(mark) {
+  .search-results :global(.search-result__excerpt mark) {
     background: var(--mint-deep);
     color: var(--ink);
     padding: 0 0.08em;

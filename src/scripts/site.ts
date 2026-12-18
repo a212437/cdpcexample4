@@ -3,6 +3,9 @@ const navSubs = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-
 
 function closeMenu(menu: HTMLDetailsElement, restoreFocus = false) {
   if (!menu.open) return;
+  menu.querySelectorAll<HTMLDetailsElement>('[data-nav-sub]').forEach((sub) => {
+    sub.open = false;
+  });
   menu.open = false;
   if (restoreFocus) {
     menu.querySelector<HTMLElement>('summary')?.focus();
@@ -21,17 +24,18 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  const openMenu = navMenus.find((menu) => menu.open);
-  if (openMenu) {
-    event.preventDefault();
-    closeMenu(openMenu, true);
-    return;
-  }
-  const openSub = navSubs.find((sub) => sub.open);
+  // Close an open submenu first, whether it sits in the desktop nav or inside the mobile menu.
+  const openSub = navSubs.find((sub) => sub.open && sub.getClientRects().length > 0);
   if (openSub) {
     event.preventDefault();
     openSub.open = false;
     openSub.querySelector<HTMLElement>('summary')?.focus();
+    return;
+  }
+  const openMenu = navMenus.find((menu) => menu.open);
+  if (openMenu) {
+    event.preventDefault();
+    closeMenu(openMenu, true);
   }
 });
 
