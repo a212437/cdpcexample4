@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Embed from '../components/Embed.astro';
+import Icon from '../components/Icon.astro';
+import { church } from '../data/church';
+import { href } from '../lib/site';
+import { pageSchema } from '../lib/schema';
+
+const description =
+  'Where CDPC Puchong gathers: Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor. Sundays at 9:00 AM, with directions and a Google map.';
+
+const jsonLd = pageSchema({
+  name: 'Where we gather at CDPC Puchong',
+  description,
+  path: '/where-we-gather/',
+  type: 'WebPage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Where we gather', path: '/where-we-gather/' },
+  ],
+});
+---
+
+<BaseLayout title="Where we gather" description={description} jsonLd={jsonLd}>
+  <PageHeader title="Where we gather" lead="Find your way to us." />
+
+  <section class="section section--tight where-address" aria-labelledby="address-heading">
+    <div class="container where-address__grid">
+      <div>
+        <h2 id="address-heading">Address</h2>
+        <address>
+          {church.address.lines.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="where-address__links">
+          <a
+            class="text-link"
+            href={church.links.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions
+            <span class="sr-only"> (opens in Google Maps in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a
+            class="text-link"
+            href={church.links.waze}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Waze
+            <span class="sr-only"> (opens in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </p>
+      </div>
+      <div class="where-address__when">
+        <h2>Sunday</h2>
+        <p class="where-address__clock">9:00 AM</p>
+        <p class="where-address__note">{church.when}</p>
+        <p class="where-address__links">
+          <a class="text-link" href={href('/worship/')}>Worship</a>
+          <a class="text-link" href={href('/contact/')}>Contact the church</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="map-heading">
+    <div class="container where-map">
+      <div class="where-map__head">
+        <h2 id="map-heading">Google map</h2>
+        <p>
+          The map is provided by Google. It loads only when you ask it to; until then, no
+          request is made to Google.
+        </p>
+      </div>
+      <Embed
+        src={church.embeds.map}
+        title="Map showing CDPC Puchong at IOI Boulevard, Bandar Puchong Jaya"
+        label="CDPC Puchong on Google Maps"
+        description="Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya."
+        fallbackHref={church.links.maps}
+        fallbackLabel="Open the location in Google Maps"
+      />
+    </div>
+  </section>
+
+  <section class="section section--tight where-source" aria-labelledby="where-source-heading">
+    <div class="container">
+      <h2 id="where-source-heading">A note on this page</h2>
+      <p>
+        The address, service time and map come from the church’s own website.
+        <a
+          class="external-link"
+          href={church.source.where}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Where we gather on the church’s original site
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .where-address__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .where-address h2 {
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+    max-width: 10ch;
+  }
+
+  .where-address address {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+    font-style: normal;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .where-address__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.9rem;
+  }
+
+  .where-address__links .text-link {
+    font-size: 0.9375rem;
+  }
+
+  .where-address__when {
+    padding-top: 0.25rem;
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+    border-left: 1px solid var(--line);
+  }
+
+  .where-address__clock {
+    margin-top: 0.35rem;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .where-address__note {
+    margin-top: 1rem;
+    max-width: 36ch;
+    color: var(--ink-soft);
+  }
+
+  .where-map {
+    max-width: 66rem;
+  }
+
+  .where-map__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .where-map__head h2 {
+    max-width: 10ch;
+  }
+
+  .where-map__head p {
+    max-width: 42ch;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .where-source {
+    max-width: 62ch;
+    padding-top: 0;
+  }
+
+  .where-source h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .where-source p {
+    margin-top: 0.65rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .where-source .external-link {
+    min-height: 44px;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .where-address__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .where-address__when {
+      padding-left: 0;
+      padding-top: 1.5rem;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .where-address__note {
+      max-width: 46ch;
+    }
+  }
+</style>

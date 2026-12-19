@@ -1,6 +1,20 @@
 const navMenus = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-nav-menu]'));
 const navSubs = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-nav-sub]'));
 
+// Lock page scroll while the mobile menu is open; the panel scrolls on its own.
+// Compensate for a classic scrollbar so the page behind does not shift sideways.
+function syncMenuScrollLock() {
+  const root = document.documentElement;
+  const shouldLock = navMenus.some((menu) => menu.open && menu.getClientRects().length > 0);
+  if (shouldLock === root.classList.contains('menu-open')) return;
+  if (shouldLock) {
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.setProperty('--menu-scrollbar', scrollbar > 0 ? `${scrollbar}px` : '0px');
+  }
+  root.classList.toggle('menu-open', shouldLock);
+  if (!shouldLock) root.style.removeProperty('--menu-scrollbar');
+}
+
 function closeMenu(menu: HTMLDetailsElement, restoreFocus = false) {
   if (!menu.open) return;
   menu.querySelectorAll<HTMLDetailsElement>('[data-nav-sub]').forEach((sub) => {
@@ -41,17 +55,46 @@ document.addEventListener('keydown', (event) => {
 
 navMenus.forEach((menu) => {
   menu.addEventListener('toggle', () => {
-    if (!menu.open) return;
+    const menuNav = menu.querySelector('nav');
     navSubs.forEach((sub) => {
-      if (!menu.contains(sub)) sub.open = false;
+      if (!menu.open) {
+        if (sub.closest('nav') === menuNav) sub.open = false;
+      } else if (!menu.contains(sub)) {
+        sub.open = false;
+      }
     });
+    syncMenuScrollLock();
   });
 });
+
+window.addEventListener('resize', syncMenuScrollLock);
 
 // Close the mobile menu after following a same-page link.
 navMenus.forEach((menu) => {
   menu.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
     link.addEventListener('click', () => closeMenu(menu));
+  });
+});
+
+// One submenu open per nav. Close one when keyboard focus leaves the whole nav,
+// but not while focus moves between controls inside it: closing earlier would
+// shift the next summary under the pointer before the click lands.
+document.querySelectorAll<HTMLElement>('.primary-nav').forEach((nav) => {
+  nav.querySelectorAll<HTMLDetailsElement>('[data-nav-sub]').forEach((sub) => {
+    sub.addEventListener('toggle', () => {
+      if (!sub.open) return;
+      nav.querySelectorAll<HTMLDetailsElement>('[data-nav-sub][open]').forEach((other) => {
+        if (other !== sub) other.open = false;
+      });
+    });
+  });
+
+  nav.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && nav.contains(next)) return;
+    nav.querySelectorAll<HTMLDetailsElement>('[data-nav-sub][open]').forEach((sub) => {
+      sub.open = false;
+    });
   });
 });
 
@@ -83,25 +126,4 @@ document.querySelectorAll<HTMLElement>('[data-embed]').forEach((embed) => {
 document.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((button) => {
   button.hidden = false;
   button.addEventListener('click', () => window.print());
-});
-
-// Printed pages cannot open a closed FAQ, so open them for the print job.
-const printDetails = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-item'));
-
-window.addEventListener('beforeprint', () => {
-  printDetails.forEach((details) => {
-    if (!details.open) {
-      details.dataset.openedForPrint = '';
-      details.open = true;
-    }
-  });
-});
-
-window.addEventListener('afterprint', () => {
-  printDetails.forEach((details) => {
-    if (details.dataset.openedForPrint !== undefined) {
-      details.open = false;
-      delete details.dataset.openedForPrint;
-    }
-  });
 });

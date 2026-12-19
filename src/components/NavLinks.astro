@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
-import { href, primaryLinks, aboutLinks, currentPath } from '../lib/site';
+import { href, navGroups, currentPath } from '../lib/site';
+import type { NavItem } from '../lib/site';
 
 interface Props {
   variant: 'desktop' | 'mobile';
@@ -8,49 +9,39 @@ interface Props {
 
 const { variant } = Astro.props;
 const path = currentPath(Astro.url.pathname);
-const isAboutSection =
-  path.startsWith('/about/') || aboutLinks.some((item) => item.href === path);
+const isCurrent = (item: NavItem) => path === item.href;
+const isGroupActive = (links: NavItem[]) =>
+  links.some(
+    (item) =>
+      isCurrent(item) ||
+      (item.href === '/about/' && path.startsWith('/about/')),
+  );
 ---
 
 <nav class:list={['primary-nav', `primary-nav--${variant}`]} aria-label={variant === 'desktop' ? 'Primary' : 'Mobile'}>
   <ul class="nav-list">
-    <li class="nav-item nav-item--sub">
-      <details class="nav-sub" data-nav-sub>
-        <summary class:list={['nav-link', 'nav-summary', { 'is-section': isAboutSection }]}>
-          <span>About</span>
-          <Icon name="chevron-down" size={16} class="chevron" />
-        </summary>
-        <ul class="submenu">
-          {aboutLinks.map((item) => (
-            <li>
-              <a
-                class="submenu-link"
-                href={href(item.href)}
-                aria-current={path === item.href ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-    </li>
-    {primaryLinks.map((item) => {
-      const active = path === item.href;
-      return (
-        <li class="nav-item">
-          <a class="nav-link" href={href(item.href)} aria-current={active ? 'page' : undefined}>
-            {item.label}
-          </a>
-        </li>
-      );
-    })}
-    {variant === 'mobile' && (
-      <li class="nav-item nav-item--cta">
-        <a class="button button--primary button--pill" href={href('/visit/')}>
-          Plan your visit
-        </a>
+    {navGroups.map((group) => (
+      <li class="nav-item nav-item--sub">
+        <details class="nav-sub" data-nav-sub>
+          <summary class:list={['nav-link', 'nav-summary', { 'is-section': isGroupActive(group.links) }]}>
+            <span>{group.label}</span>
+            <Icon name="chevron-down" size={16} class="chevron" />
+          </summary>
+          <ul class="submenu">
+            {group.links.map((item) => (
+              <li>
+                <a
+                  class="submenu-link"
+                  href={href(item.href)}
+                  aria-current={isCurrent(item) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </li>
-    )}
+    ))}
   </ul>
 </nav>

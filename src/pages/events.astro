@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import VisitCta from '../components/VisitCta.astro';
 import Embed from '../components/Embed.astro';
 import Icon from '../components/Icon.astro';
-import { church } from '../data/church';
+import { church, library } from '../data/church';
 import { href } from '../lib/site';
 import { pageSchema } from '../lib/schema';
 
@@ -42,15 +42,14 @@ const jsonLd = pageSchema({
               <strong>Worship</strong>
               <span>9:00 AM</span>
               <span>7th Floor, IOI Boulevard, Puchong Jaya</span>
-              <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+              <a class="text-link" href={href('/where-we-gather/')}>Where we gather</a>
             </dd>
           </div>
           <div>
             <dt>Saturday</dt>
             <dd>
               <strong>Children’s Library</strong>
-              <span>10:00 AM – 2:00 PM</span>
-              <span>Story time at 10:30 AM</span>
+              <span>{library.hours}</span>
               <a class="text-link" href={href('/childrens-library/')}>About the library</a>
             </dd>
           </div>

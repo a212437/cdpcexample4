@@ -35,51 +35,39 @@ export type NavItem = {
   href: string;
 };
 
-export const primaryLinks: NavItem[] = [
-  { label: 'Beliefs', href: '/beliefs/' },
-  { label: 'Worship', href: '/worship/' },
-  { label: 'Sermons', href: '/sermons/' },
-  { label: 'Events', href: '/events/' },
-  { label: 'Visit', href: '/visit/' },
-];
+export type NavGroup = {
+  label: string;
+  links: NavItem[];
+};
 
-export const aboutLinks: NavItem[] = [
-  { label: 'About', href: '/about/' },
-  { label: 'Leadership', href: '/about/leadership/' },
-  { label: 'Children’s Library', href: '/childrens-library/' },
-  { label: 'News', href: '/news/' },
-  { label: 'Contact', href: '/contact/' },
-];
-
-export const footerGroups: { title: string; links: NavItem[] }[] = [
+export const navGroups: NavGroup[] = [
   {
-    title: 'Visit',
+    label: 'Explore',
     links: [
-      { label: 'Plan your visit', href: '/visit/' },
-      { label: 'Worship', href: '/worship/' },
-      { label: 'Events', href: '/events/' },
-      { label: 'Children’s Library', href: '/childrens-library/' },
+      { label: 'Who we are', href: '/about/' },
+      { label: 'What we believe', href: '/beliefs/' },
+      { label: 'Leadership', href: '/about/leadership/' },
+      { label: 'Sermons', href: '/sermons/' },
+      { label: 'News', href: '/news/' },
       { label: 'Contact', href: '/contact/' },
     ],
   },
   {
-    title: 'Learn',
+    label: 'Gather',
     links: [
-      { label: 'About', href: '/about/' },
-      { label: 'Leadership', href: '/about/leadership/' },
-      { label: 'Beliefs', href: '/beliefs/' },
-      { label: 'Sermons', href: '/sermons/' },
-      { label: 'News', href: '/news/' },
-    ],
-  },
-  {
-    title: 'Site',
-    links: [
-      { label: 'Home', href: '/' },
-      { label: 'Search', href: '/search/' },
-      { label: 'Privacy', href: '/privacy/' },
+      { label: 'Worship', href: '/worship/' },
+      { label: 'Events', href: '/events/' },
+      { label: 'Where we gather', href: '/where-we-gather/' },
+      { label: 'Children’s library', href: '/childrens-library/' },
     ],
   },
 ];
+
+export const footerGroups: { title: string; links: NavItem[] }[] = navGroups.map(
+  (group) => ({
+    title: group.label,
+    links: group.links,
+  }),
+);
 
 export { BASE_PATH, SITE_ORIGIN };

@@ -1,7 +1,8 @@
 /**
- * Facts published by CDPC Puchong on https://puchong.cdpc.my/
- * Harvested 16 December 2026. Do not add facts that are not on the source site
- * without confirming them with the church first (see CONTENT-QUESTIONS.md).
+ * Church facts and wording.
+ * Handwritten church notes in CHURCH-NOTES.md override the harvested wording from
+ * https://puchong.cdpc.my/ wherever they differ. Do not add unconfirmed facts;
+ * record open questions in CONTENT-QUESTIONS.md.
  */
 
 export const SITE_ORIGIN = 'https://a212437.github.io';
@@ -12,20 +13,30 @@ export const SITE_NAME = 'CDPC Puchong';
 export const church = {
   name: 'CDPC Puchong',
   legalName: 'City Discipleship Presbyterian Church',
-  tagline: 'Christ-centred worship, Scripture-based expository preaching and grace-enabled spirituality.',
-  who: 'CDPC Puchong is a church made up of diverse followers of Jesus who gather together for Christ-centred worship, Scripture-based expository preaching and grace-enabled spirituality.',
-  vision:
-    'We are a gathering of diverse followers of Jesus, journeying together towards Christ-centred worship, Scripture-based expository preaching and grace-enabled spirituality that overflow in service and witness to the community in Puchong and beyond.',
-  what: 'Created for good but broken by evil, we believe God rescues us by his grace and renews us to be people of healing.',
+  tagline:
+    'Christ-centred worship, Scripture-based preaching and grace-enabled spirituality.',
+  who: 'A diverse family rooted in Christ, renewed by grace.',
+  gatheredFor: 'Followers of Jesus gathered in Puchong for:',
+  distinctives: [
+    'Christ-centred worship',
+    'Scripture-based preaching',
+    'Grace-enabled spirituality',
+  ],
+  what:
+    'The story we live in is the story in the Bible which is the true, infallible and inerrant Word of God.',
   when: 'Our worship service is held on Sundays at 9:00 AM.',
-  word: 'We seek to centre ourselves on Christ, the Gospel and the Word.',
+  word: 'We seek to centre ourselves on Christ and the Word.',
   serviceDay: 'Sunday',
   serviceTime: '9:00 AM',
   serviceDayTime: 'Sundays at 9:00 AM',
-  affiliation:
-    'CDPC Puchong is a daughter church of City Discipleship Presbyterian Church, and a member of Gereja Presbyterian Malaysia.',
-  worshipDescription:
-    'We gather for fellowship on Sundays at 9:00 AM. We spend time worshiping God through songs and prayer, and we listen to our pastors and teachers speak words of hope from God’s Word.',
+  worshipLead:
+    'Worship that centres on Christ, celebrates who God is as revealed through Christ.',
+  gatherTo: [
+    'worship God',
+    'hear God’s Word',
+    'respond in obedience',
+    'fellowship with one another',
+  ],
   address: {
     lines: [
       'Unit B-01, 7th Floor',
@@ -51,8 +62,6 @@ export const church = {
     facebook: 'https://www.facebook.com/CDPCpuchong/',
     childrensLibraryFacebook: 'https://www.facebook.com/Childrenlibrary/',
     whatsapp: 'https://wa.me/message/G6JYSQCRF6H7K1',
-    whatsappVisit:
-      'https://wa.me/60189292150?text=Hi%2C%20I%27m%20planning%20to%20visit%20this%20Sunday',
     maps: 'https://www.google.com/maps/search/?api=1&query=3.046102096929712%2C101.61840197363816',
     waze: 'https://www.waze.com/ul?ll=3.046102096929712%2C101.61840197363816&navigate=yes&zoom=17',
   },
@@ -77,74 +86,12 @@ export const church = {
   },
 } as const;
 
-export const dna = [
-  {
-    title: 'Centred on Christ',
-    text: 'We proclaim that Jesus Christ is the King of the universe and the Saviour of humankind.',
-  },
-  {
-    title: 'Centred on Grace',
-    text: 'We proclaim the good news that the way to eternal life does not depend on human effort but on God’s grace.',
-  },
-  {
-    title: 'Centred on the Word',
-    text: 'We proclaim that God speaks to us through the Bible and thereby transforms our lives.',
-  },
-] as const;
-
-export const simpleGoals = [
-  {
-    letter: 'S',
-    title: 'Seek and celebrate God',
-    text: 'To glorify God in biblical, reverent, heartfelt and celebratory worship, joining the global church through the ages.',
-  },
-  {
-    letter: 'I',
-    title: 'Integrate faith and life',
-    text: 'To bring the impact of the gospel to bear upon all areas of our lives: our relationships, our learning, our work and our rest.',
-  },
-  {
-    letter: 'M',
-    title: 'Make disciples across barriers',
-    text: 'To share the good news of Jesus with those who have not heard it, regardless of their race, religion or socioeconomic status, and to teach them all that the Bible says.',
-  },
-  {
-    letter: 'P',
-    title: 'Plant churches',
-    text: 'To establish and support new congregations where Christ can be proclaimed and worshipped.',
-  },
-  {
-    letter: 'L',
-    title: 'Love the city and families',
-    text: 'To be a loving and intentional presence for our neighbours in the city, seeking to promote human flourishing and healthy families.',
-  },
-  {
-    letter: 'E',
-    title: 'Embrace Reformed theology',
-    text: 'To inherit the wisdom of our theological forefathers from centuries past, so that we may guard ourselves better from errors in biblical interpretation and in church life.',
-  },
-] as const;
-
-export const community = [
-  {
-    title: 'We worship together',
-    text: 'Our church represents an international mix of cultures, generations, and mother tongues. We seek to celebrate our diversity whilst finding our common ground in Christ. Our principle of worship is based on the Gospel story and our communal relationship with Jesus Christ.',
-  },
-  {
-    title: 'We learn together',
-    text: 'God has blessed our church with individuals who are gifted in communicating God’s word. Alongside pastors and teachers, we seek to learn and grow as a church body. Our intergenerational ‘learning style’ is an eclectic mix of formal teaching, small group discussions, informal fellowship, and plenty of makan!',
-  },
-  {
-    title: 'We find healing together',
-    text: 'CDPC Puchong is part of the world-wide and historical church of Christ: we are broken people who have found hope in salvation through Jesus, God’s son. In daily life at home, in the marketplace, & in community fellowship, we seek to remind one another of God’s grace for us – His adopted children. We believe that God will redeem all things, including this broken world.',
-  },
-] as const;
-
 export const library = {
   intro:
-    'The Children’s Library welcomes families to read great books, play together and grow to love God and people.',
-  collection:
-    'This community library is catered for toddlers to adults in the Klang Valley. All our 4000+ English books are carefully chosen, many of them award-winning (e.g. Newbery and Caldecott medals).',
-  hours: 'Every Saturday, 10:00 am to 2:00 pm',
-  storyTime: 'Story time at 10:30 am',
+    'A great collection of English children’s books with a Story Time session for children and adults to enjoy a good book together.',
+  day: 'Saturday',
+  time: '10:00 AM – 12:00 PM',
+  hours: 'Saturday, 10:00 AM – 12:00 PM',
+  storyTime: 'For children and adults',
+  collection: 'English children’s books',
 } as const;

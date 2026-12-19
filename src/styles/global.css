@@ -526,10 +526,6 @@ summary {
   background: var(--mint);
 }
 
-.header-cta {
-  white-space: nowrap;
-}
-
 .mobile-menu {
   display: none;
   position: static;
@@ -627,7 +623,7 @@ summary {
 .submenu {
   position: absolute;
   z-index: 10;
-  top: calc(100% + 0.55rem);
+  top: calc(100% + 1.45rem);
   left: -1rem;
   min-width: 14rem;
   margin: 0;
@@ -663,10 +659,19 @@ summary {
   right: 0;
   max-height: calc(100dvh - 68px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0.5rem var(--gutter) 1.75rem;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 18px 36px rgba(18, 28, 29, 0.12);
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+html.menu-open body {
+  padding-right: var(--menu-scrollbar, 0px);
 }
 
 .primary-nav--mobile .nav-item {
@@ -698,15 +703,6 @@ summary {
   color: var(--ink-soft);
 }
 
-.primary-nav--mobile .nav-item--cta {
-  border-bottom: 0;
-  margin-top: 1.25rem;
-}
-
-.primary-nav--mobile .nav-item--cta .button {
-  width: 100%;
-}
-
 .mobile-menu__footer {
   margin-top: 1.5rem;
   padding-top: 1rem;
@@ -732,10 +728,6 @@ summary {
 
   .mobile-menu {
     display: block;
-  }
-
-  .header-cta {
-    display: none;
   }
 
   .header-actions {
@@ -963,7 +955,7 @@ summary {
 
 .footer-top {
   display: grid;
-  grid-template-columns: minmax(17rem, 1.6fr) repeat(3, minmax(7rem, 0.55fr));
+  grid-template-columns: minmax(17rem, 1.6fr) repeat(2, minmax(9rem, 0.6fr));
   gap: clamp(2.25rem, 5vw, 5rem);
 }
 
@@ -1056,6 +1048,7 @@ summary {
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 2rem;
   margin-top: clamp(3rem, 6vw, 5rem);
@@ -1065,14 +1058,18 @@ summary {
   font-size: 0.8125rem;
 }
 
-@media (max-width: 1020px) {
-  .footer-top {
-    grid-template-columns: minmax(17rem, 1.4fr) repeat(2, minmax(7rem, 0.55fr));
-  }
+.footer-utility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
 
-  .footer-brand {
-    grid-row: span 2;
-  }
+.footer-utility a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 @media (max-width: 760px) {
@@ -1286,10 +1283,8 @@ summary {
     overflow-wrap: anywhere;
   }
 
-  .belief-point,
-  .creed,
-  .visit-block,
-  .faq-item {
+  .belief-summaries li,
+  .creed {
     break-inside: avoid;
   }
 

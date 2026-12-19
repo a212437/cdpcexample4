@@ -1,7 +1,7 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { church, dna, library } from '../data/church';
+import { church, library } from '../data/church';
 import sermons from '../data/sermons.json';
 import gatheringWide from '../assets/images/gathering-wide.jpg';
 import libraryShelves from '../assets/images/library-shelves.jpg';
@@ -75,11 +75,18 @@ const jsonLd = [
         <div class="home-hero__side">
           <p class="lede">{church.who}</p>
           <div class="home-hero__actions">
-            <a class="button button--primary button--pill" href={href('/visit/')}>
-              Plan your visit
+            <a class="button button--primary button--pill" href={href('/where-we-gather/')}>
+              Where we gather
             </a>
-            <a class="text-link" href={href('/visit/#what-to-expect')}>
-              What to expect
+            <a
+              class="text-link"
+              href={church.links.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get directions
+              <span class="sr-only"> (opens in Google Maps in a new tab)</span>
+              <Icon name="external" size={15} />
             </a>
           </div>
           <p class="home-hero__practical">
@@ -88,11 +95,10 @@ const jsonLd = [
         </div>
       </div>
 
-      <ul class="pillars" aria-label="Three centres">
-        {dna.map((pillar) => (
+      <ul class="pillars" aria-label="Followers of Jesus gathered in Puchong for">
+        {church.distinctives.map((item) => (
           <li class="pillar">
-            <h2 class="pillar__title">{pillar.title}</h2>
-            <p>{pillar.text}</p>
+            <h2 class="pillar__title">{item}</h2>
           </li>
         ))}
       </ul>
@@ -117,14 +123,14 @@ const jsonLd = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Directions
+            Get directions
             <span class="sr-only"> (opens in Google Maps)</span>
             <Icon name="external" size={15} />
           </a>
         </address>
         <div class="sunday-strip__action">
-          <a class="button button--secondary button--pill" href={href('/visit/')}>
-            Plan your visit
+          <a class="button button--secondary button--pill" href={href('/where-we-gather/')}>
+            Where we gather
           </a>
         </div>
       </div>
@@ -158,7 +164,7 @@ const jsonLd = [
           <dt>Who</dt>
           <dd>
             <p>{church.who}</p>
-            <a class="text-link" href={href('/about/')}>About the church</a>
+            <a class="text-link" href={href('/about/')}>Who we are</a>
           </dd>
         </div>
         <div>
@@ -171,7 +177,7 @@ const jsonLd = [
         <div>
           <dt>When</dt>
           <dd>
-            <p>Our worship service is held on Sundays at 9:00 AM.</p>
+            <p>{church.when}</p>
             <a class="text-link" href={href('/worship/')}>How we worship</a>
           </dd>
         </div>
@@ -182,7 +188,7 @@ const jsonLd = [
               Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5,
               Bandar Puchong Jaya, 47170 Puchong, Selangor.
             </p>
-            <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+            <a class="text-link" href={href('/where-we-gather/')}>Where we gather</a>
           </dd>
         </div>
         <div>
@@ -235,22 +241,21 @@ const jsonLd = [
         <p class="lede">{library.intro}</p>
         <dl class="library-facts">
           <div>
-            <dt>Every Saturday</dt>
-            <dd>10:00 AM – 2:00 PM</dd>
+            <dt>Time</dt>
+            <dd>{library.hours}</dd>
           </div>
           <div>
-            <dt>Story time</dt>
-            <dd>10:30 AM</dd>
+            <dt>Story Time</dt>
+            <dd>{library.storyTime}</dd>
           </div>
           <div>
             <dt>Collection</dt>
-            <dd>4000+ English books for toddlers to adults</dd>
+            <dd>{library.collection}</dd>
           </div>
         </dl>
-        <p>{library.collection}</p>
         <div class="library-home__actions">
           <a class="button button--secondary" href={href('/childrens-library/')}>
-            Visit the library page
+            About the library
           </a>
           <a
             class="external-link"
@@ -279,7 +284,7 @@ const jsonLd = [
             </div>
             <div>
               <dt>Saturday</dt>
-              <dd>Children’s Library, 10:00 AM – 2:00 PM</dd>
+              <dd>Children’s Library, {library.time}</dd>
             </div>
           </dl>
           <a class="text-link" href={href('/events/')}>See the calendar</a>
@@ -311,12 +316,12 @@ const jsonLd = [
         The Children’s Library meets on Saturdays.
       </p>
       <div class="close-cta__actions">
-        <a class="button button--primary button--pill" href={href('/visit/')}>
-          Plan your visit
+        <a class="button button--primary button--pill" href={href('/where-we-gather/')}>
+          Where we gather
         </a>
         <a
           class="button button--secondary button--pill"
-          href={church.links.whatsappVisit}
+          href={church.links.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -403,7 +408,7 @@ const jsonLd = [
   }
 
   .pillar {
-    padding: 1.5rem clamp(1rem, 2.25vw, 2.25rem) 0 0;
+    padding: 1.5rem clamp(1rem, 2.25vw, 2.25rem) 1.75rem 0;
   }
 
   .pillar + .pillar {

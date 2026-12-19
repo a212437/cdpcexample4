@@ -2,11 +2,11 @@
 
 Scope: `src/pages/index.astro`, `src/layouts/BaseLayout.astro`, shared header/footer, and the supporting routes.
 
-Mode: Persuade for Home and Visit; Read for About, Beliefs, Worship, Sermons, Leadership, Children’s Library, News, Privacy.
+Mode: Persuade for Home and Where we gather; Read for Who we are, Beliefs, Worship, Sermons, Leadership, Children’s library, News, Contact, Privacy.
 
-Audience and job: a first-time visitor on a phone, deciding whether to visit; members checking time, address, sermons, events and the library.
+Audience and job: a first-time visitor on a phone, deciding whether to come on Sunday; members checking time, address, sermons, events and the library.
 
-Proof: the church’s own copy, 462-sermon archive, 13 biographies, real congregation photographs, exact address and WhatsApp links. No invented facts.
+Proof: the church’s own copy (handwritten notes in `CHURCH-NOTES.md` overriding harvested wording), 462-sermon archive, 13 biographies, real congregation photographs, exact address and WhatsApp links. No invented facts.
 
 Constraints: light only; base white, ink `#121C1D`, accessible teal, soft mint bands, deep teal footer; self-hosted variable fonts; serif only for Scripture and the Creed; full official PNG logo; WCAG 2.2 AA; mobile Lighthouse 95+; base `/cdpcexample4/`; no analytics or forms.
 
@@ -14,11 +14,11 @@ Constraints: light only; base white, ink `#121C1D`, accessible teal, soft mint b
 
 **THESIS:** A church site composed like an order of service, not a nonprofit landing page: the fixed Sunday facts sit in the margin, the church’s own words carry the body, and one wide photograph opens the room.
 
-**OWN-WORLD:** White paper, ink `#121C1D`, accessible teal `#006B68`, pale mint `#E7F2EF`, deep teal `#0A3B39`; Hanken Grotesk for everything spoken, Literata reserved for Scripture references and the Creed; square content edges, one pill action, hairline rules, tabular time and dates, a persistent Sunday rail.
+**OWN-WORLD:** White paper, ink `#121C1D`, accessible teal `#006B68`, pale mint `#E7F2EF`, deep teal `#0A3B39`; Hanken Grotesk for everything spoken, Literata reserved for Scripture references and the Creed; square content edges, pill gathering actions, hairline rules, tabular time and dates, a persistent Sunday rail.
 
-**STORY:** A visitor understands that this is a church in Puchong, sees its three centres (Christ, grace, the Word), finds the time and place, glimpses a real Sunday gathering, hears the latest sermon, discovers the library, and can plan a visit or send a WhatsApp message.
+**STORY:** A visitor understands that this is a church in Puchong, sees its three shared distinctives (Christ-centred worship, Scripture-based preaching, grace-enabled spirituality), finds the time and place, glimpses a real Sunday gathering, hears the latest sermon, discovers the library, and can find where we gather or send a WhatsApp message.
 
-**FIRST VIEWPORT:** 88 px header. An oversized two-line H1 on the left eight columns, a short source sentence on the right four, then three pillar columns across the full measure. No photographic hero; the Sunday strip begins immediately below. Primary action: “Plan your visit”.
+**FIRST VIEWPORT:** 88 px header with Explore and Gather disclosures and search. An oversized two-line H1 on the left eight columns, a short source sentence on the right four, then three pillar columns across the full measure. No photographic hero; the Sunday strip begins immediately below. Primary actions: “Where we gather” and “Get directions”.
 
 **FORM:** 6 of 7 grounded directions, ordered by resonance. The order-of-service system. `seed: 372b6f0548bb1325`.
 

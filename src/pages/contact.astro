@@ -7,7 +7,7 @@ import { href } from '../lib/site';
 import { pageSchema } from '../lib/schema';
 
 const description =
-  'Contact CDPC Puchong on WhatsApp, find the church on Facebook, or visit on Sunday at 9:00 AM on the 7th floor of IOI Boulevard, Bandar Puchong Jaya.';
+  'Contact CDPC Puchong on WhatsApp or Facebook, and find where we gather on Sunday at 9:00 AM at IOI Boulevard, Bandar Puchong Jaya.';
 
 const jsonLd = pageSchema({
   name: 'Contact CDPC Puchong',
@@ -22,38 +22,35 @@ const jsonLd = pageSchema({
 ---
 
 <BaseLayout title="Contact" description={description} jsonLd={jsonLd}>
-  <PageHeader
-    title="Contact"
-    lead="The church publishes WhatsApp and Facebook. There is no contact form on this site."
-  />
+  <PageHeader title="Contact" lead="We would love to hear from you." />
 
   <section class="section section--tight contact" aria-labelledby="contact-heading">
     <div class="container contact__grid">
       <div class="contact__primary">
         <h2 id="contact-heading">WhatsApp</h2>
         <p>
-          WhatsApp is the contact route the church publishes. Use the visit link if you are
-          planning to come on Sunday; the message is already written for you.
+          WhatsApp is the contact route the church publishes. Use the button below to send
+          the church a message.
         </p>
         <div class="contact__actions">
           <a
             class="button button--primary button--pill"
-            href={church.links.whatsappVisit}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            I’m planning to visit
-            <span class="sr-only"> (opens WhatsApp in a new tab)</span>
-            <Icon name="external" size={15} />
-          </a>
-          <a
-            class="button button--secondary"
             href={church.links.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
           >
             Message the church
             <span class="sr-only"> (opens WhatsApp in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+          <a
+            class="button button--secondary"
+            href={church.links.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+            <span class="sr-only"> (opens in a new tab)</span>
             <Icon name="external" size={15} />
           </a>
         </div>
@@ -91,7 +88,7 @@ const jsonLd = pageSchema({
           </a>
         </p>
         <p class="contact__sunday">Sunday worship at 9:00 AM</p>
-        <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+        <a class="text-link" href={href('/where-we-gather/')}>Where we gather</a>
       </div>
     </div>
   </section>

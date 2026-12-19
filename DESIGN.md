@@ -8,7 +8,7 @@ The design brief’s fixed constraints win over any generic pattern: light theme
 
 **Idea:** the page should feel like the sheet you are handed at the door — clear about when and where, unhurried, and human. The structure is editorial, but the material is plain: white paper, ink, one working teal, one quiet mint field, and a deep teal close.
 
-**What makes it specific to CDPC Puchong:** the recurring five-W framing from the church’s own navigation, the three “centred on” statements treated as a confession rather than feature cards, a monumental Sunday strip, a 462-entry archive laid out with ledger-like discipline, and photographs of this congregation in this room.
+**What makes it specific to CDPC Puchong:** the recurring five-W framing, the three gathered-in-Puchong distinctives treated as a confession rather than feature cards, a monumental Sunday strip, a 462-entry archive laid out with ledger-like discipline, and photographs of this congregation in this room.
 
 **What it refuses:** a full-viewport stock-photo hero; rounded SaaS cards; an all-caps eyebrow over every section; decorative gradients, glass, particles or 3D; invented “welcome home” copy; auto-playing media; an embedded feed that watches the visitor before they ask.
 
@@ -47,16 +47,16 @@ Large text (24 px regular / 18.66 px bold) may use `--teal` at 6.36:1. `--logo-t
 | Small / metadata | `0.875rem` | `1.5` | `0.005em` |
 | Scripture / Creed | `1.15rem–1.35rem` Literata | `1.7` | `0` |
 
-Body measure stays at or below 68 characters; because Hanken Grotesk’s digit is wider than its average lowercase glyph, the Beliefs point bodies and Bible statement cap at `54ch` (≈ 68 characters) rather than a literal 68ch. Display measure is capped by column, not by a fixed character count. Dates and times use tabular numerals. Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`. No all-caps labels, no letterspaced eyebrows, no italics for emphasis, no gradient type.
+Body measure stays at or below 68 characters; the belief statement and Creed cap at `54ch` (≈ 68 characters) rather than a literal 68ch. Display measure is capped by column, not by a fixed character count. Dates and times use tabular numerals. Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`. No all-caps labels, no letterspaced eyebrows, no italics for emphasis, no gradient type.
 
 ## 4. Layout
 
 A 12-column grid inside a `1320px` maximum measure, with a gutter of `clamp(20px, 4.5vw, 64px)`. The grid is allowed to break for full-bleed photography and the Sunday strip; content never loses its measure.
 
 ```
-header        logo        nav        search  [Plan your visit]
+header        logo        Explore ▾   Gather ▾        search
 hero          H1 (cols 1–8)                 source sentence (9–12)
-              Centred on Christ | Grace | Word
+              Christ-centred worship | Scripture-based preaching | Grace-enabled spirituality
 sunday        Sunday | 9:00 AM | address / directions
 who           wide congregation photograph, full bleed
 five W        Who / What / When / Where / Word  (term 3 / definition 9)
@@ -64,30 +64,30 @@ sermon        latest title, date, preacher, scripture; actions
 library       books image 5 | facts 6
 life          this week 5 | Facebook 5
 close         Join us this Sunday | actions
-footer        deep teal full sitemap
+footer        deep teal full sitemap (Explore | Gather)
 ```
 
 **First viewport.** No image above the fold. The hero is type-led: a two-line statement, a short source sentence, then three pillars set as columns separated by a thin rule. The only movement is a 520 ms hero entrance. At 760 px and below, where the pillars stack, one practical line sits under the hero actions — “Sundays at 9:00 AM · 7th Floor, IOI Boulevard, Bandar Puchong Jaya” — so time and place stay on the first phone screen; the full Sunday strip follows below. Below the fold, the wide photograph is a single, confident window into the room.
 
 **Asymmetry.** The H1 spans eight columns, the source sentence four. Page titles do not sit above a centred description; they hang left and let the right column hold a single sentence, a print action or a practical note. The five-W section is a definition list, not a five-card grid.
 
-**Spacing.** Section padding is `clamp(64px, 9vw, 120px)`. Space above a heading is always greater than the space between a heading and its first paragraph. Hairlines separate ideas; tinted fields separate chapters. Shadows are not used to fake elevation. The only pill is the visit action, which earns its shape by being a repeated physical gesture.
+**Spacing.** Section padding is `clamp(64px, 9vw, 120px)`. Space above a heading is always greater than the space between a heading and its first paragraph. Hairlines separate ideas; tinted fields separate chapters. Shadows are not used to fake elevation. Pills are reserved for the main gathering actions — “Where we gather” and WhatsApp — which earn their shape by being repeated physical gestures.
 
-**Page rhythm.** Home: type, field, photograph, definition list, sermon block, library, week, close. About: masthead, wide photo, vision, three centres, S.I.M.P.L.E. rows, affiliation. Beliefs: masthead, five ordered points, Bible statement, Creed, print. Sermons: latest, then a year-by-year archive ledger. Events/Visit: practical answer first, embeds only on request.
+**Page rhythm.** Home: type, field, photograph, definition list, sermon block, library, week, close. Who we are: masthead, three “gathered in Puchong for” distinctives beside a gathering photograph, affiliation. What we believe: masthead with the Bible statement and print action, faithful summaries, Creed. Sermons: masthead with the page purpose, latest sermon, then a year-by-year archive ledger. Events / Where we gather: practical answer first, embeds only on request.
 
 ## 5. The five-W index
 
-The homepage uses the church’s own framing, with the source’s words shortened only by ellipsis where the full paragraph is linked:
+The homepage uses the church’s five-W framing with the wording supplied in the handwritten notes (`CHURCH-NOTES.md`):
 
 | Term | Content | Source |
 | --- | --- | --- |
-| **Who** | “CDPC Puchong is a church made up of diverse followers of Jesus who gather together for Christ-centred worship, Scripture-based expository preaching and grace-enabled spirituality.” | Home |
-| **What** | “Created for good but broken by evil, we believe God rescues us by his grace and renews us to be people of healing.” | Home |
-| **When** | Sundays at 9:00 AM. | Home / Worship |
-| **Where** | Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor. | Where We Gather / footer |
-| **Word** | “We seek to centre ourselves on Christ, the Gospel and the Word.” | Home / Sermon |
+| **Who** | “A diverse family rooted in Christ, renewed by grace.” | Handwritten notes |
+| **What** | “The story we live in is the story in the Bible which is the true, infallible and inerrant Word of God.” | Handwritten notes |
+| **When** | Our worship service is held on Sundays at 9:00 AM. | Home / Worship |
+| **Where** | Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor. | Where we gather / footer |
+| **Word** | “We seek to centre ourselves on Christ and the Word.” | Handwritten notes |
 
-The terms are real navigation aids, not decorative labels: Who and What link to About, When to Worship, Where to Visit, Word to Sermons.
+The terms are real navigation aids, not decorative labels: Who and What link to Who we are and What we believe, When to Worship, Where to Where we gather, Word to Sermons.
 
 ## 6. Logo and brand assets
 
@@ -108,11 +108,11 @@ The terms are real navigation aids, not decorative labels: Who and What link to 
 
 ## 8. Components and states
 
-- **Header:** sticky white bar, 88 px desktop / 68 px mobile, official logo, primary nav, search utility, pill. About is a native `<details>` disclosure, keyboard/touch operable, Escape-closable and click-outside-closable via a small progressive script. Mobile menu is also a native `<details>`; without JavaScript, both still open and close.
-- **Buttons:** 48 px minimum height, 4 px radius for document actions; one 999 px pill for “Plan your visit”. Primary teal, secondary ink outline, on-dark white. Hover darkens; active moves 1 px; disabled is not used because there are no form submissions.
+- **Header:** sticky white bar, 88 px desktop / 68 px mobile, official logo, primary nav in two native `<details>` disclosures (**Explore** and **Gather**), and the search utility. There is no header call-to-action button. Both groups are keyboard/touch operable, Escape-closable and click-outside-closable via a small progressive script; opening one group closes the other, and focus leaving a group closes it. Mobile menu is also a native `<details>` containing both groups as disclosures; without JavaScript, everything still opens and closes. While the mobile menu is open, page scroll is locked and the panel scrolls within the viewport on its own (`overscroll-behavior: contain`).
+- **Buttons:** 48 px minimum height, 4 px radius for document actions; 999 px pills for the main gathering actions (“Where we gather”, WhatsApp). Primary teal, secondary ink outline, on-dark white. Hover darkens; active moves 1 px; disabled is not used because there are no form submissions.
 - **Links:** teal, 1 px underline with offset; hover deepens. External links are marked with an authored SVG arrow and, where useful, a visually hidden “opens in a new tab”.
-- **Disclosures:** native `<details>` for the About menu, mobile menu, sermon years and the library/visit FAQ. Summary text is the control. No custom ARIA menu roles.
-- **Embeds:** Google Maps and Google Calendar render a reserved-ratio placeholder with a labelled button. The iframe is created only after the visitor clicks, with title, `loading="lazy"` and `referrerpolicy="no-referrer-when-downgrade"`. A normal link to the service is always present.
+- **Disclosures:** native `<details>` for the Explore and Gather groups, mobile menu and sermon years. Summary text is the control. No custom ARIA menu roles.
+- **Embeds:** Google Maps and Google Calendar render a reserved-ratio placeholder with a labelled button. The ratio is a minimum: narrower screens or longer copy grow the placeholder height so its icon, button and privacy note are never clipped. The iframe is created only after the visitor clicks, with title, `loading="lazy"` and `referrerpolicy="no-referrer-when-downgrade"`. A normal link to the service is always present.
 - **Search:** Pagefind, locally indexed, loaded only on `/search/`. Accessible label, status region, result list, no-results message, query parameter support. The result rows are created by JavaScript, so their selectors are wrapped in `:global()` to keep the row rules, ink titles, hover state and `<mark>` tint; screen-reader-only “opens in a new tab” annotations carry `data-pagefind-ignore` so excerpts read as church copy.
 - **Focus:** 2 px `#B45309` ring with 3 px offset on light surfaces; white ring on the deep teal footer. Never removed.
 - **Selection / caret / scrollbar:** selection is deep teal with white text; caret is teal; scrollbar is teal on mint where supported. All are real palette values, not opacity hacks.
@@ -128,16 +128,16 @@ One authored moment: the hero headline, intro and three pillars enter with a sho
 - Native `details/summary` disclosures preserve keyboard and screen-reader semantics without JavaScript.
 - `min-height: 44px` targets for nav links, buttons, summary controls and footer links where practical.
 - All images have deliberate alt text; decorative images are omitted. The logo link has an accessible name.
-- No colour-only meaning. The five points use visible numbers and headings. Links are underlined, not distinguished only by colour.
+- No colour-only meaning. Lists use visible numbers or headings. Links are underlined, not distinguished only by colour.
 - Reduced motion is respected globally. No autoplay audio; Spotify links open in a new tab.
-- Print styles for Beliefs and Visit remove navigation, actions and embeds, print link URLs and keep the Creed and FAQ from splitting awkwardly.
+- Print styles for What we believe remove navigation, actions and embeds, print link URLs and keep the summaries and Creed from splitting awkwardly.
 - Search degrades to a message and direct links when JavaScript or Pagefind is unavailable. Maps and calendars have normal-link fallbacks.
 - Forms: none. Contact is WhatsApp, which opens an external app/site.
 
 ## 11. Responsive behaviour
 
-Breakpoints are content-led: `1080px` for the header, `900px` for two-column editorial blocks, `760px` for the stacked homepage pillars and the compact hero practical line, `680px` for typography and single-column detail. The 12-column grid collapses to one column; the three pillars stack with rules between; the Sunday strip stacks time over place; sermon rows become compact stacked entries; the leadership bios become one column; the footer sitemap becomes two columns, then one at 420px. No horizontal scrolling at 320 px.
+Breakpoints are content-led: `1080px` for the header, `900px` for two-column editorial blocks, `760px` for the stacked homepage pillars and the compact hero practical line, `680px` for typography and single-column detail. The 12-column grid collapses to one column; the three pillars stack with rules between; the Sunday strip stacks time over place; sermon rows become compact stacked entries; the leadership bios become one column; the footer sitemap becomes two columns, then one at 440px. No horizontal scrolling at 320 px.
 
 ## 12. Print
 
-`@page` margin 18 mm. Header, footer, skip link, buttons, search and embeds are hidden. Text prints in black on white; links show their URL; the five points and Creed avoid page breaks inside. The Beliefs page prints the five points, Bible statement and full Creed. Visit prints the time, address, what-to-expect and source-only FAQ, with the map replaced by a written address.
+`@page` margin 18 mm. Header, footer, skip link, buttons, search and embeds are hidden. Text prints in black on white; links show their URL; the belief summaries and Creed avoid page breaks inside. The What we believe page prints the Bible statement, faithful summaries and full Apostles’ Creed.

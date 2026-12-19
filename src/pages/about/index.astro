@@ -4,38 +4,35 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import VisitCta from '../../components/VisitCta.astro';
 import Icon from '../../components/Icon.astro';
-import { church, dna, simpleGoals } from '../../data/church';
+import { church } from '../../data/church';
 import gatheringAlt from '../../assets/images/gathering-alt.jpg';
 import { pageSchema } from '../../lib/schema';
 
 const description =
-  'Who we are at CDPC Puchong: a church made up of diverse followers of Jesus, gathering for Christ-centred worship, Scripture-based preaching and grace-enabled spirituality.';
+  'Who we are at CDPC Puchong: a diverse family rooted in Christ, renewed by grace, gathered in Puchong for Christ-centred worship, Scripture-based preaching and grace-enabled spirituality.';
 
 const jsonLd = pageSchema({
-  name: 'About CDPC Puchong',
+  name: 'Who we are at CDPC Puchong',
   description,
   path: '/about/',
   type: 'AboutPage',
   breadcrumb: [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about/' },
+    { name: 'Who we are', path: '/about/' },
   ],
 });
 ---
 
-<BaseLayout title="About" description={description} jsonLd={jsonLd}>
+<BaseLayout title="Who we are" description={description} jsonLd={jsonLd}>
   <PageHeader title="Who we are" lead={church.who} />
 
-  <section class="section section--tight" aria-labelledby="vision-heading">
+  <section class="section section--tight" aria-labelledby="gathered-heading">
     <div class="container about-intro">
       <div class="about-intro__copy">
-        <h2 id="vision-heading">A church in Puchong and beyond</h2>
-        <p>{church.vision}</p>
-        <p>
-          With Christian communities worldwide, it is our hope that our lives will be
-          transformed by the grand vision of God and be involved in His redemptive story
-          that runs through the past, present and future.
-        </p>
+        <h2 id="gathered-heading">{church.gatheredFor}</h2>
+        <ul class="about-for">
+          {church.distinctives.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
       <figure class="about-intro__figure">
         <Image
@@ -48,41 +45,6 @@ const jsonLd = pageSchema({
         />
         <figcaption>A Sunday gathering at CDPC Puchong.</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="section section--band" aria-labelledby="dna-heading">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="dna-heading">Our DNA</h2>
-      </div>
-      <ul class="dna-list">
-        {dna.map((item) => (
-          <li>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="simple-heading">
-    <div class="container simple">
-      <div class="simple__heading">
-        <h2 id="simple-heading">S.I.M.P.L.E. Goals</h2>
-      </div>
-      <ol class="simple-list">
-        {simpleGoals.map((goal) => (
-          <li>
-            <span class="simple-list__letter" aria-hidden="true">{goal.letter}</span>
-            <div>
-              <h3>{goal.title}</h3>
-              <p>{goal.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -129,16 +91,23 @@ const jsonLd = pageSchema({
   }
 
   .about-intro__copy h2 {
-    max-width: 12ch;
+    max-width: 16ch;
   }
 
-  .about-intro__copy p {
-    margin-top: 1.25rem;
-    max-width: 58ch;
+  .about-for {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
   }
 
-  .about-intro__copy p + p {
-    color: var(--ink-soft);
+  .about-for li {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
   }
 
   .about-intro__figure img {
@@ -152,85 +121,6 @@ const jsonLd = pageSchema({
     margin-top: 0.6rem;
     color: var(--ink-soft);
     font-size: 0.8125rem;
-  }
-
-  .dna-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .dna-list li {
-    padding: 1.5rem clamp(1rem, 2.25vw, 2.25rem) 0 0;
-  }
-
-  .dna-list li + li {
-    padding-left: clamp(1rem, 2.25vw, 2.25rem);
-    border-left: 1px solid var(--line-strong);
-  }
-
-  .dna-list h3 {
-    font-size: 1.0625rem;
-    letter-spacing: -0.01em;
-  }
-
-  .dna-list p {
-    margin-top: 0.75rem;
-    max-width: 34ch;
-    color: var(--ink-soft);
-    font-size: 0.9375rem;
-  }
-
-  .simple {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(1.5rem, 3vw, 3rem);
-  }
-
-  .simple__heading {
-    grid-column: 1 / span 4;
-  }
-
-  .simple__heading h2 {
-    max-width: 8ch;
-  }
-
-  .simple-list {
-    grid-column: 5 / span 8;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
-  }
-
-  .simple-list li {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    gap: clamp(1rem, 2.5vw, 2rem);
-    padding-block: clamp(1.25rem, 2.5vw, 2rem);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .simple-list__letter {
-    color: var(--teal);
-    font-size: 2.6rem;
-    font-weight: 300;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-  }
-
-  .simple-list h3 {
-    font-size: 1.25rem;
-    letter-spacing: -0.015em;
-  }
-
-  .simple-list p {
-    margin-top: 0.5rem;
-    max-width: 58ch;
-    color: var(--ink-soft);
-    font-size: 0.96875rem;
   }
 
   .affiliation {
@@ -253,43 +143,6 @@ const jsonLd = pageSchema({
 
     .about-intro__figure {
       max-width: 40rem;
-    }
-
-    .dna-list {
-      grid-template-columns: 1fr;
-    }
-
-    .dna-list li,
-    .dna-list li + li {
-      padding: 1.25rem 0;
-      border-left: 0;
-    }
-
-    .dna-list li + li {
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .simple {
-      grid-template-columns: 1fr;
-    }
-
-    .simple__heading,
-    .simple-list {
-      grid-column: 1 / -1;
-    }
-
-    .simple__heading h2 {
-      max-width: 14ch;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .simple-list li {
-      grid-template-columns: 2.5rem minmax(0, 1fr);
-    }
-
-    .simple-list__letter {
-      font-size: 2rem;
     }
   }
 </style>

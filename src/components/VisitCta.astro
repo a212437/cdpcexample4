@@ -13,17 +13,17 @@ const {
 } = Astro.props;
 ---
 
-<aside class="visit-cta" aria-label="Visit CDPC Puchong">
+<aside class="visit-cta" aria-label="Gather with CDPC Puchong">
   <div class="container visit-cta__inner">
     <div>
       <h2>{heading}</h2>
       <p>{text}</p>
     </div>
     <div class="visit-cta__actions">
-      <a class="button button--primary" href={href('/visit/')}>Plan your visit</a>
+      <a class="button button--primary" href={href('/where-we-gather/')}>Where we gather</a>
       <a
         class="button button--secondary"
-        href={church.links.whatsappVisit}
+        href={church.links.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
       >

@@ -3,11 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import VisitCta from '../components/VisitCta.astro';
 import Icon from '../components/Icon.astro';
-import { apostlesCreed, bibleStatement, fivePoints } from '../data/beliefs';
+import {
+  apostlesCreed,
+  bibleStatement,
+  summaries,
+  summariesStatement,
+} from '../data/beliefs';
 import { pageSchema } from '../lib/schema';
 
 const description =
-  'What CDPC Puchong believes: the story of the world in five points, a statement about the Bible, and the Apostles’ Creed, reproduced word for word.';
+  'What CDPC Puchong believes: the story we live in is the story in the Bible, the true, infallible and inerrant Word of God, faithfully summarised in the Apostles’ Creed and the Westminster Catechisms.';
 
 const jsonLd = pageSchema({
   name: 'What we believe',
@@ -16,60 +21,31 @@ const jsonLd = pageSchema({
   type: 'WebPage',
   breadcrumb: [
     { name: 'Home', path: '/' },
-    { name: 'Beliefs', path: '/beliefs/' },
+    { name: 'What we believe', path: '/beliefs/' },
   ],
 });
-
-const slug = (name: string) => name.toLowerCase();
 ---
 
 <BaseLayout title="What we believe" description={description} jsonLd={jsonLd} print preloadSerif>
-  <PageHeader
-    title="What we believe"
-    lead="We believe that the story of the world can be summarised in five points."
-  >
+  <PageHeader title="What we believe" lead={bibleStatement}>
     <button class="print-button" type="button" data-print hidden slot="aside">
       <Icon name="print" size={18} />
       Print this page
     </button>
   </PageHeader>
 
-  <section class="section section--tight beliefs" aria-labelledby="beliefs-heading">
+  <section class="section section--tight beliefs" aria-labelledby="summaries-heading">
     <div class="container">
-      <h2 id="beliefs-heading" class="sr-only">The five points</h2>
-      <ol class="belief-points">
-        {fivePoints.map((point, index) => (
-          <li class="belief-point" id={slug(point.name)}>
-            <span class="belief-point__number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <div class="belief-point__body">
-              <h3>{point.name}</h3>
-              <p>{point.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--tight" aria-labelledby="bible-heading">
-    <div class="container">
-      <div class="panel bible-statement">
-        <h2 id="bible-heading">The Bible</h2>
-        <p>
-          {bibleStatement.before}<a
-            class="external-link"
-            href={bibleStatement.nicene.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >{bibleStatement.nicene.label}<span class="sr-only"> (opens in a new tab)</span><Icon name="external" size={14} /></a>{bibleStatement.middle}<a
-            class="external-link"
-            href={bibleStatement.westminster.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >{bibleStatement.westminster.label}<span class="sr-only"> (opens in a new tab)</span><Icon name="external" size={14} /></a>{bibleStatement.after}
-        </p>
+      <div class="belief-summaries__inner">
+        <h2 id="summaries-heading">Faithful summaries</h2>
+        <div>
+          <ul class="belief-summaries">
+            {summaries.map((summary) => (
+              <li>{summary}</li>
+            ))}
+          </ul>
+          <p class="belief-statement">{summariesStatement}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -86,10 +62,10 @@ const slug = (name: string) => name.toLowerCase();
   <section class="section section--tight" aria-labelledby="source-heading">
     <div class="container">
       <div class="belief-source">
-        <h2 id="source-heading">A word-for-word source</h2>
+        <h2 id="source-heading">About this page</h2>
         <p>
-          The five points, the statement about the Bible and the Apostles’ Creed are
-          reproduced from the church’s published statement of faith without paraphrasing.
+          The Apostles’ Creed is reproduced from the church’s published statement of faith
+          without paraphrasing.
         </p>
         <a
           class="external-link"
@@ -109,57 +85,37 @@ const slug = (name: string) => name.toLowerCase();
 </BaseLayout>
 
 <style>
-  .belief-points {
+  .belief-summaries__inner {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .belief-summaries__inner h2 {
+    max-width: 10ch;
+  }
+
+  .belief-summaries {
+    margin: 0;
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--line);
   }
 
-  .belief-point {
-    display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: clamp(1rem, 3vw, 2.5rem);
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+  .belief-summaries li {
+    padding-block: 1rem;
     border-bottom: 1px solid var(--line);
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
-  .belief-point__number {
-    color: var(--teal);
-    font-size: 2.25rem;
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .belief-point__body {
+  .belief-statement {
+    margin-top: 1.5rem;
     max-width: 54ch;
-  }
-
-  .belief-point h3 {
-    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-    line-height: 1.05;
-  }
-
-  .belief-point p {
-    margin-top: 0.9rem;
-  }
-
-  .bible-statement {
-    max-width: 62rem;
-  }
-
-  .bible-statement h2 {
-    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
-  }
-
-  .bible-statement p {
-    margin-top: 1rem;
-    max-width: 54ch;
-  }
-
-  .bible-statement .external-link .icon {
-    display: inline-block;
+    color: var(--ink-soft);
   }
 
   .creed__inner {
@@ -211,48 +167,35 @@ const slug = (name: string) => name.toLowerCase();
   }
 
   @media (max-width: 800px) {
+    .belief-summaries__inner,
     .creed__inner {
       grid-template-columns: 1fr;
       gap: 1.5rem;
     }
 
+    .belief-summaries__inner h2,
     .creed h2 {
       max-width: none;
     }
   }
 
-  @media (max-width: 560px) {
-    .belief-point {
-      grid-template-columns: 2.8rem minmax(0, 1fr);
-      gap: 1rem;
-    }
-
-    .belief-point__number {
-      font-size: 1.7rem;
-    }
-  }
-
   @media print {
-    .belief-points {
-      border-top: 0;
-    }
-
-    .belief-point {
+    .belief-summaries__inner {
       display: block;
-      padding-block: 0.55rem;
     }
 
-    .belief-point__number {
-      display: none;
+    .belief-summaries__inner h2 {
+      margin-bottom: 0.75rem;
     }
 
-    .belief-point h3 {
+    .belief-summaries li {
+      padding-block: 0.4rem;
       font-size: 12.5pt;
       line-height: 1.15;
     }
 
-    .belief-point p {
-      margin-top: 0.35rem;
+    .belief-statement {
+      margin-top: 0.65rem;
       font-size: 10.5pt;
       line-height: 1.42;
     }

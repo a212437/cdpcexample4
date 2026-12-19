@@ -23,10 +23,7 @@ const jsonLd = pageSchema({
 ---
 
 <BaseLayout title="News" description={description} jsonLd={jsonLd}>
-  <PageHeader
-    title="News"
-    lead="The church shares its news and photographs on Facebook. This page points there rather than copying the feed."
-  />
+  <PageHeader title="News" lead="Keeping in step with the church." />
 
   <section class="section section--tight news" aria-labelledby="news-heading">
     <div class="container news__grid">
@@ -58,7 +55,7 @@ const jsonLd = pageSchema({
           changes, the church’s Facebook page and calendar are the published sources.
         </p>
         <a class="text-link" href={href('/events/')}>See the calendar</a>
-        <a class="text-link" href={href('/visit/')}>Plan your visit</a>
+        <a class="text-link" href={href('/where-we-gather/')}>Where we gather</a>
       </div>
     </div>
   </section>

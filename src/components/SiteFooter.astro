@@ -13,8 +13,8 @@ const year = 2026;
         <p class="footer-wordmark">CDPC Puchong</p>
         <p class="footer-church">City Discipleship Presbyterian Church</p>
         <p class="footer-intro">
-          A church in Puchong Jaya, gathered for Christ-centred worship,
-          Scripture-based expository preaching and grace-enabled spirituality.
+          A diverse family rooted in Christ, renewed by grace, gathered in Puchong for
+          Christ-centred worship, Scripture-based preaching and grace-enabled spirituality.
         </p>
         <div class="footer-practical">
           <p><strong>Sunday</strong> 9:00 AM</p>
@@ -27,7 +27,7 @@ const year = 2026;
         </div>
         <ul class="footer-contact">
           <li>
-            <a href={church.links.whatsappVisit} target="_blank" rel="noopener noreferrer">
+            <a href={church.links.whatsapp} target="_blank" rel="noopener noreferrer">
               WhatsApp the church
               <span class="sr-only"> (opens in a new tab)</span>
               <Icon name="external" size={15} />
@@ -57,6 +57,11 @@ const year = 2026;
 
     <div class="footer-bottom">
       <p>© {year} City Discipleship Presbyterian Church</p>
+      <ul class="footer-utility" aria-label="Site links">
+        <li><a href={href('/')}>Home</a></li>
+        <li><a href={href('/search/')}>Search</a></li>
+        <li><a href={href('/privacy/')}>Privacy</a></li>
+      </ul>
       <p>Built for CDPC Puchong.</p>
     </div>
   </div>

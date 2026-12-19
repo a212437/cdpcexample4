@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import { href } from '../lib/site';
 
 const description =
-  'Search the CDPC Puchong website: sermons, leadership, beliefs, worship, events, the Children’s Library and visiting information.';
+  'Search the CDPC Puchong website: sermons, leadership, beliefs, worship, events, the Children’s Library and where we gather.';
 ---
 
 <BaseLayout
@@ -16,7 +16,7 @@ const description =
 >
   <PageHeader
     title="Search"
-    lead="Search the whole site: sermons, beliefs, leadership, events, the library and visiting information."
+    lead="Search the whole site: sermons, beliefs, leadership, events, the library and where we gather."
   />
 
   <section class="section section--tight search" aria-labelledby="search-heading">
@@ -33,7 +33,7 @@ const description =
             type="search"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Sermon, Bible book, visit…"
+            placeholder="Sermon, Bible book, address…"
             data-search-input
           />
           <button class="button button--primary" type="submit">Search</button>
@@ -45,7 +45,7 @@ const description =
           Search needs JavaScript. You can still browse
           <a href={href('/sermons/')}>the sermon archive</a>,
           <a href={href('/beliefs/')}>what we believe</a>, or
-          <a href={href('/visit/')}>visiting information</a>.
+          <a href={href('/where-we-gather/')}>where we gather</a>.
         </p>
       </noscript>
 
@@ -55,7 +55,7 @@ const description =
 
       <p class="search__empty" data-search-empty hidden>
         No matching pages. You can browse the <a href={href('/sermons/')}>sermon archive</a>,
-        <a href={href('/beliefs/')}>beliefs</a>, or <a href={href('/visit/')}>visit page</a>.
+        <a href={href('/beliefs/')}>beliefs</a>, or <a href={href('/where-we-gather/')}>where we gather</a>.
       </p>
 
       <ol class="search-results" data-search-results></ol>
@@ -68,7 +68,7 @@ const description =
           <li><a href={href('/worship/')}>Worship</a></li>
           <li><a href={href('/about/leadership/')}>Leadership</a></li>
           <li><a href={href('/childrens-library/')}>Children’s Library</a></li>
-          <li><a href={href('/visit/')}>Visit</a></li>
+          <li><a href={href('/where-we-gather/')}>Where we gather</a></li>
         </ul>
       </div>
     </div>

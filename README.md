@@ -6,14 +6,17 @@ The site is built with [Astro](https://astro.build/) and plain CSS. It has no da
 
 ## What is here
 
-- Home, About, Leadership, Beliefs, Worship, Sermons, Events, Visit, Children’s Library, News, Contact, Privacy, 404 and Search.
+- Home, Who we are, Leadership, What we believe, Worship, Sermons, Events, Where we gather, Children’s Library, News, Contact, Privacy, 404 and Search.
+- Two-group navigation: **Explore** (Who we are, What we believe, Leadership, Sermons, News, Contact) and **Gather** (Worship, Events, Where we gather, Children’s library).
 - The full published sermon archive: 462 unique sermons, grouped by year.
-- The church’s five points, Bible statement and Apostles’ Creed, reproduced word for word.
+- The church’s beliefs summary from the handwritten notes, with the Apostles’ Creed in full.
 - 13 published leadership biographies, without invented portraits.
 - Click-to-load Google Maps and Google Calendar. Nothing is requested from Google until the visitor chooses.
 - A local Pagefind search index.
-- Print styles for Beliefs and Visit.
-- SEO metadata, Open Graph tags, JSON-LD, a sitemap and redirects.
+- Print styles for What we believe.
+- SEO metadata, Open Graph tags, JSON-LD, a sitemap and redirects (`/visit/` → `/where-we-gather/`).
+
+The church’s handwritten notes in [`CHURCH-NOTES.md`](CHURCH-NOTES.md) override wording harvested from `https://puchong.cdpc.my/` wherever they differ. Anything unfinished in the notes is left out of page content and tracked in `CONTENT-QUESTIONS.md`.
 
 ## Requirements
 
@@ -66,7 +69,8 @@ The base path is set in `astro.config.mjs`, `src/data/church.ts` and `public/rob
 ## Editing content
 
 - Church facts, address, links and the service time: `src/data/church.ts`
-- Beliefs (do not paraphrase): `src/data/beliefs.ts`
+- Authoritative church wording and navigation notes: `CHURCH-NOTES.md` (overrides scraped wording)
+- Beliefs wording and the Apostles’ Creed: `src/data/beliefs.ts`
 - Sermon archive: `src/data/sermons.json`
 - Leadership biographies: `src/data/leadership.json`
 - Pages: `src/pages/`
@@ -74,9 +78,9 @@ The base path is set in `astro.config.mjs`, `src/data/church.ts` and `public/rob
 - Design tokens and styles: `src/styles/global.css`
 - Design rationale: `DESIGN.md`
 - Source provenance: `CONTENT-SOURCES.md`
-- Open content questions and launch checks: `CONTENT-QUESTIONS.md`
+- Open content questions, note gaps and launch checks: `CONTENT-QUESTIONS.md`
 
-Only publish facts the church has confirmed. The site was harvested from `https://puchong.cdpc.my/`; where the source is silent, the page says so or omits the detail.
+Only publish facts the church has confirmed. The handwritten notes in `CHURCH-NOTES.md` override the wording harvested from `https://puchong.cdpc.my/`; where a note is unfinished or the source is silent, leave the detail out and record it in `CONTENT-QUESTIONS.md`. Use British spelling (`centred`, `centre`) in church-authored copy.
 
 ## Design notes
 
@@ -104,7 +108,7 @@ The search UI is custom and lives in `src/pages/search.astro` and `src/scripts/s
 ## Accessibility and performance
 
 - WCAG 2.2 AA target: colour contrast, focus rings, skip link, one `h1` per page, landmarks, keyboard-operable disclosures and 44 px targets.
-- Native `<details>` for the About menu, mobile menu, sermon years and FAQ. JavaScript only adds Escape, click-outside and print behaviour.
+- Native `<details>` for the Explore and Gather nav groups, the mobile menu and sermon years. JavaScript only adds one-group-at-a-time behaviour, Escape, click-outside and focus handling, and print controls.
 - Reduced motion is respected. There is one short hero entrance and no scroll animation.
 - Images use `astro:assets` with AVIF/WebP where possible and explicit dimensions to avoid layout shift.
 - Maps and calendars are click-to-load, so they do not affect first load or leak a request before consent.

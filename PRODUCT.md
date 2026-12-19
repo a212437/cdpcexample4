@@ -16,7 +16,7 @@ People in and around Puchong, Selangor who are looking for a church: first-time 
 
 ## Product Purpose
 
-Give CDPC Puchong a calm, clear public home. A visitor should be able to understand what the church believes and what a Sunday gathering is like, find the address and service time, listen to a recent sermon, and plan a visit. Members should be able to reach the sermon archive, leadership, events and Children’s Library.
+Give CDPC Puchong a calm, clear public home. A visitor should be able to understand what the church believes and what a Sunday gathering is like, find the address and service time, listen to a recent sermon, and find where we gather. Members should be able to reach the sermon archive, leadership, events and Children’s Library.
 
 Success: a first-time visitor can answer “When do they meet?”, “Where is it?”, “What happens when I arrive?” and “What do they believe?” without leaving the site, and can start a WhatsApp conversation with one tap.
 
@@ -26,13 +26,16 @@ A Presbyterian church in Puchong Jaya, gathered around Christ-centred worship, S
 
 ## Operating Context
 
-The site replaces `https://puchong.cdpc.my/`, a Drupal site whose navigation uses Who / What / Worship / Word / When / Where. The new site keeps the church’s own words and facts, but reorganises them around what a visitor needs: About, Beliefs, Worship, Sermons, Events, Visit. The church publishes WhatsApp links and a Facebook page, but no email address or contact form. The Children’s Library is a separate weekly ministry of the church. Sermons are published to a Spotify podcast and a Drupal archive going back to 2017.
+The site replaces `https://puchong.cdpc.my/`, a Drupal site whose navigation uses Who / What / Worship / Word / When / Where. The new site keeps the church’s own words and facts, organised into two navigation groups supplied in the church’s handwritten notes (`CHURCH-NOTES.md`): **Explore** — Who we are, What we believe, Leadership, Sermons, News, Contact; **Gather** — Worship, Events, Where we gather, Children’s library. The notes override the harvested wording wherever they differ. The church publishes WhatsApp links and a Facebook page, but no email address or contact form. The Children’s Library is a separate weekly ministry of the church. Sermons are published to a Spotify podcast and a Drupal archive going back to 2017.
 
 ## Capabilities and Constraints
 
 - Static, hand-built pages only; no CMS, database, analytics, advertising, tracking or form submission.
-- Source facts only. Do not invent service length, parking, dress code, childcare, giving, email, accessibility, or event details. Record unknowns in `CONTENT-QUESTIONS.md`.
-- Doctrine, five points, Bible statement and Apostles’ Creed must remain word for word.
+- Wording follows `CHURCH-NOTES.md` wherever the notes supply it; unfinished notes are left out of page content and recorded in `CONTENT-QUESTIONS.md`.
+- Source facts only. Do not invent service length, parking, accessibility, LRT details, dress code, childcare, library membership, giving, email or event details. Record unknowns in `CONTENT-QUESTIONS.md`.
+- The Apostles’ Creed is reproduced word for word from the source; the Beliefs summary follows the handwritten notes. Whether the older five belief points stay is unconfirmed (see `CONTENT-QUESTIONS.md`).
+- Use British spelling (“centred”, “centre”) in church-authored copy.
+- “Plan your visit” was removed as page, header button and links; `/visit/` redirects to `/where-we-gather/`.
 - Service time is displayed as 9:00 AM pending confirmation; the source has “9:00AM” and “9.00AM” variants and the brief mentioned a 9:30am metadata value.
 - Address display uses “Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor, Malaysia”; confirm against the source’s “B-7-1” footer variant.
 - The full official logo is supplied only as a 724 × 504 transparent PNG. Do not recolour it. A fish-only SVG from the source uses a different teal and is reference only.
@@ -57,17 +60,17 @@ The site replaces `https://puchong.cdpc.my/`, a Drupal site whose navigation use
 - 13 leadership biographies in `src/data/leadership.json`; no portraits on the source.
 - Church photographs: `gathering-alt.jpg` (congregation), `gathering-wide.jpg` (wide congregation), `library-shelves.jpg` (books-only crop).
 - Supplied logo PNG, official favicons, self-hosted Hanken Grotesk and Literata WOFF2 files with OFL licences.
-- Doctrine in `src/data/beliefs.ts`; church facts in `src/data/church.ts`.
+- Doctrine in `src/data/beliefs.ts`; church facts in `src/data/church.ts`; authoritative wording and navigation in `CHURCH-NOTES.md`.
 - Google Calendar ID and map coordinates from the church’s own embeds; no upcoming one-off events in the exported calendar (last entry 2019).
 
 ## Product Principles
 
 - Answer the practical visitor question before asking for attention.
 - Use the church’s words, not marketing language.
-- Make the next step obvious: plan a visit, send a WhatsApp message, listen to a sermon.
+- Make the next step obvious: find where we gather, send a WhatsApp message, listen to a sermon.
 - Keep the surface quiet; let typography, real photographs and generous space carry the page.
 - Never fill a gap with a guess. Mark it for the church to answer.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA. Keyboard-operable navigation and disclosures, visible focus, skip link, semantic landmarks, sufficient contrast, 44 × 44 px touch targets where practical, reduced-motion support, no colour-only meaning, and print styles for Beliefs and Visit. Page must remain usable without JavaScript; JavaScript only enhances search, menus and click-to-load embeds.
+WCAG 2.2 AA. Keyboard-operable navigation (Explore and Gather groups on desktop and mobile) and disclosures, visible focus, skip link, semantic landmarks, sufficient contrast, 44 × 44 px touch targets where practical, reduced-motion support, no colour-only meaning, and print styles for Beliefs. Page must remain usable without JavaScript; JavaScript only enhances search, menus and click-to-load embeds.

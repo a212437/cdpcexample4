@@ -51,22 +51,28 @@ const {
 
   .embed__frame {
     position: relative;
+    display: grid;
     overflow: hidden;
     border: 1px solid var(--line);
     background: var(--mint);
   }
 
-  .embed--wide .embed__frame {
-    aspect-ratio: 16 / 9;
+  /* The ratio is a minimum: a taller placeholder (long copy, narrow phone)
+     grows the frame instead of clipping its content. */
+  .embed--wide .embed__frame::before,
+  .embed--calendar .embed__frame::before {
+    content: '';
+    display: block;
+    grid-area: 1 / 1;
+    padding-top: 56.25%;
   }
 
-  .embed--calendar .embed__frame {
-    aspect-ratio: 4 / 3;
+  .embed--calendar .embed__frame::before {
+    padding-top: 75%;
   }
 
   .embed__placeholder {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -98,6 +104,8 @@ const {
   }
 
   .embed__frame :global(iframe) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
@@ -113,8 +121,8 @@ const {
   }
 
   @media (max-width: 600px) {
-    .embed--calendar .embed__frame {
-      aspect-ratio: 3 / 4;
+    .embed--calendar .embed__frame::before {
+      padding-top: 133.3333%;
     }
   }
 </style>

@@ -57,7 +57,7 @@ function renderResults(data: PagefindData[], term: string) {
   clearResults();
 
   if (data.length === 0) {
-    setStatus(`No results for “${term}”. Try a sermon title, a Bible book, or a word like “visit”.`);
+    setStatus(`No results for “${term}”. Try a sermon title, a Bible book, or a word like “address”.`);
     if (empty) empty.hidden = false;
     return;
   }

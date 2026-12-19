@@ -25,7 +25,7 @@ export default defineConfig({
     '/who/leadership': `${base}/about/leadership/`,
     '/what-we-believe': `${base}/beliefs/`,
     '/when-we-gather': `${base}/worship/`,
-    '/where-we-gather': `${base}/visit/`,
+    '/visit': `${base}/where-we-gather/`,
     '/when/calendar': `${base}/events/`,
     '/sermon': `${base}/sermons/`,
   },

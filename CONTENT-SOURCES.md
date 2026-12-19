@@ -1,31 +1,38 @@
 # Content sources and provenance
 
-Everything factual in this site comes from CDPC Puchong’s public website, **https://puchong.cdpc.my/**, or from files that website serves. Nothing was taken from search-engine snippets, social posts, directories, or other churches.
+Everything factual in this site comes from CDPC Puchong’s public website, **https://puchong.cdpc.my/**, from files that website serves, or — since **18 December 2026** — from the church’s handwritten notes saved in [`CHURCH-NOTES.md`](CHURCH-NOTES.md). The handwritten notes override the harvested wording wherever they differ. Unfinished notes are left out of page content and listed in `CONTENT-QUESTIONS.md`.
 
 **Harvest date:** 16 December 2026  
-**Method:** polite crawl at roughly one request per second with the identifying user agent `CDPC-Puchong-Content-Migration/1.0 (polite content harvest, 1 request/sec; website redesign project)`. Internal links were followed. The source `/robots.txt` returned 403 and `/sitemap.xml` returned a 404 page, so the site’s own navigation and archive pagination were used.
+**Handwritten notes received:** 18 December 2026  
+**Harvest method:** polite crawl at roughly one request per second with the identifying user agent `CDPC-Puchong-Content-Migration/1.0 (polite content harvest, 1 request/sec; website redesign project)`. Internal links were followed. The source `/robots.txt` returned 403 and its `/sitemap.xml` returned a 404 page, so the site’s own navigation and archive pagination were used.
 
 ## Page mapping
 
-| New page | Source page(s) | What was used |
+| New page | Wording source | What was used |
 | --- | --- | --- |
-| Home | `/` | Who/What/When/Where/Word copy, latest sermons, Children’s Library summary, Facebook news link |
-| About | `/who-we-are` | Introduction, DNA, vision paragraph, S.I.M.P.L.E. goals, affiliations |
-| Leadership | `/who/leadership` and 13 individual biography pages | Roles and full biographies |
-| Beliefs | `/what-we-believe` | Five points, Bible statement, Apostles’ Creed, Nicene Creed and Westminster Standards links |
-| Worship | `/worship` and `/when-we-gather` | Service time, worship description, “As a community…” paragraphs |
-| Sermons | `/sermon` and archive pages 0–23; individual sermon pages where needed | 462 unique sermons, dates, titles, scripture, preacher, Spotify/source links |
-| Events | `/when/calendar` | Google Calendar ID and embed; recurring Sunday gathering |
-| Visit | `/where-we-gather`, `/worship`, `/childrens-library` | Address, service time, what happens on Sunday, WhatsApp, map coordinates, library facts |
-| Children’s Library | `/childrens-library` | Hours, story time, collection description, Facebook link |
-| News | `/news` | “From our Facebook” and Facebook link only; source has no posts |
-| Contact | `/where-we-gather`, `/` footer | Address, WhatsApp links, Facebook link |
+| Home | Handwritten notes + `/` | Who/What/When/Where/Word statements, three shared distinctives, latest sermons, Children’s Library summary, Facebook news link |
+| Who we are (`/about/`) | Handwritten notes + `/who-we-are` | “A diverse family rooted in Christ, renewed by grace”, the three “gathered in Puchong for” distinctives, gathering photo, affiliation panel from the source |
+| Leadership | Handwritten notes + `/who/leadership` and 13 biography pages | “Pastor Joshua Ng”, “Elders: Shepherding with care”, “Deacons: Serving with love”; published biographies and roles |
+| What we believe | Handwritten notes + `/what-we-believe` | Bible statement, Apostles’ Creed and Westminster Catechisms as faithful summaries, explanatory sentence; Apostles’ Creed text from the source |
+| Worship | Handwritten notes + `/worship` | Worship lead sentence, “We gather to” list, Sunday time and address from the source, WhatsApp link |
+| Sermons | Handwritten notes + `/sermon` and archive pages 0–23 | “Teaching for the whole of life”, “We seek to centre ourselves on Christ and the Word.”, “Sermons to read and reflect on.”; 462 unique sermons with dates, titles, scripture, preacher, Spotify/source links |
+| Events | Existing site (`/when/calendar`) — notes gave a heading only | Google Calendar ID and embed; recurring Sunday gathering and Saturday library time from the notes |
+| Where we gather | Handwritten notes + `/where-we-gather`, `/worship` | Lead “Find your way to us.”, address, Sunday time, Google Maps/Waze links, click-to-load map; parking and LRT details are pending |
+| Children’s Library | Handwritten notes + `/childrens-library` | Collection and Story Time sentence, Saturday 10–12 time, Facebook link; membership pending |
+| News | Handwritten notes + `/news` | Lead “Keeping in step with the church”; source’s “From our Facebook” and Facebook link only |
+| Contact | Handwritten notes + `/where-we-gather`, `/` footer | Lead “We would love to hear from you.”; address, WhatsApp and Facebook links from the source |
 | Privacy | — (new text) | Describes this build only; needs church review |
 | 404 | — (new text) | Navigation only |
 
-## Doctrine
+## Doctrine and beliefs
 
-The five points (“Creation”, “Fall”, “Redemption”, “Renewal”, “Consummation”), the statement about the Bible, the Nicene Creed and Westminster Standards, and the Apostles’ Creed are reproduced **word for word** from `/what-we-believe`, with typographic punctuation only. The Creed retains the source’s phrase “holy universal church”. See `src/data/beliefs.ts`.
+The Beliefs page follows the church’s handwritten notes:
+
+- “The story we live in is the story in the Bible which is the true, infallible and inerrant Word of God.”
+- Faithful summaries: “Apostles’ Creed”, “Westminster Catechisms”.
+- “The Apostles’ Creed and the Westminster Catechisms are faithful summaries of what we believe.”
+
+The Apostles’ Creed itself is reproduced **word for word** from `/what-we-believe`, with typographic punctuation only, keeping the source’s phrase “holy universal church”. The older five belief points, the older Bible statement, and the Nicene Creed / Westminster Standards sentence from the source are not displayed pending the church’s confirmation of whether the five points stay. See `src/data/beliefs.ts` and `CONTENT-QUESTIONS.md`.
 
 Source: https://puchong.cdpc.my/what-we-believe
 
@@ -35,20 +42,21 @@ Source: https://puchong.cdpc.my/what-we-believe
 - 463 rows captured; one duplicate (26 November 2017, “The King’s Authority”, IDs 41 and 42) removed, leaving 462.
 - Each record keeps the source date, title, scripture, preacher, Spotify link (where present), and original sermon URL.
 - The archive table sometimes omits an audio link even when the sermon detail page has a Spotify embed. The website links to Spotify where the archive provides it and to the original church page otherwise. It does not copy audio.
-- Series labels are derived only from repeated title prefixes; titles themselves are unchanged.
-- Missing scripture references and partial preacher names are preserved as published, not guessed.
+- Series labels are derived only from repeated title prefixes; titles themselves are unchanged apart from British spelling normalisation: three title strings (“Christ-Centred Preaching”, “Kingdom-Centred Praying”, “Continue to centre our lives on Jesus as our Lord”) were normalised per the brief. Source and Spotify URLs are unchanged.
+- The preacher field “Josh Ng” was normalised to “Joshua Ng” (101 entries) to match the handwritten notes’ “Pastor Joshua Ng”.
+- Missing scripture references and partial preacher names are otherwise preserved as published, not guessed.
 
 ## Images and brand assets
 
 | Asset | Source | Use |
 | --- | --- | --- |
-| `cong1.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong1.jpg` | About page gathering photograph |
-| `cong2.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong2.jpg` | Home gathering photograph; social sharing crop |
-| `sundayschool.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/sundayschool.jpg` | Books-only crop for the Children’s Library |
+| `gathering-alt.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong1.jpg` | Who we are gathering photograph |
+| `gathering-wide.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong2.jpg` | Home gathering photograph; social sharing crop |
+| `library-shelves.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/sundayschool.jpg` | Books-only crop for the Children’s Library |
 | Logo PNG | Supplied by the client (`d4f523a9-9142-4664-9bab-0536c861c39e.png`, 724 × 504) | Header; trimmed but not recoloured |
 | Fish-only SVG | `https://puchong.cdpc.my/themes/cdpcpuchong/logo.svg` | Reference only; not used in the interface |
 | Favicons | `/themes/cdpcpuchong/favicon/*` | Browser and device icons |
-| Open Graph image | Crop of `cong2.jpg` | Social sharing |
+| Open Graph image | Crop of `gathering-wide.jpg` | Social sharing |
 
 All images are stored in the repository and served locally. No image is hotlinked. Photo permissions are unresolved; see `CONTENT-QUESTIONS.md`.
 
@@ -65,14 +73,13 @@ Font files were downloaded from Google Fonts’ CDN on 16 December 2026 and are 
 
 - City Discipleship Presbyterian Church: http://cdpc.org.my/
 - Gereja Presbyterian Malaysia: http://www.gpm.org.my/
-- Nicene Creed (RTS): https://rts.edu/historical-creeds-of-faith/the-nicene-creed/
-- Westminster Standards: https://westminsterstandards.org/
+- Westminster Standards: https://westminsterstandards.org/ (no longer linked from the Beliefs page)
 - CDPC Puchong Facebook: https://www.facebook.com/CDPCpuchong/
 - Children’s Library Facebook: https://www.facebook.com/Childrenlibrary/
 - Spotify show: links as published in the sermon archive
 - Google Calendar and Google Maps embeds: as published
 - Waze and Google Maps directions: derived from the map coordinates in the church’s own Google Maps embed
-- WhatsApp: `https://wa.me/message/G6JYSQCRF6H7K1` and `https://wa.me/60189292150` (both published on the source site)
+- WhatsApp: `https://wa.me/message/G6JYSQCRF6H7K1` (published on the source site; the prefilled “planning to visit” link was removed with the Visit page)
 
 The source’s Children’s Library website, `http://www.childrenslibrary.my/`, did not resolve on the harvest date and is not linked. The Facebook page is linked instead.
 
@@ -84,12 +91,13 @@ The source footer reads: “Copyright c 2026 City Discipleship Presbyterian Chur
 
 The main old paths are recorded in `public/redirects.json` and generated as meta-refresh redirects where practical:
 
+- `/index.php` → `/`
 - `/who-we-are` → `/about/`
 - `/who/leadership` → `/about/leadership/`
 - `/what-we-believe` → `/beliefs/`
 - `/when-we-gather` → `/worship/`
-- `/where-we-gather` → `/visit/`
 - `/when/calendar` → `/events/`
 - `/sermon` → `/sermons/`
+- `/visit/` → `/where-we-gather/` (the removed Visit page; `/where-we-gather/` is now the live page)
 
 The full 13 leadership biography URLs are not redirected individually; the Leadership page contains every biography with an anchor.

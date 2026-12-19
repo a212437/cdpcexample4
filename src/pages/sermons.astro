@@ -36,7 +36,7 @@ const jsonLd = pageSchema({
 <BaseLayout title="Sermons" description={description} jsonLd={jsonLd} preloadSerif>
   <PageHeader
     title="Sermons"
-    lead="Words of hope from God’s Word, preached at CDPC Puchong."
+    lead="Teaching for the whole of life."
   >
     <p class="sermons-count" slot="aside">
       <span>{sermons.length}</span> sermons<br />
@@ -46,6 +46,9 @@ const jsonLd = pageSchema({
 
   <section class="section section--tight latest-sermon" aria-label="Latest sermon">
     <div class="container">
+      <p class="sermons-intro">
+        We seek to centre ourselves on Christ and the Word. Sermons to read and reflect on.
+      </p>
       <div class="latest-sermon__grid">
         <div class="latest-sermon__meta">
           <time datetime={latest.date}>{latestDate}</time>
@@ -167,6 +170,12 @@ const jsonLd = pageSchema({
     line-height: 0.9;
     letter-spacing: -0.04em;
     color: var(--teal);
+  }
+
+  .sermons-intro {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    max-width: 54ch;
+    color: var(--ink-soft);
   }
 
   .latest-sermon {

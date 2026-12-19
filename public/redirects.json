@@ -8,7 +8,7 @@
     { "from": "/what-we-believe", "to": "/beliefs/", "status": 301 },
     { "from": "/worship", "to": "/worship/", "status": 301 },
     { "from": "/when-we-gather", "to": "/worship/", "status": 301 },
-    { "from": "/where-we-gather", "to": "/visit/", "status": 301 },
+    { "from": "/visit", "to": "/where-we-gather/", "status": 301 },
     { "from": "/when/calendar", "to": "/events/", "status": 301 },
     { "from": "/sermon", "to": "/sermons/", "status": 301 },
     { "from": "/childrens-library", "to": "/childrens-library/", "status": 301 },

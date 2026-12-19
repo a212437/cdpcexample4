@@ -7,13 +7,20 @@ import people from '../../data/leadership.json';
 import { pageSchema } from '../../lib/schema';
 
 const description =
-  'Meet the pastor, elders and deacons who serve CDPC Puchong. Their published biographies, reproduced from the church.';
+  'Meet Pastor Joshua Ng, the elders and the deacons who serve CDPC Puchong. Their published biographies, reproduced from the church.';
 
-const groups = [
-  { role: 'Pastor', title: 'Pastor', people: people.filter((person) => person.role === 'Pastor') },
-  { role: 'Elder', title: 'Elders', people: people.filter((person) => person.role === 'Elder') },
-  { role: 'Deacon', title: 'Deacons', people: people.filter((person) => person.role === 'Deacon') },
-].filter((group) => group.people.length > 0);
+const groupDefinitions = [
+  { role: 'Pastor', title: 'Pastor', directoryTitle: 'Pastor' },
+  { role: 'Elder', title: 'Elders: Shepherding with care', directoryTitle: 'Elders' },
+  { role: 'Deacon', title: 'Deacons: Serving with love', directoryTitle: 'Deacons' },
+] as const;
+
+const groups = groupDefinitions
+  .map((group) => ({
+    ...group,
+    people: people.filter((person) => person.role === group.role),
+  }))
+  .filter((group) => group.people.length > 0);
 
 const jsonLd = pageSchema({
   name: 'Leadership at CDPC Puchong',
@@ -22,17 +29,14 @@ const jsonLd = pageSchema({
   type: 'CollectionPage',
   breadcrumb: [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about/' },
+    { name: 'Who we are', path: '/about/' },
     { name: 'Leadership', path: '/about/leadership/' },
   ],
 });
 ---
 
 <BaseLayout title="Leadership" description={description} jsonLd={jsonLd}>
-  <PageHeader
-    title="Leadership"
-    lead="The pastor, elders and deacons who serve CDPC Puchong."
-  />
+  <PageHeader title="Leadership" lead="Pastor Joshua Ng" />
 
   <section class="section section--tight leadership-intro" aria-labelledby="directory-heading">
     <div class="container">
@@ -40,7 +44,7 @@ const jsonLd = pageSchema({
       <nav class="leader-directory" aria-label="Leadership directory">
         {groups.map((group) => (
           <div>
-            <h3>{group.title}</h3>
+            <h3>{group.directoryTitle}</h3>
             <ul>
               {group.people.map((person) => (
                 <li><a href={`#${person.slug}`}>{person.name}</a></li>
@@ -81,7 +85,7 @@ const jsonLd = pageSchema({
       <div class="panel leadership-source">
         <h2 id="source-heading">About these biographies</h2>
         <p>
-          These biographies are reproduced from the churchâ€™s published leadership pages.
+          These biographies are reproduced from the church’s published leadership pages.
           Roles are shown as published. No portraits are used because the source does not
           publish them.
         </p>
@@ -91,7 +95,7 @@ const jsonLd = pageSchema({
           target="_blank"
           rel="noopener noreferrer"
         >
-          Leadership on the churchâ€™s original site
+          Leadership on the church’s original site
           <span class="sr-only"> (opens in a new tab)</span>
           <Icon name="external" size={15} />
         </a>
@@ -147,6 +151,7 @@ const jsonLd = pageSchema({
 
   .leadership-group__head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
