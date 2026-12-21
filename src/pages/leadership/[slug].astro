@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import Icon from '../../components/Icon.astro';
+import { href } from '../../lib/site';
+import { pageSchema } from '../../lib/schema';
+import { bioTokens } from '../../lib/bio';
+import {
+  detailName,
+  leaderPath,
+  leadersWithBio,
+  neighbours,
+  type Leader,
+} from '../../lib/leadership';
+
+export function getStaticPaths() {
+  return leadersWithBio.map((person) => ({
+    params: { slug: person.slug },
+    props: { person },
+  }));
+}
+
+interface Props {
+  person: Leader;
+}
+
+const { person } = Astro.props;
+const name = detailName(person);
+const path = leaderPath(person.slug);
+const pager = neighbours(person.slug);
+const description = `The published biography of ${name} (${person.role}), reproduced from CDPC Puchong’s leadership pages.`;
+
+const jsonLd = pageSchema({
+  name: `${name}, ${person.role} — CDPC Puchong Leadership`,
+  description,
+  path,
+  type: 'ProfilePage',
+  breadcrumb: [
+    { name: 'Home', path: '/' },
+    { name: 'Leadership', path: '/leadership/' },
+    { name, path },
+  ],
+});
+---
+
+<BaseLayout title={`${name}, ${person.role}`} description={description} jsonLd={jsonLd}>
+  <article class="leader-profile" aria-labelledby="leader-name">
+    <div class="container">
+      <div class="leader-profile__top">
+        <a class="back-link" href={href('/leadership/')}>
+          <span class="back-link__mark" aria-hidden="true">‹</span>
+          Leadership
+        </a>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li>Leadership</li>
+            <li class="breadcrumb__sep" aria-hidden="true">›</li>
+            <li aria-current="page">{name}</li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="bio">
+        <div class="bio__meta">
+          <p class="bio__role">{person.role}</p>
+          <h1 id="leader-name">{name}</h1>
+        </div>
+        <div class="bio__body">
+          {person.bio.map((paragraph) => (
+            <p>
+              {bioTokens(paragraph).map((token) =>
+                token.kind === 'zh' ? (
+                  <span lang="zh">{token.value}</span>
+                ) : token.kind === 'link' ? (
+                  <a href={token.url} target="_blank" rel="noopener noreferrer">
+                    {token.label}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                    <Icon name="external" size={14} />
+                  </a>
+                ) : (
+                  token.value
+                ),
+              )}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      {pager && (
+        <nav class="leader-pager" aria-label="More leaders">
+          {pager.previous && (
+            <a
+              class="leader-pager__link leader-pager__link--prev"
+              href={href(leaderPath(pager.previous.slug))}
+              rel="prev"
+            >
+              <span class="leader-pager__label">
+                <Icon name="chevron-left" size={15} />
+                Previous
+              </span>
+              <span class="leader-pager__name">{detailName(pager.previous)}</span>
+              <span class="leader-pager__role">{pager.previous.role}</span>
+            </a>
+          )}
+          {pager.next && (
+            <a
+              class="leader-pager__link leader-pager__link--next"
+              href={href(leaderPath(pager.next.slug))}
+              rel="next"
+            >
+              <span class="leader-pager__label">
+                Next
+                <Icon name="chevron-right" size={15} />
+              </span>
+              <span class="leader-pager__name">{detailName(pager.next)}</span>
+              <span class="leader-pager__role">{pager.next.role}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+  </article>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  .leader-profile {
+    padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .leader-profile__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link__mark {
+    color: var(--teal);
+    font-size: 1.4em;
+    line-height: 1;
+    transition: transform 140ms var(--ease);
+  }
+
+  .back-link:hover {
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .back-link:hover .back-link__mark {
+    transform: translateX(-2px);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .breadcrumb__sep {
+    color: var(--ink-soft);
+  }
+
+  /* Same two-column biography layout the directory used before profiles split out. */
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 2.1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    margin-top: clamp(0.75rem, 2vw, 1.5rem);
+    padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bio__role {
+    color: var(--teal);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .bio__meta h1 {
+    margin-top: 0.3rem;
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    line-height: 0.98;
+  }
+
+  .bio__body {
+    max-width: 66ch;
+  }
+
+  .bio__body p {
+    line-height: 1.65;
+  }
+
+  .bio__body p + p {
+    margin-top: 1em;
+  }
+
+  .bio__body [lang="zh"] {
+    font-family: var(--font-cjk);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .bio__body a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22em;
+    max-width: 100%;
+    color: var(--teal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+
+  .bio__body a:hover {
+    color: var(--teal-hover);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .bio__body a .icon {
+    flex: none;
+    vertical-align: 0;
+    transform: translateY(0.06em);
+  }
+
+  .leader-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem clamp(1.5rem, 4vw, 4rem);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .leader-pager__link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    min-height: 44px;
+    padding-block: 0.35rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .leader-pager__link--next {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .leader-pager__link--next:only-child {
+    grid-column: 2;
+  }
+
+  .leader-pager__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    transition: color 140ms ease;
+  }
+
+  .leader-pager__label .icon {
+    color: var(--teal);
+  }
+
+  .leader-pager__name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-underline-offset: 0.18em;
+  }
+
+  .leader-pager__role {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .leader-pager__link:hover .leader-pager__label {
+    color: var(--teal);
+  }
+
+  .leader-pager__link:hover .leader-pager__name {
+    color: var(--teal);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .leader-pager {
+      gap: 1rem 1.25rem;
+    }
+
+    .leader-pager__name {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

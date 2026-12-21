@@ -1,6 +1,16 @@
 ---
 interface Props {
-  name: 'chevron-down' | 'search' | 'external' | 'print' | 'map-pin' | 'calendar';
+  name:
+    | 'chevron-down'
+    | 'chevron-left'
+    | 'chevron-right'
+    | 'search'
+    | 'external'
+    | 'print'
+    | 'map-pin'
+    | 'calendar'
+    | 'menu'
+    | 'close';
   size?: number;
   class?: string;
 }
@@ -22,6 +32,10 @@ const { name, size = 20, class: className } = Astro.props;
   focusable="false"
 >
   {name === 'chevron-down' && <path d="m6 9 6 6 6-6" />}
+  {name === 'chevron-left' && <path d="m15 6-6 6 6 6" />}
+  {name === 'chevron-right' && <path d="m9 6 6 6-6 6" />}
+  {name === 'menu' && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {name === 'close' && <path d="m6 6 12 12M18 6 6 18" />}
   {name === 'search' && (
     <>
       <circle cx="11" cy="11" r="7" />

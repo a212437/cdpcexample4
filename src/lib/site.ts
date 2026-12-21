@@ -46,7 +46,7 @@ export const navGroups: NavGroup[] = [
     links: [
       { label: 'Who we are', href: '/about/' },
       { label: 'What we believe', href: '/beliefs/' },
-      { label: 'Leadership', href: '/about/leadership/' },
+      { label: 'Leadership', href: '/leadership/' },
       { label: 'Sermons', href: '/sermons/' },
       { label: 'News', href: '/news/' },
       { label: 'Contact', href: '/contact/' },

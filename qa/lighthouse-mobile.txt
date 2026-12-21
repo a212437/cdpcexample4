@@ -1,0 +1,30 @@
+# Lighthouse mobile, production build, 21 December 2026
+# preview http://127.0.0.1:4321/cdpcexample4/ ; form factor mobile
+# route | performance | accessibility | best-practices | seo | LCP | CLS | TBT
+home | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms
+about | 97 | 100 | 100 | 100 | 1.7 s | 0 | 180 ms
+leadership | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+josh-ng | 99 | 100 | 100 | 100 | 0.8 s | 0 | 90 ms
+lee-han-meng | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+victor-selvarajah | 100 | 100 | 100 | 100 | 0.8 s | 0 | 60 ms
+rodney-toh | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+joseph-tan | 100 | 100 | 100 | 100 | 0.8 s | 0 | 60 ms
+andrew-goh | 100 | 100 | 100 | 100 | 0.8 s | 0 | 50 ms
+lee-yew-kong | 100 | 100 | 100 | 100 | 0.8 s | 0 | 30 ms
+lee-chun-chung | 100 | 100 | 100 | 100 | 0.8 s | 0 | 10 ms
+hon-sir-neng | 100 | 100 | 100 | 100 | 0.8 s | 0 | 40 ms
+ivan-se-hoo | 100 | 100 | 100 | 100 | 0.8 s | 0 | 50 ms
+enoch-chew | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+isaac-khoo | 100 | 100 | 100 | 100 | 0.8 s | 0 | 80 ms
+cassandra-chung | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+beliefs | 100 | 100 | 100 | 100 | 0.8 s | 0 | 10 ms
+worship | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+sermons | 100 | 100 | 100 | 100 | 1.1 s | 0 | 90 ms
+events | 100 | 100 | 100 | 100 | 0.8 s | 0 | 40 ms
+where-we-gather | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+childrens-library | 100 | 100 | 100 | 100 | 1.4 s | 0 | 0 ms
+news | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+contact | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+privacy | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms
+search | 100 | 100 | 100 | 66 | 0.8 s | 0 | 60 ms
+404 | 99 | 100 | 100 | 66 | 0.8 s | 0 | 100 ms

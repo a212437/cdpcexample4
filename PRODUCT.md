@@ -36,6 +36,9 @@ The site replaces `https://puchong.cdpc.my/`, a Drupal site whose navigation use
 - The Apostles’ Creed is reproduced word for word from the source; the Beliefs summary follows the handwritten notes. Whether the older five belief points stay is unconfirmed (see `CONTENT-QUESTIONS.md`).
 - Use British spelling (“centred”, “centre”) in church-authored copy.
 - “Plan your visit” was removed as page, header button and links; `/visit/` redirects to `/where-we-gather/`.
+- Leadership is a directory at `/leadership/` plus one static page per published biography at `/leadership/<slug>/`. The old `/about/leadership/`, `/who/leadership` and 13 `/who/leadership/<source-slug>` URLs redirect to the new routes. A leader without a published biography would appear in the directory as plain text, not a dead link; as of 21 December 2026 all 13 have one. Each profile has a linear previous/next pager in directory order, so the first has only Next and the last only Previous.
+- The header is sticky: 80 px on desktop, 72 px at ≤1080 px, compacting to 64 px once scrolled. Explore and Gather are click/tap-only disclosures with a scrim, one open at a time; at ≤1080 px a full-screen menu with focus trap replaces them, with the toggle reading “Close” while open and panel content centred at tablet widths. The right side holds a small “Sundays 9:00 AM” text link and the search icon; there is no filled header button.
+- The home first screen carries the headline, subheading, one primary “Where we gather” pill, a “Get directions” text link, the Sunday time and a short address line, and the three pillars, with a deliberate 100–140 px strip of the gathering photograph visible at the foot. The old pale Sunday strip and full-bleed room photo were removed.
 - Service time is displayed as 9:00 AM pending confirmation; the source has “9:00AM” and “9.00AM” variants and the brief mentioned a 9:30am metadata value.
 - Address display uses “Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor, Malaysia”; confirm against the source’s “B-7-1” footer variant.
 - The full official logo is supplied only as a 724 × 504 transparent PNG. Do not recolour it. A fish-only SVG from the source uses a different teal and is reference only.
@@ -57,8 +60,8 @@ The site replaces `https://puchong.cdpc.my/`, a Drupal site whose navigation use
 
 - Harvested source pages, HTML and extracted copy in `CONTENT-SOURCES.md`; provenance and unanswered questions in `CONTENT-QUESTIONS.md`.
 - 462 unique sermons in `src/data/sermons.json` (deduped), with date, title, scripture, preacher, series where derivable, Spotify link where published, and original URL.
-- 13 leadership biographies in `src/data/leadership.json`; no portraits on the source.
-- Church photographs: `gathering-alt.jpg` (congregation), `gathering-wide.jpg` (wide congregation), `library-shelves.jpg` (books-only crop).
+- 13 leadership biographies in `src/data/leadership.json`, each with `name`, `role`, `bio`, `photo` (currently `null`) and `slug`, ready for a future CMS/Kirby import; no portraits on the source.
+- Church photographs: `gathering-alt.jpg` (congregation), `gathering-wide.jpg` (wide congregation), `gathering-hero.jpg` (ceiling-trimmed crop used in the home first screen), `library-shelves.jpg` (books-only crop).
 - Supplied logo PNG, official favicons, self-hosted Hanken Grotesk and Literata WOFF2 files with OFL licences.
 - Doctrine in `src/data/beliefs.ts`; church facts in `src/data/church.ts`; authoritative wording and navigation in `CHURCH-NOTES.md`.
 - Google Calendar ID and map coordinates from the church’s own embeds; no upcoming one-off events in the exported calendar (last entry 2019).
@@ -73,4 +76,4 @@ The site replaces `https://puchong.cdpc.my/`, a Drupal site whose navigation use
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA. Keyboard-operable navigation (Explore and Gather groups on desktop and mobile) and disclosures, visible focus, skip link, semantic landmarks, sufficient contrast, 44 × 44 px touch targets where practical, reduced-motion support, no colour-only meaning, and print styles for Beliefs. Page must remain usable without JavaScript; JavaScript only enhances search, menus and click-to-load embeds.
+WCAG 2.2 AA. Keyboard-operable navigation (Explore and Gather groups on desktop and mobile) and disclosures, visible focus, skip link, semantic landmarks, sufficient contrast, 44 × 44 px touch targets where practical, reduced-motion support, no colour-only meaning, and print styles for Beliefs. The header never opens on hover, Escape closes a panel and returns focus to its trigger, outside clicks close it, and the mobile menu traps focus, marks the page background `inert` and locks page scroll. Chinese names use `lang="zh"` with a CJK fallback stack. Page must remain usable without JavaScript; JavaScript only enhances search, menus and click-to-load embeds.

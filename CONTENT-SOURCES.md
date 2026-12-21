@@ -10,9 +10,9 @@ Everything factual in this site comes from CDPC Puchong’s public website, **ht
 
 | New page | Wording source | What was used |
 | --- | --- | --- |
-| Home | Handwritten notes + `/` | Who/What/When/Where/Word statements, three shared distinctives, latest sermons, Children’s Library summary, Facebook news link |
+| Home | Handwritten notes + `/` | First-screen headline “A church in Puchong, gathered around Christ.” (new site copy; approval pending, see `CONTENT-QUESTIONS.md`), Who/What/When/Where/Word statements, three shared distinctives, latest sermons, Children's Library summary, Facebook news link; gathering photograph (`gathering-wide.jpg`, ceiling trimmed as `gathering-hero.jpg`) |
 | Who we are (`/about/`) | Handwritten notes + `/who-we-are` | “A diverse family rooted in Christ, renewed by grace”, the three “gathered in Puchong for” distinctives, gathering photo, affiliation panel from the source |
-| Leadership | Handwritten notes + `/who/leadership` and 13 biography pages | “Pastor Joshua Ng”, “Elders: Shepherding with care”, “Deacons: Serving with love”; published biographies and roles |
+| Leadership | Handwritten notes + `/who/leadership` and 13 biography pages | “Pastor Joshua Ng”, “Elders: Shepherding with care”, “Deacons: Serving with love”; directory at `/leadership/` and one profile page per person at `/leadership/<slug>/` (13 published biographies and roles, no portraits) |
 | What we believe | Handwritten notes + `/what-we-believe` | Bible statement, Apostles’ Creed and Westminster Catechisms as faithful summaries, explanatory sentence; Apostles’ Creed text from the source |
 | Worship | Handwritten notes + `/worship` | Worship lead sentence, “We gather to” list, Sunday time and address from the source, WhatsApp link |
 | Sermons | Handwritten notes + `/sermon` and archive pages 0–23 | “Teaching for the whole of life”, “We seek to centre ourselves on Christ and the Word.”, “Sermons to read and reflect on.”; 462 unique sermons with dates, titles, scripture, preacher, Spotify/source links |
@@ -51,7 +51,8 @@ Source: https://puchong.cdpc.my/what-we-believe
 | Asset | Source | Use |
 | --- | --- | --- |
 | `gathering-alt.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong1.jpg` | Who we are gathering photograph |
-| `gathering-wide.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong2.jpg` | Home gathering photograph; social sharing crop |
+| `gathering-wide.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong2.jpg` | Source for the home hero crop; social sharing crop |
+| `gathering-hero.jpg` | Top 94 px (ceiling rows) trimmed from `gathering-wide.jpg` | Home hero photograph below the first screen, inside the content grid |
 | `library-shelves.jpg` | `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/sundayschool.jpg` | Books-only crop for the Children’s Library |
 | Logo PNG | Supplied by the client (`d4f523a9-9142-4664-9bab-0536c861c39e.png`, 724 × 504) | Header; trimmed but not recoloured |
 | Fish-only SVG | `https://puchong.cdpc.my/themes/cdpcpuchong/logo.svg` | Reference only; not used in the interface |
@@ -66,6 +67,8 @@ The following downloaded source images were not used: `cong3.jpg`, `20180929_115
 
 - **Hanken Grotesk** variable, latin subset, weights 300-800. Self-hosted. SIL Open Font License 1.1; licence in `src/assets/fonts/OFL-Hanken-Grotesk.txt`.
 - **Literata** variable, latin subset, weights 300-600. Self-hosted and used only for Scripture references and the Creed. SIL Open Font License 1.1; licence in `src/assets/fonts/OFL-Literata.txt`.
+- **CJK fallback** (no downloaded font): `--font-cjk` lists PingFang SC, Hiragino Sans GB, Noto Sans SC, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei and SimSun. It is applied to `<span lang="zh">` Chinese names in leadership biographies, and the same family names are appended to `--font-sans` as fallbacks for any CJK characters elsewhere.
+- Hero headline, header sizes and leader name forms are design/copy decisions from the 19–21 December 2026 refinement; they are recorded in `CONTENT-QUESTIONS.md` for church approval.
 
 Font files were downloaded from Google Fonts’ CDN on 16 December 2026 and are served from this site.
 
@@ -93,11 +96,25 @@ The main old paths are recorded in `public/redirects.json` and generated as meta
 
 - `/index.php` → `/`
 - `/who-we-are` → `/about/`
-- `/who/leadership` → `/about/leadership/`
+- `/who/leadership` → `/leadership/`
+- `/about/leadership` → `/leadership/`
+- `/who/leadership/pastor-josh-ng` → `/leadership/josh-ng/`
+- `/who/leadership/elder-lee-han-meng` → `/leadership/lee-han-meng/`
+- `/who/leadership/elder-victor-selvarajah` → `/leadership/victor-selvarajah/`
+- `/who/leadership/elder-rodney-toh` → `/leadership/rodney-toh/`
+- `/who/leadership/elder-joseph-tan` → `/leadership/joseph-tan/`
+- `/who/leadership/deacon-andrew-goh` → `/leadership/andrew-goh/`
+- `/who/leadership/deacon-lee-yew-kong` → `/leadership/lee-yew-kong/`
+- `/who/leadership/deacon-lee-chun-chung` → `/leadership/lee-chun-chung/`
+- `/who/leadership/deacon-hon-sir-neng` → `/leadership/hon-sir-neng/`
+- `/who/leadership/deacon-ivan-se-hoo` → `/leadership/ivan-se-hoo/`
+- `/who/leadership/deacon-enoch-chew` → `/leadership/enoch-chew/`
+- `/who/leadership/deacon-isaac-khoo` → `/leadership/isaac-khoo/`
+- `/who/leadership/deacon-cassandra-chung` → `/leadership/cassandra-chung/`
 - `/what-we-believe` → `/beliefs/`
 - `/when-we-gather` → `/worship/`
 - `/when/calendar` → `/events/`
 - `/sermon` → `/sermons/`
 - `/visit/` → `/where-we-gather/` (the removed Visit page; `/where-we-gather/` is now the live page)
 
-The full 13 leadership biography URLs are not redirected individually; the Leadership page contains every biography with an anchor.
+All 13 leadership biography URLs from the source are redirected individually to their new `/leadership/<slug>/` pages. The directory page links only leaders with a published biography; as of 21 December 2026 that is all 13.

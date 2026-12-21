@@ -15,7 +15,8 @@ Harvest date: **16 December 2026**. Handwritten notes received: **18 December 20
 
 ## Before launch: supplies and decisions needed
 
-- [ ] **Full logo in SVG (or a clean, transparent master).** We were given a 724 × 504 transparent PNG. The church website also has a fish-only SVG, but it is not the full lockup. Please supply the full logo as SVG, plus the official brand teal.
+- [ ] **Full logo in SVG (or a clean, transparent master).** We were given a 724 × 504 transparent PNG. The church website also has a fish-only SVG, but it is not the full lockup. The header shows the PNG at 72–88 px wide (64 px once the sticky header compacts), so a vector SVG — or a clean, higher-resolution transparent master — is needed for sharp rendering on high-density screens. Please also supply the official brand teal.
+- [ ] **Home hero headline wording.** The first-screen headline reads “A church in Puchong, gathered around Christ.” This is new site copy written for the redesign, not wording from the source site or the handwritten notes, and needs the church’s approval (or a replacement line) before launch. The subheading “A diverse family rooted in Christ, renewed by grace.”, the practical details and the three pillars are church/source wording and unchanged.
 - [ ] **Permission for the photographs.** The photos used here are the church’s own website images. Please confirm who took them, that the church holds publication rights, and that the people shown (including any children) may appear on the public site and in social sharing images.
 - [ ] **Confirmed Sunday time.** The home page says “Sundays 9:00AM”; the Worship page says “Sundays at 9.00AM”; the design brief mentioned a 9:30am metadata value. This build uses **9:00 AM** throughout. Please confirm the actual start time.
 - [ ] **Confirmed address format.** The source has two forms: “7th Floor, IOI Boulevard, Unit B, 01…” and “B-7-1, IOI Boulevard…”. This build displays **Unit B-01, 7th Floor, IOI Boulevard** and the postal address below. Please confirm the unit, floor and postcode.
@@ -53,7 +54,7 @@ Harvest date: **16 December 2026**. Handwritten notes received: **18 December 20
 - 269 entries have no Spotify link on the archive page. Those rows link to the original church sermon page instead.
 - Three entries have no scripture reference on the source: 28 May 2023, 26 September 2021 and 6 May 2018.
 - 96 entries list the preacher only as “Micah”. Other entries use short names such as “Phil” and “Farshid”. These are reproduced as published; full names should be confirmed, except for the pastor below.
-- **Pastor’s name:** the handwritten notes give “Pastor Joshua Ng”. The Sermons page lead uses that name, and the archive’s preacher field for his 101 sermons was normalised from “Josh Ng” to “Joshua Ng”. His published biography still uses “Josh” as the narrative name; the Leadership page title and directory use “Joshua Ng”.
+- **Pastor’s name:** the handwritten notes give “Pastor Joshua Ng”. The Sermons page lead uses that name, and the archive’s preacher field for his 101 sermons was normalised from “Josh Ng” to “Joshua Ng”. His published biography still uses “Josh” as the narrative name; the Leadership directory uses “Joshua Ng”, while his own profile page is headed “Josh Ng” (stored as `shortName`; see Leadership below).
 - **Spelling:** three archive title strings were normalised to British spelling per the brief: “All of Life for God: Christ-Centred Preaching”, “Kingdom in Exile: Kingdom-Centred Praying”, and “Continue to centre our lives on Jesus as our Lord” (two entries). Source and Spotify URLs are unchanged. See Spelling below.
 - The newest sermon (6 December 2026) has a Spotify embed on its detail page but not in the archive table; that direct episode URL is used.
 - **Decision:** audio is not copied or re-hosted. Links open Spotify or the original church page.
@@ -80,12 +81,14 @@ Harvest date: **16 December 2026**. Handwritten notes received: **18 December 20
 - The old Visit FAQ that pointed to WhatsApp for Sunday questions was removed with the Visit page. Please confirm the Sunday provision before adding it. The Children’s Library meets on Saturdays, 10–12.
 
 ### Leadership
-- The handwritten notes give the section headings “Pastor Joshua Ng”, “Elders: Shepherding with care” and “Deacons: Serving with love”. These are used on the Leadership page; the display name for the pastor is “Joshua Ng”.
-- The source publishes 13 text biographies (one pastor, four elders, eight deacons) and no portraits.
-- Josh Ng’s page repeats one sentence (“In 2023, Josh graduated…”). The duplicate is removed; wording is otherwise unchanged.
-- Cassandra Chung’s page heading includes the role (“Deacon - Cassandra Chung”); the site uses “Cassandra Chung” with the role shown separately.
-- The old page had mojibake encoding in “churchâ€™s” on Leadership; fixed to “church’s”.
-- **Needs confirmation:** current roles and whether photographs may be used.
+
+- The handwritten notes give the section headings “Pastor Joshua Ng”, “Elders: Shepherding with care” and “Deacons: Serving with love”. The Leadership directory (`/leadership/`) keeps those headings as its three columns (Pastor, Elders and Deacons); the page itself is titled “Leadership” with no separate person-name lead.
+- **Routes:** every person with a published biography has their own page at `/leadership/<slug>/` (for example `/leadership/josh-ng/`), generated statically from `src/data/leadership.json`. The old in-page `#slug` anchors are gone. `/about/leadership/` and `/who/leadership` redirect to `/leadership/`; the 13 old `/who/leadership/<source-slug>` biography URLs redirect to their new `/leadership/<slug>/` pages. `public/redirects.json` and `astro.config.mjs` record both sets. The previous/next pager is linear in directory order: the first profile has only a Next link and the last only a Previous link.
+- **Publishing rule:** the directory links only leaders who have a published biography; a leader without one would be shown as plain text rather than a dead link. As of 21 December 2026 the source publishes biographies for all 13 leaders (Pastor Josh Ng, four elders and eight deacons), and all 13 are live (HTTP 200), so all 13 link to their own page.
+- **Name on the profile:** the directory keeps “Joshua Ng” from the handwritten notes, while his own page uses “Josh Ng” — the form the church uses on his biography page and the name the brief gives for the profile heading, breadcrumb and previous/next links. This is stored as `shortName` in the data file. The other 12 use their full published name.
+- **No portraits:** the source publishes no leader photographs. Each record carries `"photo": null` so a future CMS or Kirby page can add one; the template does not render a portrait or placeholder. Records keep `name`, `role`, `bio`, `photo` and `slug` (plus `order`, optional `shortName` and `source`), and the biography text stays as an array of strings so it ports directly to a CMS.
+- **Biography text:** reproduced as published apart from typographic normalisation. Chinese names in Josh Ng’s biography are set as `lang="zh"` spans with a CJK font fallback (PingFang SC / Microsoft YaHei / Noto Sans SC and similar), and spaces inside the Chinese-name parentheses were removed. His blog address is a real external link (`https://thesoulfeed.home.blog/`, new tab, `rel="noopener noreferrer"`). The duplicate “In 2023, Josh graduated.” sentence on the source page appears once; Cassandra Chung’s source heading that included the role (“Deacon - Cassandra Chung”) is shown as “Cassandra Chung” with the role set separately. The old page’s mojibake encoding in “church’s” was fixed.
+- **Needs confirmation:** current roles, the name form (“Josh Ng” on his page versus “Joshua Ng” elsewhere), and whether photographs may be used.
 
 ## Facts not published on the source site or in the notes (do not guess)
 
@@ -110,7 +113,8 @@ Harvest date: **16 December 2026**. Handwritten notes received: **18 December 20
 - The old source’s link for the Nicene Creed (`rts.edu/historical-creeds-of-faith/the-nicene-creed/`) returned 404 on 17 December 2026; the Nicene Creed is no longer linked from the Beliefs page.
 - Obvious typographic issues were normalised: “9.00AM” becomes “9:00 AM”; the library time “Saturday, 10–12” from the notes is displayed as “Saturday, 10:00 AM – 12:00 PM”; “Newberry” becomes “Newbery”; punctuation was added at the ends of some list items. No factual words were changed by typographic normalisation.
 - All “Plan your visit” wording, the Visit page, the header button and every “Before you come” phrase were removed. `/visit/` now redirects to `/where-we-gather/`; `/where-we-gather/` is the page itself.
-- `README.md`, `DESIGN.md`, `PRODUCT.md` and `CONTENT-SOURCES.md` were updated to match the new navigation and wording.
+- `README.md`, `DESIGN.md`, `PRODUCT.md`, `CONTENT-SOURCES.md` and `qa/README.md` were updated to match the navigation, header, home hero and leadership routes.
+- The header, home hero and leadership pages were refined on 19–21 December 2026: a sticky 80 px header (72 px at ≤1080 px, compacting to 64 px once scrolled) with scrimmed Explore and Gather menus; the practical Sunday facts moved into the first screen and the pale Sunday strip was removed; a deliberate strip of the gathering photograph peeks into the fold; and each leader’s biography moved to its own `/leadership/<slug>/` page. Critique and polish added the explicit “Close” state on the open mobile toggle, `inert` page background behind the open mobile menu, the linear profile pager, the compact provenance line, the centred tablet menu measure and a plain breadcrumb parent.
 - The source site’s `/robots.txt` returned 403 and `/sitemap.xml` returned a 404 page. The harvest followed internal links at one request per second with an identifying user agent.
 - The site is built for GitHub Pages at `https://a212437.github.io/cdpcexample4/`. Confirm the final domain before launch. Search, canonical URLs and the base path depend on it.
 - `redirects.json` records the old-to-new paths. GitHub Pages does not natively apply that file; meta-refresh redirect pages are also generated for the main moved routes.
@@ -118,9 +122,9 @@ Harvest date: **16 December 2026**. Handwritten notes received: **18 December 20
 
 ## Photo use in this build
 
-- Home: `cong2.jpg` — wide gathering photograph.
-- About: `cong1.jpg` — gathering photograph.
-- Children’s Library (home and page): a books-only crop of `sundayschool.jpg`.
-- Social sharing image: a 1200 × 630 crop of `cong2.jpg`.
-- No leadership portraits, and no close-up photographs of identifiable children, are used.
+- Home hero photo: `gathering-hero.jpg` — the church’s `gathering-wide.jpg` with the ceiling rows (top 94 px of 800) trimmed away, so the strip visible in the fold shows the worship room and congregation rather than the ceiling. It sits in the content grid with a 20 px corner radius and is captioned “A Sunday gathering at CDPC Puchong. Photograph from the church”.
+- Social sharing image: a 1200 × 630 crop of `gathering-wide.jpg` (`public/og/cdpc-puchong.jpg`).
+- Who we are: `gathering-alt.jpg` — gathering photograph.
+- Children’s Library (home and page): a books-only crop of `sundayschool.jpg` (`library-shelves.jpg`).
+- No leadership portraits (the source publishes none), and no close-up photographs of identifiable children, are used.
 - All photographs are stored locally and served from the site; nothing is hotlinked.

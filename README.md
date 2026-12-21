@@ -7,14 +7,15 @@ The site is built with [Astro](https://astro.build/) and plain CSS. It has no da
 ## What is here
 
 - Home, Who we are, Leadership, What we believe, Worship, Sermons, Events, Where we gather, Children’s Library, News, Contact, Privacy, 404 and Search.
-- Two-group navigation: **Explore** (Who we are, What we believe, Leadership, Sermons, News, Contact) and **Gather** (Worship, Events, Where we gather, Children’s library).
+- Two-group navigation: **Explore** (Who we are, What we believe, Leadership, Sermons, News, Contact) and **Gather** (Worship, Events, Where we gather, Children’s library), in a sticky header with click-only panels and a full-screen mobile menu (its toggle switches from “Menu” to “Close” while open).
+- A first screen that carries the service time, a short address line, directions, one primary action and the three pillars, with a deliberate strip of the gathering photograph peeking into the fold.
+- A leadership directory at `/leadership/` and a real page for each of the 13 published biographies at `/leadership/<slug>/`, with a linear previous/next pager in directory order.
 - The full published sermon archive: 462 unique sermons, grouped by year.
 - The church’s beliefs summary from the handwritten notes, with the Apostles’ Creed in full.
-- 13 published leadership biographies, without invented portraits.
 - Click-to-load Google Maps and Google Calendar. Nothing is requested from Google until the visitor chooses.
 - A local Pagefind search index.
 - Print styles for What we believe.
-- SEO metadata, Open Graph tags, JSON-LD, a sitemap and redirects (`/visit/` → `/where-we-gather/`).
+- SEO metadata, Open Graph tags, JSON-LD, a sitemap and redirects (`/visit/` → `/where-we-gather/`, plus the old leadership routes).
 
 The church’s handwritten notes in [`CHURCH-NOTES.md`](CHURCH-NOTES.md) override wording harvested from `https://puchong.cdpc.my/` wherever they differ. Anything unfinished in the notes is left out of page content and tracked in `CONTENT-QUESTIONS.md`.
 
@@ -72,7 +73,7 @@ The base path is set in `astro.config.mjs`, `src/data/church.ts` and `public/rob
 - Authoritative church wording and navigation notes: `CHURCH-NOTES.md` (overrides scraped wording)
 - Beliefs wording and the Apostles’ Creed: `src/data/beliefs.ts`
 - Sermon archive: `src/data/sermons.json`
-- Leadership biographies: `src/data/leadership.json`
+- Leadership biographies: `src/data/leadership.json` (each record has `name`, `role`, `bio`, `photo`, `slug`, plus `order`, optional `shortName` and `source`; biography text is an array of strings so it ports directly to a CMS)
 - Pages: `src/pages/`
 - Shared layout, header and footer: `src/layouts/BaseLayout.astro`, `src/components/`
 - Design tokens and styles: `src/styles/global.css`
@@ -86,7 +87,7 @@ Only publish facts the church has confirmed. The handwritten notes in `CHURCH-NO
 
 - Light theme only: white paper, ink `#121C1D`, accessible teal `#006B68`, mint bands `#E7F2EF`, deep teal footer `#0A3B39`.
 - **Hanken Grotesk** for interface and body text; **Literata** only for Scripture references and the Creed. Both are self-hosted variable fonts under the SIL Open Font License. Licence files are in `src/assets/fonts/`.
-- The official logo is used unaltered at `public/images/logo.png`. It is never recoloured.
+- The official logo is used unaltered at `public/images/logo.png`. It is never recoloured. The header shows it 72–88 px wide (64 px once the header compacts); a vector SVG or cleaner transparent master is requested in `CONTENT-QUESTIONS.md`.
 - The interface accent is darker than the logo teal so links and small text meet WCAG AA. See `DESIGN.md` for the contrast table.
 - No stock photography, no AI-generated people, no hotlinked images.
 
@@ -103,14 +104,14 @@ The search UI is custom and lives in `src/pages/search.astro` and `src/scripts/s
 
 ## Redirects
 
-`public/redirects.json` documents old CDPC paths. Astro also generates meta-refresh pages for the main moved routes (for example `/cdpcexample4/who-we-are/` → `/cdpcexample4/about/`). Astro does not add `base` to redirect destinations, so `astro.config.mjs` includes `/cdpcexample4` in each destination; keep that in sync if the base changes. GitHub Pages does not apply `redirects.json` automatically; if the site moves to a host with server redirects, use that file as the source of truth. `npm run audit:links` also fails if any root-relative link omits the base path.
+`public/redirects.json` documents old CDPC paths. Astro also generates meta-refresh pages for the main moved routes (for example `/cdpcexample4/who-we-are/` → `/cdpcexample4/about/`, and the old leadership routes → `/cdpcexample4/leadership/`). Astro does not add `base` to redirect destinations, so `astro.config.mjs` includes `/cdpcexample4` in each destination; keep that in sync if the base changes. GitHub Pages does not apply `redirects.json` automatically; if the site moves to a host with server redirects, use that file as the source of truth. `npm run audit:links` also fails if any root-relative link omits the base path.
 
 ## Accessibility and performance
 
 - WCAG 2.2 AA target: colour contrast, focus rings, skip link, one `h1` per page, landmarks, keyboard-operable disclosures and 44 px targets.
-- Native `<details>` for the Explore and Gather nav groups, the mobile menu and sermon years. JavaScript only adds one-group-at-a-time behaviour, Escape, click-outside and focus handling, and print controls.
-- Reduced motion is respected. There is one short hero entrance and no scroll animation.
-- Images use `astro:assets` with AVIF/WebP where possible and explicit dimensions to avoid layout shift.
+- Native `<details>` for the Explore and Gather nav groups, the mobile menu and sermon years. JavaScript only adds one-group-at-a-time behaviour, Escape with focus return, click-outside, the scrim, the mobile focus trap, background `inert` and scroll lock, and print controls. The header never opens on hover.
+- Reduced motion is respected. There is one short hero entrance and no scroll animation; smooth in-page scrolling is opt-in only for visitors who have not asked for reduced motion.
+- Images use `astro:assets` with AVIF/WebP where possible and explicit dimensions to avoid layout shift. The home hero crop removes the ceiling rows so the strip visible in the fold shows the room and congregation.
 - Maps and calendars are click-to-load, so they do not affect first load or leak a request before consent.
 
 ## Photographs and permissions

@@ -3,7 +3,7 @@ import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { church, library } from '../data/church';
 import sermons from '../data/sermons.json';
-import gatheringWide from '../assets/images/gathering-wide.jpg';
+import gatheringHero from '../assets/images/gathering-hero.jpg';
 import libraryShelves from '../assets/images/library-shelves.jpg';
 import { formatDate } from '../lib/format';
 import { absoluteUrl, href } from '../lib/site';
@@ -90,7 +90,8 @@ const jsonLd = [
             </a>
           </div>
           <p class="home-hero__practical">
-            <strong>Sundays at 9:00 AM</strong> · 7th Floor, IOI Boulevard, Bandar Puchong Jaya
+            <strong>Sundays 9:00 AM</strong>
+            <span>7th Floor, IOI Boulevard, Puchong Jaya</span>
           </p>
         </div>
       </div>
@@ -105,53 +106,25 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="sunday-strip" aria-labelledby="sunday-heading">
+  <figure class="home-photo">
     <div class="container">
-      <h2 id="sunday-heading" class="sr-only">Sunday gathering</h2>
-      <div class="sunday-strip__grid">
-        <div class="sunday-strip__time">
-          <p class="sunday-strip__day">Sunday</p>
-          <p class="sunday-strip__clock">9:00 AM</p>
-        </div>
-        <address class="sunday-strip__address">
-          <span>Unit B-01, 7th Floor, IOI Boulevard</span>
-          <span>Jalan Kenari 5, Bandar Puchong Jaya</span>
-          <span>47170 Puchong, Selangor</span>
-          <a
-            class="external-link"
-            href={church.links.maps}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get directions
-            <span class="sr-only"> (opens in Google Maps)</span>
-            <Icon name="external" size={15} />
-          </a>
-        </address>
-        <div class="sunday-strip__action">
-          <a class="button button--secondary button--pill" href={href('/where-we-gather/')}>
-            Where we gather
-          </a>
-        </div>
+      <div class="home-photo__frame">
+        <Picture
+          src={gatheringHero}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[640, 960, 1280, 1600, 2048]}
+          sizes="(max-width: 1400px) 92vw, 1240px"
+          alt="The congregation of CDPC Puchong gathered in rows of chairs as a preacher speaks at the front."
+          loading="eager"
+          decoding="async"
+        />
       </div>
+      <figcaption class="home-photo__caption">
+        <span>A Sunday gathering at CDPC Puchong.</span>
+        <span class="meta">Photograph from the church</span>
+      </figcaption>
     </div>
-  </section>
-
-  <figure class="room-photo">
-    <Picture
-      src={gatheringWide}
-      formats={['avif', 'webp']}
-      fallbackFormat="jpg"
-      widths={[640, 960, 1280, 1600, 2048]}
-      sizes="100vw"
-      alt="The congregation of CDPC Puchong gathered in rows of chairs as a preacher speaks at the front."
-      loading="lazy"
-      decoding="async"
-    />
-    <figcaption class="container">
-      <span>A Sunday gathering at CDPC Puchong.</span>
-      <span class="meta">Photograph from the church</span>
-    </figcaption>
   </figure>
 
   <section class="section five-w" aria-labelledby="five-w-heading">
@@ -336,14 +309,24 @@ const jsonLd = [
 
 <style>
   .home-hero {
-    padding-block: clamp(3.5rem, 7vw, 6.5rem) 0;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-h) - clamp(6.5rem, 13vh, 9rem));
+    padding-block: clamp(1.25rem, 3.2vh, 2.25rem) clamp(1.5rem, 3.6vh, 2rem);
+  }
+
+  .home-hero > .container {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
   }
 
   .home-hero__intro {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(1.5rem, 3vw, 3rem);
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
     align-items: end;
+    margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
     animation: hero-in 520ms var(--ease) both;
   }
 
@@ -361,7 +344,6 @@ const jsonLd = [
 
   .home-hero__side {
     grid-column: 9 / span 4;
-    padding-bottom: 0.35rem;
   }
 
   .home-hero__side .lede {
@@ -374,7 +356,7 @@ const jsonLd = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1.25rem;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
 
   .home-hero__actions .text-link {
@@ -382,12 +364,13 @@ const jsonLd = [
   }
 
   .home-hero__practical {
-    display: none;
-    margin-top: 1.25rem;
-    max-width: 34ch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: 1rem;
     color: var(--ink-soft);
     font-size: 0.9375rem;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .home-hero__practical strong {
@@ -400,7 +383,7 @@ const jsonLd = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
-    margin-top: clamp(3rem, 6vw, 5.5rem);
+    margin-top: auto;
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--line);
@@ -408,7 +391,7 @@ const jsonLd = [
   }
 
   .pillar {
-    padding: 1.5rem clamp(1rem, 2.25vw, 2.25rem) 1.75rem 0;
+    padding: 1.35rem clamp(1rem, 2.25vw, 2.25rem) 0 0;
   }
 
   .pillar + .pillar {
@@ -439,72 +422,29 @@ const jsonLd = [
     }
   }
 
-  .sunday-strip {
-    background: var(--mint);
-    border-block: 1px solid var(--line);
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
-  }
-
-  .sunday-strip__grid {
-    display: grid;
-    grid-template-columns: minmax(9rem, 0.9fr) minmax(15rem, 1.3fr) auto;
-    gap: clamp(1.5rem, 4vw, 4rem);
-    align-items: center;
-    padding-block: clamp(1.5rem, 3vw, 2.25rem);
-  }
-
-  .sunday-strip__day {
-    color: var(--teal);
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-
-  .sunday-strip__clock {
-    margin-top: 0.1rem;
-    font-size: clamp(2.5rem, 4vw, 3.75rem);
-    font-weight: 600;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .sunday-strip__address {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    font-style: normal;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .sunday-strip__address .external-link {
-    margin-top: 0.15rem;
-    min-height: 44px;
-    align-items: center;
-    font-weight: 600;
-  }
-
-  .sunday-strip__action {
-    justify-self: end;
-  }
-
-  .room-photo {
+  .home-photo {
     margin-top: 0;
   }
 
-  .room-photo picture,
-  .room-photo img {
+  .home-photo__frame {
+    aspect-ratio: 2.9 / 1;
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    background: var(--mint);
+  }
+
+  .home-photo__frame picture,
+  .home-photo__frame img {
     width: 100%;
+    height: 100%;
   }
 
-  .room-photo img {
-    aspect-ratio: 2048 / 800;
+  .home-photo__frame img {
     object-fit: cover;
-    object-position: center;
+    object-position: 50% 100%;
   }
 
-  .room-photo figcaption {
+  .home-photo__caption {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -515,7 +455,7 @@ const jsonLd = [
   }
 
   .five-w {
-    padding-top: clamp(4rem, 8vw, 7rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
   }
 
   .five-w__grid {
@@ -808,27 +748,13 @@ const jsonLd = [
   }
 
   @media (max-width: 760px) {
-    .home-hero__practical {
-      display: block;
-    }
-
-    .sunday-strip__grid {
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      padding-block: 1.5rem;
-    }
-
-    .sunday-strip__action {
-      justify-self: start;
-    }
-
     .pillars {
       grid-template-columns: 1fr;
     }
 
     .pillar,
     .pillar + .pillar {
-      padding: 1.25rem 0;
+      padding: 0.85rem 0;
       border-left: 0;
     }
 
@@ -840,15 +766,11 @@ const jsonLd = [
       max-width: 46ch;
     }
 
-    .room-photo img {
-      aspect-ratio: 16 / 9;
-    }
-
-    .room-photo figcaption {
+    .home-photo__caption {
       display: block;
     }
 
-    .room-photo figcaption .meta {
+    .home-photo__caption .meta {
       display: block;
       margin-top: 0.2rem;
     }
@@ -857,6 +779,16 @@ const jsonLd = [
     .week-list > div {
       grid-template-columns: 1fr;
       gap: 0.15rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .home-photo__frame {
+      aspect-ratio: 1.8 / 1;
+    }
+
+    .home-photo__frame img {
+      object-position: 88% 50%;
     }
   }
 

@@ -1,6 +1,12 @@
 import { absoluteUrl } from './site';
 
-type SchemaType = 'WebPage' | 'AboutPage' | 'CollectionPage' | 'FAQPage' | 'ContactPage';
+type SchemaType =
+  | 'WebPage'
+  | 'AboutPage'
+  | 'CollectionPage'
+  | 'ProfilePage'
+  | 'FAQPage'
+  | 'ContactPage';
 
 interface PageSchemaInput {
   name: string;
