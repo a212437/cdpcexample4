@@ -7,6 +7,26 @@ import { href } from '../lib/site';
 const logo = href('/images/logo.png');
 ---
 
+<div class="info-strip">
+  <div class="container info-strip__inner">
+    <p class="info-strip__text">
+      <span>Sundays 9:00 AM</span>
+      <span class="info-strip__sep info-strip__address" aria-hidden="true"> · </span>
+      <span class="info-strip__address">Unit B-01, 7th Floor, IOI Boulevard, Puchong Jaya</span>
+      <span class="info-strip__sep" aria-hidden="true"> · </span>
+      <a
+        class="info-strip__link"
+        href={church.links.maps}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Get directions (opens in Google Maps in a new tab)"
+      >
+        Get directions
+      </a>
+    </p>
+  </div>
+</div>
+
 <header class="site-header" data-site-header>
   <div class="container header-inner">
     <a class="brand" href={href('/')}>

@@ -4,13 +4,42 @@ import { church } from '../data/church';
 import { footerGroups, href } from '../lib/site';
 
 const year = 2026;
+const logo = href('/images/logo.png');
 ---
 
 <footer class="site-footer">
+  <svg
+    class="footer-motif"
+    viewBox="20 60 600 310"
+    width="600"
+    height="310"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M36 340 C 100 192 292 134 600 216" />
+    <path d="M36 148 C 100 296 292 354 600 216" />
+    <path d="M478 78V250" />
+    <path d="M428 128H528" />
+  </svg>
+
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <p class="footer-wordmark">CDPC Puchong</p>
+        <a class="footer-logo" href={href('/')}>
+          <img
+            src={logo}
+            width="400"
+            height="279"
+            alt="CDPC Puchong, home"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
         <p class="footer-church">City Discipleship Presbyterian Church</p>
         <p class="footer-intro">
           A diverse family rooted in Christ, renewed by grace, gathered in Puchong for
