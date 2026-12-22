@@ -1,11 +1,37 @@
-# Project rules
+# CDPC Puchong website: rules for every task
+Skills: frontend-design, anti-slop-design, impeccable. Before any page,
+section or component, read DESIGN.md (including "Direction v2" if present)
+and CHURCH-NOTES.md. Work in small steps, touch only the files the task
+names, and run no whole-project audits unless asked.
 
-Read `CHURCH-NOTES.md`, `DESIGN.md` and `CONTENT-QUESTIONS.md` before changing content or interface. The handwritten church notes override the wording harvested from `puchong.cdpc.my`. Never invent church facts; doctrinal text must remain word-for-word. Keep unresolved items in `CONTENT-QUESTIONS.md` and off public pages. Use British spelling (`centred`, `centre`), sentence case and `9:00 AM`. Never add a “Plan your visit” page, button or link, or any crossed-out phrase from the church notes.
+CONTENT: wording only from CHURCH-NOTES.md or puchong.cdpc.my; CHURCH-NOTES.md
+wins. Never invent facts; gaps go in CONTENT-QUESTIONS.md. Never alter
+doctrinal text. British spelling ("centred"), "9:00 AM", sentence case; full
+stops only on large statement headlines.
 
-Keep navigation exactly as documented: **desktop top bar (≥1180 px):** logo, then flat Explore links — Who we are, What we believe, Leadership, Sermons, News — then Gather as the only dropdown (Worship, Events, Where we gather, Children’s library), then Contact, then the search icon at the far right. **Mobile menu and footer sitemap:** two plain headings, Explore (Who we are, What we believe, Leadership, Sermons, News, Contact) and Gather (Worship, Events, Where we gather, Children’s library). Explore pages are flat in the top bar; Gather is a dropdown. Church to confirm. The header is sticky and 72–80 px tall (76 px desktop, 72 px below 1180 px), with no header service-time link and no scroll compaction. Gather opens only on click, tap, Enter or Space — never on hover.
+NAVIGATION: top bar = Who we are, What we believe, Leadership, Sermons,
+News, Gather (dropdown: Worship, Events, Where we gather, Children's
+library), Contact (outlined pill), search. Gather is the only dropdown. No
+"Plan your visit" page. Mobile menu and footer list all ten pages under
+"Explore" and "Gather".
 
-Use the light tokens in `DESIGN.md`: white `#FFFFFF`, ink `#121C1D`, soft ink `#405352`, link teal `#006B68`, deep teal `#0A3B39`, pale mint `#E7F2EF`, lines `#D8E2DF` and `#8FA8A3`, focus `#B45309`. Keep Hanken Grotesk for interface and body text, Literata only for Scripture and the Creed, and the local CJK fallback for `lang="zh"` names. Teal is the only accent; `--logo-teal` `#14A694` is for the logo only.
+DESIGN: tokens from DESIGN.md only. White base, ink #121C1D, teal #00827F
+(buttons, large elements), #006B68 (small text, links), pale teal #EAF4F3,
+deep teal #0B3B3A. Bands alternate; max two deep-teal bands per page plus
+the footer. Hero has no min-height and no gap over 4.5rem.
 
-Avoid equal three-card rows, numbered feature cards, sticker labels, emoji, glass cards, hard offset shadows, stock/AI imagery, gradients, purple/violet, neon and hype language. Do not use children’s photos or unapproved identifiable portraits. Keep the home hero free of viewport `min-height` formulas and peek sizing; the intro, pillars and capped photograph take their natural height.
+BANNED: equal three-card rows, numbered cards, label pills above headings,
+emoji icons, glass cards, hard shadows, gradient text, purple, stock or AI
+images, hype words, two equal buttons side by side.
 
-Meet WCAG 2.2 AA, 400% reflow, visible keyboard focus, 44 px targets, reduced motion, `lang="en-MY"`, accurate metadata, no layout shift, and the mobile performance/LCP targets in the brief. Before shipping, run `npm run build`, `npm run audit:links`, axe and mobile Lighthouse (95+); capture all pages at 375, 768, 1280 and 1920 px plus the four acceptance viewports in `/qa`; test the Gather dropdown and mobile menu by keyboard. Keep source-attributed data in `src/data` and reusable Astro layout/components so the site can move cleanly to a CMS.
+QUALITY: WCAG 2.2 AA, mobile-first, respect reduced motion, no third-party
+scripts, images with width and height.
+
+VERIFY only at the end of a phase: build, link check, axe, Lighthouse 95+,
+screenshots, then /impeccable critique and polish.
+
+WORKFLOW: commit after each task; push only when told. At session end write
+a 15-line NOTES.md (done, decided, open).
+
+KIRBY: keep content in data files and layout in components so it converts
+to Kirby templates, snippets and blueprints later.
