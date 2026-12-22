@@ -4,6 +4,142 @@ CDPC Puchong’s website is designed as an **order of service**: a calm, printed
 
 The design brief’s fixed constraints win over any generic pattern: light theme only, white base, ink `#121C1D`, teal accent, soft bands and a deep teal footer. Nothing here uses stock imagery, invented events, testimonials or decorative claims.
 
+## Direction v2
+
+Direction v2 keeps the site clean, calm and Apple-like while removing the all-white blandness. The change comes from three disciplined moves: full-width colour bands that give each page a visible cadence, a sharper jump between large statement type and quiet body text, and one signature mark — a simplified fish arc taken from the logo — used only where it can anchor a moment. The site stays editorial and church-first: colour, scale and the motif never compete with the church’s own words, the Sunday facts or the sermon archive.
+
+This section supersedes §§1–12 wherever they differ. In particular, the pale band is `#EAF4F3` (not `#E7F2EF`), deep teal is `#0B3B3A` (not `#0A3B39`), display headlines reach `6rem`, and Literata also sets the statement-band sentence. Supporting neutrals, hairlines and the light-band focus token remain as documented in those sections. The official logo artwork is never altered, traced or replaced by the motif.
+
+### Colour and contrast
+
+Direction v2 fixes the roles of the teal family. `#00827F` takes the filled-button and large-accent role; `#006B68` is for links and small teal text on white or pale bands; `#8FD8CE` is reserved for deep teal. `#14A694` remains logo-only. Every pair that carries meaning must pass WCAG 2.2 AA; the on-deep accent must clear 7:1.
+
+| Role | Hex | Where it is used | Measured contrast |
+| --- | --- | --- | --- |
+| Page ground | `#FFFFFF` | Band ground and default page field | Ink 17.36:1; link teal 6.36:1 |
+| Ink | `#121C1D` | Body, headings and controls on light bands | 17.36:1 on white; 15.49:1 on pale teal |
+| Pale teal | `#EAF4F3` | Full-width pale band and inner page-header bands | Ink 15.49:1; link teal 5.67:1 |
+| Deep teal | `#0B3B3A` | Full-width statement or feature band; footer | White 12.35:1; accent below |
+| Teal | `#00827F` | Primary button fill with white label; large accents; one key headline phrase on light bands | White on it 4.67:1 (AA); on white 4.67:1; on pale teal 4.16:1 (AA large text only) |
+| Link teal | `#006B68` | Links and small teal text on white or pale bands | 6.36:1 on white; 5.67:1 on pale teal (AA) |
+| On-deep accent | `#8FD8CE` | Deep-teal accent: underlined links, one headline or statement phrase, focus ring, footer motif, accent button fill with deep-teal label | **7.57:1 on `#0B3B3A` (AAA; clears 7:1)** |
+| Logo teal | `#14A694` | Official logo artwork only | Never interface text |
+
+On deep teal, the rules are absolute:
+
+- **Text is white.** Headings, body, captions, metadata and footer copy use `#FFFFFF` (12.35:1). Build hierarchy with size and weight, never with grey, ink or semi-transparent text.
+- **The accent is `#8FD8CE`.** At 7.57:1 on `#0B3B3A`, it passes AAA and the 7:1 requirement. Use it for one key phrase in a headline or the statement band, underlined links, focus rings and the footer motif. Never put `#00827F` or `#006B68` text on deep teal.
+- **Links are underlined.** Every link on deep teal, footer links included, carries a visible underline at rest. Hover may shift the colour to white but never removes the underline.
+- **Actions use the same pair.** A primary action on deep teal is an `#8FD8CE` pill with a `#0B3B3A` label (7.57:1) or a white pill with a deep-teal label (12.35:1); a secondary action is an underlined text link, never a second button. Focus rings on deep teal are `#8FD8CE` or white.
+
+`#8FD8CE` is never used for text on light bands: it measures only 1.63:1 on white and 1.45:1 on `#EAF4F3`.
+
+### Section rhythm
+
+Colour change is the chapter break. Every top-level band in `main` — and the footer — is filled edge to edge with one of three grounds: white `#FFFFFF`, pale teal `#EAF4F3` or deep teal `#0B3B3A`. The 1320px content grid sits inside the band; the sticky header is chrome, not a band. No fourth ground, tint, translucent band or gradient is allowed.
+
+- **Never repeat a ground in adjacent bands.** A hairline, gap or layout change does not reset adjacency. The footer is always deep teal, so the band directly above it must be white or pale teal. The closing call to action is therefore never deep teal: use pale teal after a white band and white after a pale band, defaulting to pale teal.
+- **At most two deep-teal bands in `main` per page, plus the footer.** The footer does not count toward the two, but the adjacency rule still applies. Deep teal is reserved for the statement band or one other full-chapter moment, never for a card, callout strip or button bar.
+- **Never place two full-bleed photographs in adjacent bands.** The one-photo-per-page limit makes this automatic. A photograph lives inside a band and does not create a fourth ground.
+- **Alternation is not a fixed three-colour loop.** After any band, either of the other two grounds is valid; the sequence should feel scored, not mechanically striped.
+
+| Page | Example band sequence |
+| --- | --- |
+| Home | White hero with opening motif → pale teal photo and five-W band → deep teal statement band → white sermons and library → pale teal closing CTA with motif → deep teal footer with motif |
+| Short inner page | Pale teal page header with 6% motif → white content → pale teal closing CTA with motif → deep teal footer with motif |
+| Fuller inner page | Pale teal page header with 6% motif → white content → deep teal statement band → pale teal content → white content → deep teal second feature band → white content → pale teal closing CTA with motif → deep teal footer with motif |
+
+These are patterns, not mandatory scripts: the rules are adjacency and count. No page may sit a deep-teal CTA directly on the footer or add a third deep-teal band to make a rhythm work.
+
+### Typography and headline colour
+
+Type does the Apple-like work: very large, tightly tracked statements against small, calm reading text. Hanken Grotesk remains the display and body face. Literata, already used for Scripture and the Creed, is extended to the single statement-band quote and to nothing beyond those uses.
+
+| Role | Face | Size | Line height | Weight and tracking |
+| --- | --- | --- | --- | --- |
+| Statement headline | Hanken Grotesk | `clamp(2.8rem, 7vw, 6rem)` | `1.02` | 600, `-0.04em` |
+| Page-header title | Hanken Grotesk | `clamp(2.5rem, 5.5vw, 5rem)` | `1.0` | 600, `-0.04em` |
+| Section heading | Hanken Grotesk | `clamp(2rem, 3.8vw, 3.5rem)` | `1.05` | 550, `-0.03em` |
+| Statement quote | Literata | `clamp(1.9rem, 3.8vw, 3.5rem)` | `1.25` | 400, `-0.015em` |
+| Intro or lede | Hanken Grotesk | `clamp(1.15rem, 1.5vw, 1.4rem)` | `1.55` | 400 |
+| Body | Hanken Grotesk | `1.0625–1.125rem` | `1.65` | 400 |
+| Metadata | Hanken Grotesk | `0.875–1rem` | `1.5` | 400–500 |
+
+- **Statement headlines scale up to `6rem`.** They never exceed `6rem`; page titles reach `5rem`, section headings stay at `3.5rem`, and body text stays at `1.0625–1.125rem` with a 60–68ch measure. The gap between display and body is what makes the page feel confident; do not enlarge body copy to fill space.
+- **One key phrase per headline may be teal.** It is optional, one contiguous phrase, and always shorter than the whole headline. The rest stays ink on light bands and white on deep teal. Never colour two phrases, a whole heading, a label or body copy. On white or pale teal the phrase uses `#00827F` (4.67:1 on white, 4.16:1 on pale teal; AA for large text only). On deep teal it uses `#8FD8CE` (7.57:1). The statement-band quote may likewise accent at most one phrase in `#8FD8CE`; otherwise it stays white.
+- **Serif discipline.** Literata appears only in Scripture, the Apostles’ Creed and the statement-band quote — never as a decorative accent for section headings, cards, buttons or labels.
+- Keep sentence case, balanced headline wrapping, no all-caps labels, no letterspaced eyebrows, no italic emphasis and no gradient text.
+
+### Statement band
+
+The statement band is a full-width deep-teal band that does one thing: sets the church’s own sentence large in Literata. It is one of the page’s at-most-two deep-teal bands and is never adjacent to another deep-teal band or to the footer.
+
+The band’s only copy is this sentence, verbatim, including its full stop:
+
+> Created for good but broken by evil, we believe God rescues us by his grace and renews us to be people of healing.
+
+- **No additions.** No heading, eyebrow, attribution, quotation marks, button, caption or supporting sentence. Do not reword, paraphrase, shorten or split the sentence into bullets; the sentence is the entire band.
+- **Set it large.** Literata at the statement-quote scale, left aligned inside the content grid, white (12.35:1), weight 400, line height 1.25. Cap the measure near 24 characters so the sentence breaks into four or five deliberate lines rather than one long ribbon. On mobile it keeps the same wording and full side gutters.
+- **Accent sparingly.** At most one phrase may be `#8FD8CE`; all remaining words stay white. The band carries no fish arc and no photograph, because both have stricter placement rules elsewhere.
+- **Use it once.** The home page places it once. An inner page may use it as its single statement band; it never appears twice on a page and is never condensed into a card or sidebar pull quote. Give it roughly 1.5–2 times the vertical padding of a normal band so it reads as a pause, not another content row.
+
+### Signature motif: the fish arc
+
+There is one motif, and this is it.
+
+**Form.** Simplified from the fish in the logo, the mark is two mirrored arcs that cross at the top and bottom tips to enclose an upright vesica — a narrow pointed oval that reads as the fish body. It is two strokes and nothing else: no fill, eye, tail, scales, lettering, badge, enclosing circle, gradient, glow, shadow or second line. The full official logo stays untouched in the header; the fish arc never replaces it.
+
+**Build.** Author the mark once as inline SVG in the markup, never as a background image, icon font, raster or CSS mask. The stroke is `1.5px` at every scale (non-scaling stroke), the paths are unfilled, and no gradient definitions exist. Stroke colour comes from placement: `#00827F` on white or pale bands, `#8FD8CE` in the deep-teal footer. The SVG is decorative and hidden from assistive technology, not focusable, not interactive and not a link target. It needs no JavaScript and reserves its space so it causes no layout shift.
+
+| Slot | Where it appears | Treatment |
+| --- | --- | --- |
+| 1. Opening-band background | Home hero or inner page header, never both | Oversized and cropped by the band edge, anchored to the right so headline and practical facts stay clear. `#00827F` stroke at **6–8% opacity** on the home hero (use 7%) and **6%** on pale inner page headers. This is the single opening motif and counts toward the cap. |
+| 2. Closing call to action | Final content band above the footer, on pale teal or white — never deep teal | A large motif entering from and cropped by the right edge, `#00827F` stroke at 14–18% opacity. Copy and actions sit in the clear left; never place text over the strokes. |
+| 3. Footer | Deep-teal footer brand block | A small complete mark, about 40–48px tall, `#8FD8CE` stroke at full strength, beside the text wordmark and clear of the sitemap, address and links. |
+
+- **Three uses per page is a hard cap.** Opening band, closing CTA and footer are the only permitted slots. On an inner page the header motif counts as the opening use, so header + CTA + footer is already three. If a page omits its CTA it uses two; spare capacity is never spent elsewhere.
+- **No extra appearances.** Never use the fish arc in the statement band, photo captions, buttons, list bullets, dividers, cards, search, map panels, hover states or empty states. It is not a repeating pattern, and there is no second motif.
+- **Draws once on load.** Each instance reveals both arcs through `stroke-dashoffset`, from the full path length to zero, over `1.2s` with an ease-out curve (`cubic-bezier(0.22, 1, 0.36, 1)`). It starts on initial page load, plays once and ends at the complete static mark. It does not wait for scroll, loop, replay on hover or focus, or rerun on interaction. Use CSS only.
+- **Reduced motion is static.** Under `prefers-reduced-motion: reduce` the animation is not applied: `stroke-dashoffset` is zero from first paint and the complete motif is visible immediately.
+
+### Inner page header band
+
+Every inner page opens, immediately below the sticky header, with a full-width pale teal `#EAF4F3` band. It is the page’s first band and replaces the old plain masthead.
+
+- **Title and one-line intro.** The page title is the single `h1`, left aligned at the page-header title scale (up to `5rem`), weight 600, ink `#121C1D` (15.49:1 on pale teal). A short intro sits lower right on desktop and tablet and stacks under the title on mobile. It is one line at desktop width, held to a 4–5 column measure so it stays short, and may wrap naturally on smaller screens.
+- **Wording comes from `CHURCH-NOTES.md`.** Lift one complete line from that page’s notes and use it verbatim, without adding a full stop: for example “A diverse family rooted in Christ, renewed by grace” (Who we are), “Teaching for the whole of life” (Sermons) and “Find your way to us.” (Where we gather). Where the notes have no complete intro line — currently Events, Contact and the Leadership directory — use the large title alone and keep the missing intro in `CONTENT-QUESTIONS.md`. Never complete the cut-off Contact sentence or borrow an intro from another page.
+- **Motif at 6%.** The fish arc sits oversized on the right, cropped by the band edge, in `#00827F` at 6% opacity. It is the page’s opening motif, keeps clear of title and intro, and counts toward the three-use cap.
+- **Keep it spare.** Title, one intro line and the motif only: no eyebrow, label pill, button, card or decorative breadcrumb. Existing back links or breadcrumbs on biography pages stay as plain navigation with 44px targets. The band takes its natural content height with generous padding (about `clamp(4rem, 7vw, 6.5rem)` top and bottom), never a viewport-height formula. The next band must be white or deep teal.
+
+### Photography
+
+- **Only the church’s own approved photographs.** No stock, AI-generated imagery, generic church interiors or hotlinked pictures. Publication permission and consent must be cleared; never include children or unapproved identifiable people. If no approved photograph showing people exists, leave the band typographic rather than filling it with stock or empty architecture.
+- **One photograph per page at most.** Count every photographic image on the page, including secondary library, Facebook or leadership images and any gallery strip. A responsive set of crops from the same source counts as one photograph. There are no two-photo or multi-photo bands.
+- **Crop to show people.** Crop out ceiling rows, empty walls, floors and stage furniture so people and the gathering are the subject. Tune the crop and focal position per breakpoint so faces and the congregation stay in frame on desktop and mobile. Keep natural colour: no duotone, gradient overlay, tinted wash, fake grain or glass treatment.
+- **Standard 20px radius.** Every photograph uses the single 20px corner radius at every size, including any full-bleed crop. No circles, arches, blob masks or decorative shadows. Captions, where needed, are plain text beneath the image.
+- **Full-bleed adjacency.** Never place two full-bleed photographs in adjacent bands. With the one-photo cap no page can do so by accident, and no page may add a photo strip to work around it.
+
+### Still banned
+
+Direction v2 adds colour, scale and one motif; it does not relax any existing ban.
+
+- **Gradient text**, and gradients on surfaces, shapes, overlays or the motif.
+- **Glass cards**, frosted panels or translucent cards.
+- **Blobs**, organic squiggles or blob-shaped masks.
+- **Stock images** or AI-generated imagery.
+- **Numbered cards** or numbered feature sequences.
+- **Equal three-card rows**; use editorial rows, asymmetric columns or definition lists instead.
+- **Hard shadows** or hard-offset shadows; only the single soft floating-nav shadow in Elevation & Depth remains.
+- **Everything already banned**: label pills above headings, sticker labels, emoji icons, purple or violet, neon or glow, hype copy, two equal buttons side by side, children’s photos, unapproved identifiable portraits, a second motif and colours outside the DESIGN.md token set.
+
+### Acceptance checks
+
+- Walk the page top to bottom including the footer: no adjacent bands share a ground, `main` holds at most two deep-teal bands, and the closing CTA is never deep teal.
+- On every deep-teal band, text is white, `#8FD8CE` is the only accent at 7.57:1, and every link is underlined.
+- Headlines stay at or below `6rem` with at most one teal phrase; the statement band carries the exact sentence, once, in Literata.
+- The fish arc appears at most three times — opening band, closing CTA, footer — as a 1.5px unfilled inline SVG, draws once in 1.2s and is static under reduced motion.
+- Each page shows at most one church-owned photograph, cropped to show people with a 20px radius, and none of the banned patterns appears.
+
 ## 1. Direction
 
 **Idea:** the page should feel like the sheet you are handed at the door — clear about when and where, unhurried, and human. The structure is editorial, but the material is plain: white paper, ink, one working teal, one quiet mint field, and a deep teal close.
