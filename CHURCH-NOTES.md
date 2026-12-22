@@ -20,6 +20,8 @@ Authoritative wording and navigation supplied by the church in handwritten notes
 - Where we gather
 - Children’s library
 
+**Display (21 December 2026):** the desktop top bar (≥1180 px) sets the Explore pages flat — Who we are, What we believe, Leadership, Sermons, News — then Gather as the only dropdown (Worship, Events, Where we gather, Children’s library), then Contact, with search at the far right. The mobile menu and footer sitemap keep both headings, Explore (all six pages above) and Gather (all four pages), as plain lists. Explore pages are flat in the top bar; Gather is a dropdown. Church to confirm.
+
 ## Who we are
 
 A diverse family rooted in Christ, renewed by grace

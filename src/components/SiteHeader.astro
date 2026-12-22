@@ -25,8 +25,6 @@ const logo = href('/images/logo.png');
     </div>
 
     <div class="header-actions">
-      <a class="header-time" href={href('/where-we-gather/')}>Sundays 9:00 AM</a>
-
       <a class="search-link" href={href('/search/')} aria-label="Search this site">
         <Icon name="search" size={20} />
       </a>
@@ -34,7 +32,6 @@ const logo = href('/images/logo.png');
       <details class="mobile-menu" data-nav-menu>
         <summary
           class="mobile-menu__toggle"
-          aria-expanded="false"
           aria-controls="mobile-menu-panel"
         >
           <span class="mobile-menu__label mobile-menu__label--open">Menu</span>
@@ -43,11 +40,13 @@ const logo = href('/images/logo.png');
           <Icon name="close" size={22} class="mobile-menu__icon mobile-menu__icon--close" />
         </summary>
         <div class="mobile-menu__panel" id="mobile-menu-panel">
-          <NavLinks variant="mobile" />
           <a class="mobile-menu__search" href={href('/search/')}>
             <Icon name="search" size={19} />
             <span>Search this site</span>
           </a>
+
+          <NavLinks variant="mobile" />
+
           <div class="mobile-menu__footer">
             <p>
               <a class="mobile-menu__time" href={href('/where-we-gather/')}>Sundays 9:00 AM</a><br />

@@ -40,27 +40,25 @@ export type NavGroup = {
   links: NavItem[];
 };
 
+export const exploreLinks: NavItem[] = [
+  { label: 'Who we are', href: '/about/' },
+  { label: 'What we believe', href: '/beliefs/' },
+  { label: 'Leadership', href: '/leadership/' },
+  { label: 'Sermons', href: '/sermons/' },
+  { label: 'News', href: '/news/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+export const gatherLinks: NavItem[] = [
+  { label: 'Worship', href: '/worship/' },
+  { label: 'Events', href: '/events/' },
+  { label: 'Where we gather', href: '/where-we-gather/' },
+  { label: 'Children’s library', href: '/childrens-library/' },
+];
+
 export const navGroups: NavGroup[] = [
-  {
-    label: 'Explore',
-    links: [
-      { label: 'Who we are', href: '/about/' },
-      { label: 'What we believe', href: '/beliefs/' },
-      { label: 'Leadership', href: '/leadership/' },
-      { label: 'Sermons', href: '/sermons/' },
-      { label: 'News', href: '/news/' },
-      { label: 'Contact', href: '/contact/' },
-    ],
-  },
-  {
-    label: 'Gather',
-    links: [
-      { label: 'Worship', href: '/worship/' },
-      { label: 'Events', href: '/events/' },
-      { label: 'Where we gather', href: '/where-we-gather/' },
-      { label: 'Children’s library', href: '/childrens-library/' },
-    ],
-  },
+  { label: 'Explore', links: exploreLinks },
+  { label: 'Gather', links: gatherLinks },
 ];
 
 export const footerGroups: { title: string; links: NavItem[] }[] = navGroups.map(

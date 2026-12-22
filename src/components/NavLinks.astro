@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { href, navGroups, currentPath } from '../lib/site';
+import { href, navGroups, exploreLinks, gatherLinks, currentPath } from '../lib/site';
 import type { NavItem } from '../lib/site';
 
 interface Props {
@@ -14,33 +14,76 @@ const isSection = (item: NavItem) =>
   isCurrent(item) ||
   (item.href === '/about/' && path.startsWith('/about/')) ||
   (item.href === '/leadership/' && path.startsWith('/leadership/'));
-const isGroupActive = (links: NavItem[]) => links.some(isSection);
-const groupKeys: Record<string, string> = { Explore: 'explore', Gather: 'gather' };
+const gatherActive = gatherLinks.some(isSection);
+const exploreBeforeContact = exploreLinks.slice(0, -1);
+const contact = exploreLinks[exploreLinks.length - 1];
 ---
 
-<nav
-  class:list={['primary-nav', `primary-nav--${variant}`]}
-  aria-label={variant === 'desktop' ? 'Primary' : 'Mobile'}
->
-  <ul class="nav-list">
-    {navGroups.map((group) => {
-      const panelId = `${variant}-nav-${groupKeys[group.label] ?? group.label.toLowerCase()}`;
-      return (
-        <li class="nav-item nav-item--sub">
-          <details class="nav-sub" data-nav-sub>
-            <summary
-              class:list={['nav-link', 'nav-summary', { 'is-section': isGroupActive(group.links) }]}
-              aria-expanded="false"
-              aria-controls={panelId}
-            >
-              <span>{group.label}</span>
-              <Icon name="chevron-down" size={16} class="chevron" />
-            </summary>
-            <ul class="submenu" id={panelId}>
+{variant === 'desktop' ? (
+  <nav class="primary-nav primary-nav--desktop" aria-label="Primary">
+    <ul class="nav-list">
+      {exploreBeforeContact.map((item) => (
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href={href(item.href)}
+            aria-current={isCurrent(item) ? 'page' : isSection(item) ? 'true' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+
+      <li class="nav-item nav-item--sub">
+        <details class="nav-sub" data-nav-sub>
+          <summary
+            class:list={['nav-link', 'nav-summary', { 'is-section': gatherActive }]}
+            aria-controls="desktop-gather-panel"
+          >
+            <span>Gather</span>
+            <Icon name="chevron-down" size={16} class="chevron" />
+          </summary>
+          <ul class="submenu" id="desktop-gather-panel">
+            {gatherLinks.map((item) => (
+              <li>
+                <a
+                  class="submenu-link"
+                  href={href(item.href)}
+                  aria-current={isCurrent(item) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+
+      {contact && (
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href={href(contact.href)}
+            aria-current={isCurrent(contact) ? 'page' : undefined}
+          >
+            {contact.label}
+          </a>
+        </li>
+      )}
+    </ul>
+  </nav>
+) : (
+  <nav class="primary-nav primary-nav--mobile" aria-label="Mobile">
+    <div class="mobile-nav">
+      {navGroups.map((group) => {
+        const headingId = `mobile-nav-${group.label.toLowerCase()}`;
+        return (
+          <section class="mobile-nav__group" aria-labelledby={headingId}>
+            <h2 class="mobile-nav__heading" id={headingId}>{group.label}</h2>
+            <ul>
               {group.links.map((item) => (
                 <li>
                   <a
-                    class="submenu-link"
                     href={href(item.href)}
                     aria-current={isCurrent(item) ? 'page' : isSection(item) ? 'true' : undefined}
                   >
@@ -49,9 +92,9 @@ const groupKeys: Record<string, string> = { Explore: 'explore', Gather: 'gather'
                 </li>
               ))}
             </ul>
-          </details>
-        </li>
-      );
-    })}
-  </ul>
-</nav>
+          </section>
+        );
+      })}
+    </div>
+  </nav>
+)}
