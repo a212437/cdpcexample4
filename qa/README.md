@@ -1,5 +1,15 @@
 # QA screenshots and verification
 
+## 23 December 2026 QA pass
+
+- Re-ran build, link check, axe and mobile Lighthouse on Home, Sermons and Where we gather after the Direction v2 rebuild.
+- Fixed the axe `region` violation (the info strip is now an `<aside>` landmark) and removed the Literata preload from Sermons (mobile performance 90 → 96–97).
+- Fresh full-page screenshots at 1× Chrome, reduced motion: `home-375.png`, `home-1440.png`, `sermons-375.png`, `sermons-1440.png`, `where-we-gather-375.png`, `where-we-gather-1440.png`.
+- Results: build 0 errors / 0 warnings / 0 hints, 27 pages, 25 indexed; link check 705 internal / 803 external / 27 anchors, none broken; axe 0 violations at 375 and 1440 px; Lighthouse mobile Home 96, Sermons 96–97, Where we gather 99 (accessibility, best practices and SEO 100 on all three).
+- Contrast: white on `#0B3B3A` 12.35:1 (AAA); `#8FD8CE` on `#0B3B3A` 7.57:1 (AAA).
+
+## 22 December 2026 full run
+
 Captured on **22 December 2026** from the production build (`npm run build`) served by `astro preview` at `http://127.0.0.1:4321/cdpcexample4/`, using Playwright-driven Chrome at a 1× device scale factor.
 
 ## What is here

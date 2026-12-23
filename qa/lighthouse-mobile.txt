@@ -1,4 +1,12 @@
-# Lighthouse mobile, production build, 22 December 2026
+# Lighthouse mobile, production build, 23 December 2026 (QA pass: Home, Sermons, Where we gather)
+# preview http://127.0.0.1:4321/cdpcexample4/ ; form factor mobile
+# route | performance | accessibility | best-practices | seo | LCP | CLS | TBT
+home | 96 | 100 | 100 | 100 | 2.6 s | 0 | 0 ms
+sermons | 96 | 100 | 100 | 100 | 2.6 s | 0 | 0 ms
+where-we-gather | 99 | 100 | 100 | 100 | 2.0 s | 0 | 10 ms
+# sermons re-run twice more after the same build: 97 performance (LCP 2.4 s, TBT 0 ms) both times
+
+# Previous full run, 22 December 2026 (27 routes)
 # preview http://127.0.0.1:4321/cdpcexample4/ ; form factor mobile
 # route | performance | accessibility | best-practices | seo | LCP | CLS | TBT
 home | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms
