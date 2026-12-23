@@ -25,7 +25,10 @@ const jsonLd = pageSchema({
 <BaseLayout title="Where we gather" description={description} jsonLd={jsonLd}>
   <PageHeader title="Where we gather" lead="Find your way to us." />
 
-  <section class="section section--tight where-address" aria-labelledby="address-heading">
+  <section
+    class="section section--tight where-address band band--white"
+    aria-labelledby="address-heading"
+  >
     <div class="container where-address__grid">
       <div>
         <h2 id="address-heading">Address</h2>
@@ -67,7 +70,10 @@ const jsonLd = pageSchema({
     </div>
   </section>
 
-  <section class="section section--tight" aria-labelledby="map-heading">
+  <section
+    class="section section--tight where-map-band band band--pale"
+    aria-labelledby="map-heading"
+  >
     <div class="container where-map">
       <div class="where-map__head">
         <h2 id="map-heading">Google map</h2>
@@ -87,7 +93,10 @@ const jsonLd = pageSchema({
     </div>
   </section>
 
-  <section class="section section--tight where-source" aria-labelledby="where-source-heading">
+  <section
+    class="section section--tight where-source band band--white"
+    aria-labelledby="where-source-heading"
+  >
     <div class="container">
       <h2 id="where-source-heading">A note on this page</h2>
       <p>
@@ -159,6 +168,16 @@ const jsonLd = pageSchema({
     margin-top: 1rem;
     max-width: 36ch;
     color: var(--ink-soft);
+  }
+
+  .where-map-band {
+    padding-block: clamp(3.25rem, 7vw, 5.5rem);
+  }
+
+  /* The map band is pale, so the embed frame takes the white ground to keep
+     its placeholder edge clear. */
+  .where-map :global(.embed__frame) {
+    background-color: #fff;
   }
 
   .where-map {

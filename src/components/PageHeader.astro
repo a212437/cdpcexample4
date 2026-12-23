@@ -1,24 +1,187 @@
 ---
+import FishArc from './home/FishArc.astro';
+
 interface Props {
   title: string;
   lead?: string;
   wide?: boolean;
+  id?: string;
 }
 
-const { title, lead, wide = false } = Astro.props;
+const { title, lead, wide = false, id } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 
-<header class:list={['page-hero', { 'page-hero--wide': wide }]}>
-  <div class="container page-hero__grid">
-    <div class="page-hero__main">
-      <h1>{title}</h1>
-      {lead && <p class="lede">{lead}</p>}
+<header
+  class:list={['page-header', 'band', 'band--pale', { 'page-header--wide': wide }]}
+>
+  <span class="page-header__motif" aria-hidden="true"><FishArc /></span>
+  <div class="container page-header__grid">
+    <div class="page-header__main">
+      <h1 id={id}>{title}</h1>
     </div>
-    {hasAside && (
-      <div class="page-hero__aside">
-        <slot name="aside" />
+    {(lead || hasAside) && (
+      <div class="page-header__side">
+        {lead && <p class="page-header__lead lede">{lead}</p>}
+        {hasAside && (
+          <div class="page-header__aside">
+            <slot name="aside" />
+          </div>
+        )}
       </div>
     )}
   </div>
 </header>
+
+<style>
+  /* Direction v2 inner page header: pale teal band, large title, one-line
+     intro lower right, and the fish arc cropped at 6% on the right edge. */
+  .page-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    background-color: #eaf4f3;
+    color: #121c1d;
+  }
+
+  .page-header__motif {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: clamp(-10rem, -6vw, -2rem);
+    display: block;
+    width: clamp(18rem, 34vw, 32rem);
+    color: #00827f;
+    opacity: 0.06;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .page-header__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: end;
+  }
+
+  .page-header__main {
+    grid-column: 1 / span 7;
+    min-width: 0;
+  }
+
+  .page-header__side {
+    grid-column: 8 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.85rem, 1.8vw, 1.35rem);
+    min-width: 0;
+  }
+
+  .page-header--wide .page-header__main {
+    grid-column: 1 / span 8;
+  }
+
+  .page-header--wide .page-header__side {
+    grid-column: 9 / -1;
+  }
+
+  .page-header h1 {
+    max-width: 15ch;
+    margin: 0;
+    color: #121c1d;
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .page-header--wide h1 {
+    max-width: 18ch;
+  }
+
+  .page-header__lead {
+    max-width: 46ch;
+    color: #121c1d;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .page-header__aside {
+    color: #121c1d;
+  }
+
+  @media (max-width: 900px) {
+    .page-header__grid {
+      column-gap: clamp(1.25rem, 3vw, 2rem);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .page-header__grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1.15rem;
+      align-items: start;
+    }
+
+    .page-header__main,
+    .page-header__side,
+    .page-header--wide .page-header__main,
+    .page-header--wide .page-header__side {
+      grid-column: 1 / -1;
+    }
+
+    .page-header h1,
+    .page-header--wide h1 {
+      max-width: 16ch;
+    }
+
+    .page-header__motif {
+      top: 46%;
+      right: -9rem;
+      width: 18rem;
+    }
+  }
+
+  :global(body.print-view .page-header__aside) {
+    display: none;
+  }
+
+  @media print {
+    .page-header {
+      padding-block: 0 1.25rem;
+      overflow: visible;
+      background: #fff;
+      color: #000;
+    }
+
+    .page-header__grid {
+      display: block;
+    }
+
+    .page-header__motif {
+      display: none;
+    }
+
+    .page-header h1,
+    .page-header--wide h1 {
+      max-width: none;
+      color: #000;
+      font-size: 28pt;
+    }
+
+    .page-header__side {
+      margin-top: 0.5rem;
+    }
+
+    .page-header__lead {
+      max-width: none;
+      color: #222;
+      font-size: 12pt;
+    }
+  }
+</style>

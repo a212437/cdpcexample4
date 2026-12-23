@@ -36,7 +36,7 @@ const jsonLd = pageSchema({
 <BaseLayout title="Sermons" description={description} jsonLd={jsonLd} preloadSerif>
   <PageHeader
     title="Sermons"
-    lead="Teaching for the whole of life."
+    lead="Teaching for the whole of life"
   >
     <p class="sermons-count" slot="aside">
       <span>{sermons.length}</span> sermons<br />
@@ -44,132 +44,135 @@ const jsonLd = pageSchema({
     </p>
   </PageHeader>
 
-  <section class="section section--tight latest-sermon" aria-label="Latest sermon">
-    <div class="container">
-      <p class="sermons-intro">
-        We seek to centre ourselves on Christ and the Word. Sermons to read and reflect on.
-      </p>
-      <div class="latest-sermon__grid">
-        <div class="latest-sermon__meta">
-          <time datetime={latest.date}>{latestDate}</time>
-          <p>{latest.preacher}</p>
-          <p class="scripture">{latest.scripture}</p>
-          <p class="meta">Latest sermon</p>
-        </div>
-        <div class="latest-sermon__body">
-          <h2>{latest.title}</h2>
-          <div class="latest-sermon__actions">
-            <a
-              class="button button--primary"
-              href={listenHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {listenLabel}
-              <span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span>
-              <Icon name="external" size={15} />
-            </a>
-            <a class="text-link" href={latest.source} target="_blank" rel="noopener noreferrer">
-              Original sermon page
-              <span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span>
-              <Icon name="external" size={15} />
-            </a>
+  <div class="sermons-content band band--white">
+    <section class="section section--tight latest-sermon" aria-label="Latest sermon">
+      <div class="container">
+        <p class="sermons-intro">
+          We seek to centre ourselves on Christ and the Word. Sermons to read and reflect on.
+        </p>
+        <div class="latest-sermon__grid">
+          <div class="latest-sermon__meta">
+            <time datetime={latest.date}>{latestDate}</time>
+            <p>{latest.preacher}</p>
+            <p class="scripture">{latest.scripture}</p>
+            <p class="meta">Latest sermon</p>
+          </div>
+          <div class="latest-sermon__body">
+            <h2>{latest.title}</h2>
+            <div class="latest-sermon__actions">
+              <a
+                class="button button--primary"
+                href={listenHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {listenLabel}
+                <span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span>
+                <Icon name="external" size={15} />
+              </a>
+              <a class="text-link" href={latest.source} target="_blank" rel="noopener noreferrer">
+                Original sermon page
+                <span class="sr-only" data-pagefind-ignore> (opens in a new tab)</span>
+                <Icon name="external" size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section archive" aria-labelledby="archive-heading">
-    <div class="container">
-      <div class="archive__head">
-        <h2 id="archive-heading">The archive</h2>
-        <p class="meta">Newest first. Open a year to read the list.</p>
-      </div>
-      <p class="archive__note">
-        Audio is not hosted here. Where the church published a Spotify episode, the row
-        links to it; every row also links to the original church sermon page.
-      </p>
+    <section class="section archive" aria-labelledby="archive-heading">
+      <div class="container">
+        <div class="archive__head">
+          <h2 id="archive-heading">The archive</h2>
+          <p class="meta">Newest first. Open a year to read the list.</p>
+        </div>
+        <p class="archive__note">
+          Audio is not hosted here. Where the church published a Spotify episode, the row
+          links to it; every row also links to the original church sermon page.
+        </p>
 
-      <div class="archive__years">
-        {grouped.map((group) => (
-          <details class="archive-year">
-            <summary>
-              <span class="archive-year__number">{group.year}</span>
-              <span class="archive-year__count">{group.sermons.length} sermons</span>
-              <Icon name="chevron-down" size={20} class="archive-year__chevron" />
-            </summary>
-            <div class="archive-year__body">
-              <h3 class="sr-only">{group.year} sermons</h3>
-              <ol class="sermon-list">
-                {group.sermons.map((sermon) => (
-                  <li class="sermon-row">
-                    <time datetime={sermon.date}>{formatDate(sermon.date, 'short')}</time>
-                    <div class="sermon-row__main">
-                      <h4>
-                        <a href={sermon.source} target="_blank" rel="noopener noreferrer">
-                          {sermon.title}
-                          <span class="sr-only" data-pagefind-ignore> (opens the original sermon page in a new tab)</span>
+        <div class="archive__years">
+          {grouped.map((group) => (
+            <details class="archive-year">
+              <summary>
+                <span class="archive-year__number">{group.year}</span>
+                <span class="archive-year__count">{group.sermons.length} sermons</span>
+                <Icon name="chevron-down" size={20} class="archive-year__chevron" />
+              </summary>
+              <div class="archive-year__body">
+                <h3 class="sr-only">{group.year} sermons</h3>
+                <ol class="sermon-list">
+                  {group.sermons.map((sermon) => (
+                    <li class="sermon-row">
+                      <time datetime={sermon.date}>{formatDate(sermon.date, 'short')}</time>
+                      <div class="sermon-row__main">
+                        <h4>
+                          <a href={sermon.source} target="_blank" rel="noopener noreferrer">
+                            {sermon.title}
+                            <span class="sr-only" data-pagefind-ignore> (opens the original sermon page in a new tab)</span>
+                          </a>
+                        </h4>
+                        <p class="sermon-row__meta">
+                          {sermon.scripture && <span class="scripture">{sermon.scripture}</span>}
+                          {sermon.scripture && <span aria-hidden="true"> · </span>}
+                          <span>{sermon.preacher}</span>
+                          {sermon.series && <span class="sermon-row__series">{sermon.series}</span>}
+                        </p>
+                      </div>
+                      {sermon.spotify ? (
+                        <a
+                          class="sermon-row__action"
+                          href={sermon.spotify}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Listen to ${sermon.title} on Spotify`}
+                        >
+                          Spotify
+                          <Icon name="external" size={14} />
                         </a>
-                      </h4>
-                      <p class="sermon-row__meta">
-                        {sermon.scripture && <span class="scripture">{sermon.scripture}</span>}
-                        {sermon.scripture && <span aria-hidden="true"> · </span>}
-                        <span>{sermon.preacher}</span>
-                        {sermon.series && <span class="sermon-row__series">{sermon.series}</span>}
-                      </p>
-                    </div>
-                    {sermon.spotify ? (
-                      <a
-                        class="sermon-row__action"
-                        href={sermon.spotify}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Listen to ${sermon.title} on Spotify`}
-                      >
-                        Spotify
-                        <Icon name="external" size={14} />
-                      </a>
-                    ) : (
-                      <a
-                        class="sermon-row__action"
-                        href={sermon.source}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open the original page for ${sermon.title}`}
-                      >
-                        Source
-                        <Icon name="external" size={14} />
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </details>
-        ))}
+                      ) : (
+                        <a
+                          class="sermon-row__action"
+                          href={sermon.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open the original page for ${sermon.title}`}
+                        >
+                          Source
+                          <Icon name="external" size={14} />
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <VisitCta />
 </BaseLayout>
 
 <style>
   .sermons-count {
+    margin: 0;
+    color: var(--ink-soft);
     font-size: 0.875rem;
     line-height: 1.5;
-    color: var(--ink-soft);
-    text-align: right;
+    text-align: left;
     font-variant-numeric: tabular-nums;
   }
 
   .sermons-count span {
+    color: #00827f;
     font-size: 2.6rem;
     font-weight: 300;
     line-height: 0.9;
     letter-spacing: -0.04em;
-    color: var(--teal);
   }
 
   .sermons-intro {
@@ -179,7 +182,7 @@ const jsonLd = pageSchema({
   }
 
   .latest-sermon {
-    padding-top: 0;
+    padding-top: clamp(3rem, 6vw, 5rem);
   }
 
   .latest-sermon__grid {

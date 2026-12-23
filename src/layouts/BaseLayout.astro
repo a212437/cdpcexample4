@@ -83,3 +83,59 @@ const {
     </script>
   </body>
 </html>
+
+<style is:global>
+  /* Direction v2 tokens shared by every page. The pale band is #EAF4F3. */
+  body {
+    --mint: #eaf4f3;
+    --v2-white: #ffffff;
+    --v2-ink: #121c1d;
+    --v2-pale: #eaf4f3;
+    --v2-teal: #00827f;
+    --v2-link-teal: #006b68;
+    --v2-deep: #0b3b3a;
+    --v2-on-deep: #8fd8ce;
+  }
+
+  /* Direction v2 section rhythm: every top-level band in main is white,
+     pale teal or deep teal, and adjacent bands never share a ground. */
+  .band {
+    position: relative;
+  }
+
+  .band--white {
+    background-color: var(--v2-white);
+    color: var(--v2-ink);
+  }
+
+  .band--pale {
+    background-color: var(--v2-pale);
+    color: var(--v2-ink);
+  }
+
+  .band--deep {
+    background-color: var(--v2-deep);
+    color: var(--v2-white);
+  }
+
+  .band--deep a {
+    color: var(--v2-on-deep);
+    text-decoration: underline;
+    text-underline-thickness: 0.06em;
+    text-underline-offset: 0.18em;
+  }
+
+  .band--deep a:hover {
+    color: var(--v2-white);
+  }
+
+  .band--deep :where(a, button, input, summary, [tabindex]):focus-visible {
+    outline-color: var(--v2-on-deep);
+  }
+
+  /* Keep existing pale components on the same pale teal ground. */
+  .visit-cta,
+  .section--band {
+    background-color: var(--v2-pale);
+  }
+</style>
