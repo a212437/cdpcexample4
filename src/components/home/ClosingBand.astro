@@ -1,0 +1,111 @@
+---
+import FishArc from './FishArc.astro';
+import { href } from '../../lib/site';
+---
+
+<section class="closing-band" aria-label="Our statement">
+  <div class="container closing-band__inner">
+    <p class="closing-band__statement">
+      Created for good but broken by evil, we believe God rescues us by his grace and
+      <span class="closing-band__accent">renews us to be people of healing.</span>
+    </p>
+    <div class="closing-band__actions">
+      <a class="closing-band__cta" href={href('/where-we-gather/')}>Where we gather</a>
+    </div>
+  </div>
+  <span class="closing-band__motif" aria-hidden="true"><FishArc /></span>
+</section>
+
+<style>
+  .closing-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(5.5rem, 11vw, 10rem);
+    background: #0b3b3a;
+    color: #fff;
+  }
+
+  .closing-band__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .closing-band__statement {
+    max-width: 24ch;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.8vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  .closing-band__accent {
+    color: #8fd8ce;
+  }
+
+  .closing-band__actions {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .closing-band__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--pill);
+    background: #8fd8ce;
+    color: #0b3b3a;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .closing-band__cta:hover {
+    background: #fff;
+    color: #0b3b3a;
+  }
+
+  .closing-band__cta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  .closing-band__motif {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: clamp(-9rem, -5vw, -2rem);
+    width: clamp(18rem, 32vw, 30rem);
+    color: #8fd8ce;
+    opacity: 0.18;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 760px) {
+    .closing-band {
+      padding-block: clamp(4.5rem, 14vw, 6.5rem) 0;
+    }
+
+    .closing-band__motif {
+      position: static;
+      display: block;
+      width: clamp(12rem, 44vw, 16rem);
+      margin: clamp(2.5rem, 8vw, 4rem) calc(var(--gutter) * -1 - 4rem) -4rem auto;
+      opacity: 0.22;
+      transform: none;
+    }
+  }
+</style>

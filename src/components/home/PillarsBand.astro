@@ -1,0 +1,87 @@
+---
+import { church } from '../../data/church';
+---
+
+<section class="pillars-band" aria-label={church.gatheredFor}>
+  <div class="container">
+    <ul class="pillars">
+      {church.distinctives.map((phrase) => (
+        <li class="pillar">
+          <p class="pillar__phrase">{phrase}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pillars-band {
+    padding-block: clamp(4rem, 8vw, 7rem);
+    background: #0b3b3a;
+    color: #fff;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar {
+    padding-inline: clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+
+  .pillar:first-child {
+    padding-left: 0;
+  }
+
+  .pillar:last-child {
+    padding-right: 0;
+  }
+
+  .pillar + .pillar {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .pillar__phrase {
+    max-width: 14ch;
+    color: #fff;
+    font-size: clamp(1.75rem, 3.2vw, 2.9rem);
+    font-weight: 550;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 1023.98px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .pillar,
+    .pillar:first-child,
+    .pillar:last-child {
+      padding: 1.15rem 0;
+    }
+
+    .pillar:first-child {
+      padding-top: 0;
+    }
+
+    .pillar:last-child {
+      padding-bottom: 0;
+    }
+
+    .pillar + .pillar {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .pillar__phrase {
+      max-width: none;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+    }
+  }
+</style>

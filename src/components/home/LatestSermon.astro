@@ -1,0 +1,153 @@
+---
+import Icon from '../Icon.astro';
+import { href } from '../../lib/site';
+
+interface Props {
+  date: string;
+  dateLabel: string;
+  preacher: string;
+  scripture: string;
+  title: string;
+  listenHref: string;
+  listenLabel: string;
+}
+
+const { date, dateLabel, preacher, scripture, title, listenHref, listenLabel } = Astro.props;
+---
+
+<section class="latest" aria-label="Latest sermon">
+  <div class="container latest__grid">
+    <div class="latest__meta">
+      <time datetime={date}>{dateLabel}</time>
+      <p>{preacher}</p>
+      <p class="scripture">{scripture}</p>
+      <p class="latest__label">Latest sermon</p>
+    </div>
+    <div class="latest__body">
+      <h2>{title}</h2>
+      <div class="latest__actions">
+        <a
+          class="button button--primary button--pill latest__listen"
+          href={listenHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {listenLabel}
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+        <a class="text-link" href={href('/sermons/')}>All sermons</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .latest {
+    padding-block: clamp(4rem, 8vw, 6.75rem);
+    background: #fff;
+  }
+
+  .latest__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+
+  .latest__meta {
+    grid-column: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .latest__meta > time {
+    font-weight: 600;
+  }
+
+  .latest__meta > p {
+    color: var(--ink-soft);
+  }
+
+  .latest__meta .scripture {
+    margin-top: 0.35rem;
+  }
+
+  .latest__label {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .latest__body {
+    grid-column: 5 / span 8;
+  }
+
+  .latest__body h2 {
+    max-width: 16ch;
+    font-size: clamp(2.35rem, 4.8vw, 5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .latest__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .latest__actions .latest__listen {
+    background: #00827f;
+    border-color: #00827f;
+    color: #fff;
+  }
+
+  .latest__actions .latest__listen:hover {
+    background: #006b68;
+    border-color: #006b68;
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .latest__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .latest__meta,
+    .latest__body {
+      grid-column: 1 / -1;
+    }
+
+    .latest__meta {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: 0.25rem 1.5rem;
+      align-items: baseline;
+    }
+
+    .latest__meta .scripture {
+      margin-top: 0;
+    }
+
+    .latest__label {
+      display: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .latest__meta {
+      display: flex;
+    }
+
+    .latest__meta .latest__label {
+      display: block;
+      margin-top: 0.5rem;
+    }
+  }
+</style>

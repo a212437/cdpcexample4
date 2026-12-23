@@ -1,0 +1,112 @@
+---
+import { church } from '../../data/church';
+import { href } from '../../lib/site';
+---
+
+<section class="five-w" aria-labelledby="five-w-heading">
+  <div class="container five-w__grid">
+    <div class="five-w__heading">
+      <h2 id="five-w-heading">
+        Who, what, when, where, <span class="five-w__accent">Word.</span>
+      </h2>
+    </div>
+    <dl class="definition-list five-w__rows">
+      <div>
+        <dt>Who</dt>
+        <dd>
+          <p>{church.who}</p>
+          <a class="text-link" href={href('/about/')}>Who we are</a>
+        </dd>
+      </div>
+      <div>
+        <dt>What</dt>
+        <dd>
+          <p>{church.what}</p>
+          <a class="text-link" href={href('/beliefs/')}>What we believe</a>
+        </dd>
+      </div>
+      <div>
+        <dt>When</dt>
+        <dd>
+          <p>{church.when}</p>
+          <a class="text-link" href={href('/worship/')}>How we worship</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Where</dt>
+        <dd>
+          <p>
+            Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5,
+            Bandar Puchong Jaya, 47170 Puchong, Selangor.
+          </p>
+          <a class="text-link" href={href('/where-we-gather/')}>Where we gather</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Word</dt>
+        <dd>
+          <p>{church.word}</p>
+          <a class="text-link" href={href('/sermons/')}>The sermon archive</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .five-w {
+    padding-block: clamp(4rem, 8vw, 6.75rem);
+    background: #eaf4f3;
+    color: var(--ink);
+  }
+
+  .five-w__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .five-w__heading {
+    grid-column: 1 / span 4;
+  }
+
+  .five-w__heading h2 {
+    max-width: 9ch;
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    font-weight: 550;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .five-w__accent {
+    color: #00827f;
+  }
+
+  .five-w__rows {
+    grid-column: 5 / span 8;
+  }
+
+  .five-w .definition-list dd p {
+    max-width: 58ch;
+  }
+
+  .five-w .definition-list .text-link {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 900px) {
+    .five-w__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .five-w__heading,
+    .five-w__rows {
+      grid-column: 1 / -1;
+    }
+
+    .five-w__heading h2 {
+      max-width: 16ch;
+    }
+  }
+</style>

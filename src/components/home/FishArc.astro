@@ -1,0 +1,52 @@
+---
+// Direction v2 signature motif: two mirrored arcs crossing at the top and
+// bottom tips to enclose an upright vesica. Decorative, two strokes only.
+---
+
+<svg
+  class="fish-arc"
+  viewBox="0 0 360 520"
+  width="360"
+  height="520"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M180 20 C 72 142 72 378 180 500" pathLength="1" vector-effect="non-scaling-stroke" />
+  <path d="M180 20 C 288 142 288 378 180 500" pathLength="1" vector-effect="non-scaling-stroke" />
+</svg>
+
+<style>
+  .fish-arc {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .fish-arc path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: fish-arc-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fish-arc-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fish-arc path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

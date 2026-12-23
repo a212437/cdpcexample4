@@ -1,0 +1,89 @@
+---
+import { Picture } from 'astro:assets';
+import gatheringHero from '../../assets/images/gathering-hero.jpg';
+---
+
+<figure class="photo-band">
+  <div class="container">
+    <div class="home-photo__frame">
+      <Picture
+        src={gatheringHero}
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        widths={[640, 960, 1280, 1600, 2048]}
+        sizes="(max-width: 1400px) 92vw, 1240px"
+        alt="The congregation of CDPC Puchong gathered in rows of chairs as a preacher speaks at the front."
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+    <figcaption class="home-photo__caption">
+      <span>A Sunday gathering at CDPC Puchong.</span>
+      <span class="home-photo__credit">Photograph from the church</span>
+    </figcaption>
+  </div>
+</figure>
+
+<style>
+  .photo-band {
+    margin: 0;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    background: #fff;
+  }
+
+  .home-photo__frame {
+    width: 100%;
+    aspect-ratio: 2.9 / 1;
+    max-height: clamp(280px, 48vh, 600px);
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    background: #eaf4f3;
+  }
+
+  .home-photo__frame picture,
+  .home-photo__frame img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-photo__frame img {
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
+  .home-photo__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 2rem;
+    padding-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .home-photo__credit {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 760px) {
+    .home-photo__caption {
+      display: block;
+    }
+
+    .home-photo__credit {
+      display: block;
+      margin-top: 0.2rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .home-photo__frame {
+      aspect-ratio: 1.8 / 1;
+    }
+
+    .home-photo__frame img {
+      object-position: 88% 50%;
+    }
+  }
+</style>

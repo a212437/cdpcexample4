@@ -1,0 +1,117 @@
+---
+import Icon from '../Icon.astro';
+import { church, library } from '../../data/church';
+import { href } from '../../lib/site';
+---
+
+<section class="church-life" aria-label="Events and news">
+  <div class="container church-life__grid">
+    <div class="church-life__col">
+      <h2>This week</h2>
+      <dl class="week-list">
+        <div>
+          <dt>Sunday</dt>
+          <dd>Worship at 9:00 AM</dd>
+        </div>
+        <div>
+          <dt>Saturday</dt>
+          <dd>Children’s Library, {library.time}</dd>
+        </div>
+      </dl>
+      <a class="text-link" href={href('/events/')}>See the calendar</a>
+    </div>
+    <div class="church-life__col">
+      <h2>News</h2>
+      <p class="church-life__copy">The church shares news and photos on Facebook.</p>
+      <div class="church-life__links">
+        <a
+          class="text-link"
+          href={church.links.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit the Facebook page
+          <span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="external" size={15} />
+        </a>
+        <a class="text-link" href={href('/news/')}>News at CDPC</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .church-life {
+    padding-block: clamp(4rem, 8vw, 6.75rem);
+    background: #fff;
+  }
+
+  .church-life__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .church-life h2 {
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    font-weight: 550;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .week-list {
+    margin: 1.5rem 0 0.5rem;
+    max-width: 32rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .week-list > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.96875rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .week-list dt {
+    color: #006b68;
+    font-weight: 600;
+  }
+
+  .week-list dd {
+    margin: 0;
+  }
+
+  .church-life__copy {
+    margin: 1.5rem 0 0.25rem;
+    max-width: 38ch;
+    color: var(--ink-soft);
+  }
+
+  .church-life__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .church-life__links .text-link {
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 760px) {
+    .church-life__grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .week-list > div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

@@ -1,0 +1,175 @@
+---
+import Icon from '../Icon.astro';
+import FishArc from './FishArc.astro';
+import { church } from '../../data/church';
+import { href } from '../../lib/site';
+---
+
+<section class="home-hero" aria-labelledby="home-title">
+  <span class="home-hero__motif" aria-hidden="true"><FishArc /></span>
+
+  <div class="container">
+    <div class="home-hero__intro">
+      <h1 id="home-title" class="display">
+        <span class="hero-line">A church in Puchong,</span>{' '}
+        <span class="hero-line">gathered around Christ.</span>
+      </h1>
+      <div class="home-hero__side">
+        <p class="lede">{church.who}</p>
+        <div class="home-hero__actions">
+          <a
+            class="button button--primary button--pill home-hero__cta"
+            href={href('/where-we-gather/')}
+          >
+            Where we gather
+          </a>
+          <a
+            class="text-link"
+            href={church.links.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions
+            <span class="sr-only"> (opens in Google Maps in a new tab)</span>
+            <Icon name="external" size={15} />
+          </a>
+        </div>
+        <p class="home-hero__practical">
+          <strong>Sundays 9:00 AM</strong>
+          <span>7th Floor, IOI Boulevard, Puchong Jaya</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Layout and vertical spacing carried over from the hero fix:
+     natural height, 7fr/4fr intro, no gap over 4.5rem. */
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    overflow: hidden;
+    padding-block: clamp(3rem, 8vh, 6rem) 0;
+    background: #fff;
+  }
+
+  .home-hero__motif {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: clamp(-10rem, -6vw, -2rem);
+    width: clamp(18rem, 34vw, 32rem);
+    color: #00827f;
+    opacity: 0.07;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .home-hero > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-hero__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
+    animation: hero-in 520ms var(--ease) both;
+  }
+
+  .home-hero h1 {
+    /* Fluid scale capped by 5.5rem; the 4.95rem layout guard keeps both lines
+       inside the 7fr column at the 1320px container width. */
+    font-size: clamp(2.8rem, min(5.6vw, 4.95rem), 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 681px) {
+    .hero-line {
+      display: block;
+    }
+  }
+
+  .home-hero__side .lede {
+    font-size: clamp(1rem, 1.15vw, 1.15rem);
+    line-height: 1.6;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .home-hero__actions .home-hero__cta {
+    background: #00827f;
+    border-color: #00827f;
+    color: #fff;
+  }
+
+  .home-hero__actions .home-hero__cta:hover {
+    background: #006b68;
+    border-color: #006b68;
+    color: #fff;
+  }
+
+  .home-hero__actions .text-link {
+    font-size: 0.9375rem;
+  }
+
+  .home-hero__practical {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .home-hero__practical strong {
+    color: var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes hero-in {
+    from {
+      transform: translateY(14px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .home-hero__intro {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .home-hero h1 {
+      max-width: none;
+    }
+
+    .home-hero__side {
+      max-width: 52ch;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .home-hero__motif {
+      top: 42%;
+      right: -8rem;
+      width: 17rem;
+    }
+  }
+</style>
